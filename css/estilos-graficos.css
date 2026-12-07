@@ -642,46 +642,16 @@ html[data-estilo-grafico="bloques"] #seccion-configuracion .btn-danger, html[dat
 html[data-estilo-grafico="bloques"] #seccion-configuracion .ajuste-grupo { border: 0; background: none; padding: 0; gap: 26px; }
 html[data-estilo-grafico="bloques"] #seccion-configuracion .fila-nav-orden { background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 0; border-radius: 4px; padding: 10px 14px; }
 
-/* =========================================================================
-   VIDA y DENSIDAD — valen para Plano, Gaceta, Órbita y Bloques.
-   Los matices (--eg-c1..3) vienen de la armonía elegida; el texto que va
-   encima (--eg-on) cumple contraste AA por construcción.
-   ========================================================================= */
-html[data-estilo-grafico="plano"] { --eg-radio-bloque: 2px; --eg-marca-radio: 0; }
-html[data-estilo-grafico="gaceta"] { --eg-radio-bloque: 8px; --eg-marca-radio: 2px; }
-html[data-estilo-grafico="orbita"] { --eg-radio-bloque: 20px; --eg-marca-radio: 50%; }
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"]) #seccion-configuracion .ajuste-seccion { --eg-sec: var(--eg-c1); }
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"]) #seccion-configuracion .ajuste-seccion:nth-of-type(3n + 2) { --eg-sec: var(--eg-c2); }
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"]) #seccion-configuracion .ajuste-seccion:nth-of-type(3n) { --eg-sec: var(--eg-c3); }
-
-/* Suave y superiores: marca de color antes de cada título */
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"]):is([data-eg-vida="suave"], [data-eg-vida="vivo"]) #seccion-configuracion .ajuste-seccion-cabecera h2::before {
-  content: ""; display: inline-block; flex: none; width: 10px; height: 10px; margin-right: 12px; border-radius: var(--eg-marca-radio); background: var(--eg-marca, var(--eg-c1));
+/* Marca de color en los títulos, fondo con un toque de la paleta y densidad */
+html { --eg-c1: var(--accent-1); --eg-on: var(--on-accent); }
+html[data-estilo-grafico="plano"] { --eg-marca-radio: 0; }
+html[data-estilo-grafico="orbita"] { --eg-marca-radio: 50%; }
+html:is([data-estilo-grafico="plano"], [data-estilo-grafico="orbita"], [data-estilo-grafico="bloques"]) #seccion-configuracion .ajuste-seccion-cabecera h2::before {
+  content: ""; display: inline-block; flex: none; width: 10px; height: 10px; margin-right: 12px; border-radius: var(--eg-marca-radio, 1px); background: var(--accent-1);
 }
-html[data-estilo-grafico="gaceta"]:is([data-eg-vida="suave"], [data-eg-vida="vivo"]) #seccion-configuracion .ajuste-seccion-cabecera h2::before { width: 4px; height: 1.1em; margin-right: 12px; vertical-align: -.15em; }
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-vida="suave"] { --eg-fondo-tinte: 6%; }
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-vida="vivo"] { --eg-fondo-tinte: 11%; }
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-vida="total"] { --eg-fondo-tinte: 15%; }
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"]):is([data-eg-vida="suave"], [data-eg-vida="vivo"], [data-eg-vida="total"]):not([data-estilo-grafico="orbita"]),
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"]):is([data-eg-vida="suave"], [data-eg-vida="vivo"], [data-eg-vida="total"]):not([data-estilo-grafico="orbita"]) body {
-  background-color: color-mix(in srgb, var(--eg-c1) var(--eg-fondo-tinte), var(--bg-canvas));
-}
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"]):is([data-eg-vida="vivo"], [data-eg-vida="total"])[data-estilo-grafico="orbita"], html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"]):is([data-eg-vida="vivo"], [data-eg-vida="total"])[data-estilo-grafico="orbita"] body {
-  background-color: color-mix(in srgb, var(--eg-c1) calc(var(--eg-fondo-tinte) + 6%), var(--bg-canvas));
-}
-/* Vivo: cada sección con su matiz (marca, flecha y selector elegido) */
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-vida="vivo"] #seccion-configuracion .ajuste-seccion { --eg-marca: var(--eg-sec); }
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-vida="vivo"] #seccion-configuracion .ajuste-seccion-chevron { color: color-mix(in srgb, var(--eg-sec) 75%, var(--text-primary)); }
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-vida="vivo"]:not([data-estilo-grafico="bloques"]) #seccion-configuracion .ajuste-seccion .pill-item.active { border-bottom-color: var(--eg-sec); }
-html[data-estilo-grafico="bloques"][data-eg-vida="vivo"] #seccion-configuracion .ajuste-seccion { background: color-mix(in srgb, var(--eg-sec) 13%, var(--bg-canvas)); }
-html[data-estilo-grafico="bloques"][data-eg-vida="suave"] #seccion-configuracion .ajuste-seccion { background: color-mix(in srgb, var(--eg-c1) 9%, var(--bg-canvas)); }
-/* Total: la cabecera de cada sección es un bloque de color pleno */
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-vida="total"] #seccion-configuracion .ajuste-seccion-cabecera { background: var(--eg-sec); color: var(--eg-on); border-radius: var(--eg-radio-bloque); padding-left: 20px; padding-right: 14px; }
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-vida="total"] #seccion-configuracion .ajuste-seccion-cabecera h2 { color: var(--eg-on); }
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-vida="total"] #seccion-configuracion .ajuste-seccion-chevron { background: none; color: var(--eg-on); }
-html[data-estilo-grafico="bloques"][data-eg-vida="total"] #seccion-configuracion .ajuste-seccion-chevron { background: var(--eg-on); color: var(--eg-sec); }
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-vida="total"] #seccion-configuracion .ajuste-seccion { border-top-color: transparent; }
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-vida="total"] #seccion-configuracion .ajuste-seccion-cuerpo { padding-top: 22px; }
+html:is([data-estilo-grafico="plano"], [data-estilo-grafico="bloques"], [data-estilo-grafico="gaceta"]),
+html:is([data-estilo-grafico="plano"], [data-estilo-grafico="bloques"], [data-estilo-grafico="gaceta"]) body { background-color: color-mix(in srgb, var(--accent-1) 6%, var(--bg-canvas)); }
+html[data-estilo-grafico="bloques"] #seccion-configuracion .ajuste-seccion { background: color-mix(in srgb, var(--accent-1) 9%, var(--bg-canvas)); }
 
 /* Densidad compacta: menos aire, sin bajar de 40 px de zona táctil */
 html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-densidad="compacta"] #seccion-configuracion .ajuste-seccion-cabecera { min-height: 46px; padding-top: 8px; padding-bottom: 8px; }
@@ -727,21 +697,8 @@ html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-esquinas
 html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-esquinas="redondas"] #seccion-configuracion .form-input { padding-left: 18px; padding-right: 18px; }
 html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-esquinas] #seccion-configuracion :is(.ajuste-usuario-avatar, .ajuste-usuario-avatar > img) { border-radius: 50%; }
 
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-tipo="app"] :is(body, #seccion-configuracion, #app-sidebar, #app-sidebar .btn) { font-family: var(--font-body), system-ui, sans-serif; }
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-tipo="geometrica"] :is(body, #seccion-configuracion, #app-sidebar, #app-sidebar .btn) { font-family: "Space Grotesk", var(--font-body), system-ui, sans-serif; }
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-tipo="editorial"] :is(body, #seccion-configuracion, #app-sidebar, #app-sidebar .btn) { font-family: "Source Sans 3", var(--font-body), system-ui, sans-serif; }
-html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-tipo="editorial"] #seccion-configuracion :is(.ajuste-seccion-cabecera h2, .ajuste-usuario-saludo, .form-label) { font-family: "Archivo", "Source Sans 3", var(--font-body), system-ui, sans-serif; }
-
-/* =========================================================================
-   TAMAÑO DE LETRA — tres «Aa» que crecen (se ven igual en todos los estilos)
-   ========================================================================= */
-#ajuste-tamano-texto .pill-group { align-items: flex-end; }
-#ajuste-tamano-texto .pill-tamano { display: inline-flex; align-items: flex-end; justify-content: center; min-width: 64px; padding-top: 6px; padding-bottom: 6px; line-height: 1; }
-#ajuste-tamano-texto .aa { font-weight: 700; letter-spacing: -.02em; line-height: 1; transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
-#ajuste-tamano-texto .aa-pequeno { font-size: 15px; }
-#ajuste-tamano-texto .aa-mediano { font-size: 22px; }
-#ajuste-tamano-texto .aa-grande { font-size: 30px; }
-#ajuste-tamano-texto .pill-tamano.active .aa { transform: scale(1.08); }
+html[data-estilo-grafico][data-eg-tipo]:not([data-eg-tipo="estilo"]) { --eg-fuente: var(--eg-letra); --ed-fuente-texto: var(--eg-letra); --ed-fuente-titulo: var(--eg-letra); }
+html[data-estilo-grafico][data-eg-tipo]:not([data-eg-tipo="estilo"]) :is(body, #seccion-configuracion, #app-sidebar, #app-sidebar .btn, h1, h2, h3, .form-label, .pill-item, .btn, .form-input) { font-family: var(--eg-letra); }
 
 /* =========================================================================
    APARIENCIA — interruptor animado: sol · arcoíris · luna (SVG dibujado a mano)
@@ -799,6 +756,51 @@ html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-tipo="ed
   .eg-modo-btn.active :is(.eg-sol-rayos, .eg-sol-nucleo, .eg-luna-cuerpo, .eg-estrella, .a1, .a2, .a3, .a4) { animation: none !important; }
 }
 
+/* ---------- Apariencia (izquierda) y tamaño de letra (derecha) ---------- */
+.eg-fila-doble { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.eg-fila-doble .form-label { display: block; margin: 0 0 8px; }
+#ajuste-tamano-texto { text-align: right; }
+.eg-tam-switch {
+  position: relative; display: grid; grid-template-columns: repeat(3, 1fr); width: 216px; height: 64px; padding: 5px; box-sizing: border-box; border-radius: 999px;
+  background: linear-gradient(260deg, color-mix(in srgb, var(--accent-1) 30%, var(--bg-canvas)), color-mix(in srgb, var(--accent-2) 14%, var(--bg-canvas)));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 12%, transparent);
+}
+.eg-tam-switch::before {
+  content: ""; position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 3); border-radius: 999px;
+  background: var(--accent-1); box-shadow: 0 4px 14px rgba(0, 0, 0, .22); transition: transform .5s cubic-bezier(.34, 1.45, .5, 1);
+}
+.eg-tam-switch:has(> :nth-child(2).active)::before { transform: translateX(100%); }
+.eg-tam-switch:has(> :nth-child(3).active)::before { transform: translateX(200%); }
+.eg-tam-btn { position: relative; z-index: 1; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--text-primary); font: inherit; cursor: pointer; }
+.eg-tam-btn.active { color: var(--on-accent); }
+.eg-tam-btn:focus-visible { outline: 3px solid var(--text-primary); outline-offset: -3px; }
+.eg-tam-btn .aa { font-weight: 700; line-height: 1; }
+.aa-pequeno { font-size: 15px; } .aa-mediano { font-size: 20px; } .aa-grande { font-size: 27px; }
+
+/* ---------- Paleta alineada con la misma línea izquierda que los títulos ---------- */
+#seccion-configuracion #grid-paletas { display: grid; grid-template-columns: repeat(7, 64px); justify-content: start; gap: 10px; margin-inline: 0; max-width: 100%; }
+#seccion-configuracion #grid-paletas > * { width: 100%; min-width: 0; margin: 0; overflow: hidden; }
+#seccion-configuracion #grid-paletas ~ .btn { align-self: flex-start; margin-inline: 0; }
+
+/* ---------- Letras ---------- */
+.eg-letras { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin: 8px 0 14px; }
+.eg-letra { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 12px; border: 0; border-radius: 8px; cursor: pointer; text-align: left; color: var(--text-primary); font: inherit; background: color-mix(in srgb, var(--text-primary) 6%, transparent); }
+.eg-letra b { font-size: 1.7rem; line-height: 1.1; font-weight: 600; }
+.eg-letra span { font-size: .85rem; color: var(--text-secondary); }
+.eg-letra.active { box-shadow: inset 0 0 0 2px var(--accent-1); }
+.eg-letra:hover { background: color-mix(in srgb, var(--text-primary) 11%, transparent); }
+.eg-letra:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+
+/* ---------- Correcciones ---------- */
+html[data-estilo-grafico="bloques"] #seccion-configuracion .pill-group .pill-item.active.active { background: var(--text-primary) !important; color: var(--bg-canvas) !important; -webkit-text-fill-color: currentColor; }
+html[data-estilo-grafico="plano"][data-estilo-grafico][data-eg-esquinas][data-eg-densidad] #seccion-configuracion :is(.ajuste-seccion, .ajuste-seccion-cabecera) { border-radius: 0; }
+
+@media (max-width: 600px) {
+  #seccion-configuracion #grid-paletas { grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); }
+  #ajuste-tamano-texto { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .eg-tam-switch::before { transition: none; } }
+
 /* ---------- Móvil ---------- */
 @media (max-width: 600px) {
   html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"], [data-estilo-grafico="bloques"]) #seccion-configuracion .pill-grid-2 { grid-template-columns: 1fr; }
@@ -817,3 +819,11 @@ html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-tipo="ed
 }
 html[data-rendimiento="reducido"] .eg-mosaico,
 html[data-rendimiento="reducido"][data-estilo-grafico] #seccion-configuracion .ajuste-seccion-chevron { transition: none; }
+
+/* Celular: cuatro cuadros por fila para que los nombres de la paleta quepan completos */
+@media (max-width: 600px) {
+  #seccion-configuracion #grid-paletas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #seccion-configuracion #grid-paletas > * { width: 100% !important; max-width: none; height: 58px !important; font-size: .68rem !important; padding-inline: 2px; }
+}
+/* La luna se distingue también sobre el fondo claro del interruptor */
+.eg-modo-switch:not(:has(.eg-modo-btn:nth-child(3).active)):not(:has(.eg-modo-btn:nth-child(2).active)) .eg-modo-btn:nth-child(3) .eg-ico { filter: brightness(.45) saturate(1.6); opacity: .9; }

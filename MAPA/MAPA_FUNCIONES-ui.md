@@ -70,3 +70,5 @@ Exporta:
 * `calcularVariablesDerivadas(colores)` — a partir de los 6 colores elegidos por el usuario, calcula todas las variables CSS derivadas que necesita una paleta (texto, paneles, glows, badges, etc.).
 * `aplicarColoresPersonalizadosInline(colores)` — aplica las variables derivadas como estilos inline sobre `:root` (mayor prioridad que las reglas `[data-palette]`).
 * `limpiarColoresPersonalizadosInline()` — remueve todas las variables CSS inline de la paleta personalizada, para volver limpio a una paleta fija.
+
+- v3.30.15 · estilo-grafico.js: se quita coloresDeArmonia(); TIPOGRAFIAS con 12 opciones.

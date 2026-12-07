@@ -7,8 +7,7 @@
 
    Cómo funciona: pone data-estilo-grafico en <html> y el CSS de
    css/estilos-graficos.css hace el resto. El valor se guarda en
-   configuracion.estilo_grafico / eg_armonia / eg_vida / eg_densidad /
-   eg_separacion / eg_matices (se sincronizan como "Iconos del menú").
+   configuracion.estilo_grafico / eg_densidad / eg_esquinas / eg_tipo (se sincronizan como "Iconos del menú").
    Hoy el estilo solo se ve en Configuración; el resto de la app se irá
    sumando en el mismo CSS, sin tocar este archivo.
    ========================================================================= */
@@ -27,23 +26,6 @@ export const ESTILOS_GRAFICOS = [
   { id: "bloques", nombre: "Bloques", descripcion: "Bloques de color plano, letra gruesa, esquinas casi rectas.", fuente: "Space+Grotesk:wght@400;500;600;700" },
 ];
 
-// Armonía: de dónde salen los colores de apoyo. `ang` son giros de tono (grados)
-// sobre el color principal de la paleta; `dl` ajusta la luminosidad (OKLCH).
-export const ARMONIAS = [
-  { id: "paleta", nombre: "Solo mi paleta", desc: "Usa únicamente los dos acentos de tu paleta." },
-  { id: "monocromatica", nombre: "Un solo color", desc: "Tonos claros y oscuros de tu color. La más sobria.", ang: [0, 0, 0], dl: [0, 0.1, -0.1] },
-  { id: "analoga", nombre: "Colores vecinos", desc: "Tonos cercanos a tu color. Tranquila.", ang: [0, 1, -1], dl: [0, 0, 0], usaSep: true },
-  { id: "complementaria", nombre: "Color opuesto", desc: "Suma el color contrario al tuyo: mucho contraste.", ang: [0, 180, 180], dl: [0, 0, 0.08] },
-  { id: "dividida", nombre: "Opuesto suave", desc: "Dos colores junto al opuesto. Viva sin ser agresiva.", ang: [0, 180, 180], dl: [0, 0, 0], usaSep: true, dividida: true },
-  { id: "triadica", nombre: "Tres colores", desc: "Tres tonos bien separados. La más colorida.", ang: [0, 120, 240], dl: [0, 0, 0] },
-  { id: "personalizada", nombre: "A mi gusto", desc: "Tú eliges hasta tres tonos." },
-];
-export const VIDAS = [
-  { id: "sobrio", nombre: "Mínimo", desc: "El color solo aparece en lo que está activo." },
-  { id: "suave", nombre: "Suave", desc: "Fondo con un toque de color y marcas en los títulos." },
-  { id: "vivo", nombre: "Alto", desc: "Cada sección con su propio color." },
-  { id: "total", nombre: "Máximo", desc: "Los títulos de sección son bloques de color." },
-];
 export const DENSIDADES = [
   { id: "comoda", nombre: "Cómoda", desc: "Más aire y zonas táctiles grandes." },
   { id: "compacta", nombre: "Compacta", desc: "Más contenido por pantalla." },
@@ -56,58 +38,37 @@ export const ESQUINAS = [
   { id: "redondas", nombre: "Redondas", desc: "Cápsulas y esquinas amplias." },
 ];
 export const TIPOGRAFIAS = [
-  { id: "estilo", nombre: "Según el diseño", desc: "Cada diseño trae la suya." },
-  { id: "app", nombre: "La de la app", desc: "La letra de siempre." },
-  { id: "geometrica", nombre: "Geométrica", desc: "Space Grotesk: moderna y redonda.", fuente: "Space+Grotesk:wght@400;500;600;700" },
-  { id: "editorial", nombre: "Editorial", desc: "Archivo y Source Sans: sobria y clara.", fuente: "Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;500;600" },
+  { id: "estilo", nombre: "Del diseño" },
+  { id: "app", nombre: "Clásica", familia: "Inter" },
+  { id: "geometrica", nombre: "Geométrica", familia: "Space Grotesk", fuente: "Space+Grotesk:wght@400;500;600;700" },
+  { id: "editorial", nombre: "Editorial", familia: "Source Sans 3", fuente: "Source+Sans+3:wght@400;500;600;700" },
+  { id: "amable", nombre: "Amable", familia: "Nunito", fuente: "Nunito:wght@400;500;600;700" },
+  { id: "redonda", nombre: "Redonda", familia: "Quicksand", fuente: "Quicksand:wght@400;500;600;700" },
+  { id: "popular", nombre: "Moderna", familia: "Poppins", fuente: "Poppins:wght@400;500;600;700" },
+  { id: "elegante", nombre: "Elegante", familia: "Outfit", fuente: "Outfit:wght@400;500;600;700" },
+  { id: "lectura", nombre: "Lectura fácil", familia: "Lexend", fuente: "Lexend:wght@400;500;600;700" },
+  { id: "fresca", nombre: "Fresca", familia: "Plus Jakarta Sans", fuente: "Plus+Jakarta+Sans:wght@400;500;600;700" },
+  { id: "libro", nombre: "De libro", familia: "Lora", fuente: "Lora:wght@400;500;600;700" },
+  { id: "revista", nombre: "Revista", familia: "Fraunces", fuente: "Fraunces:wght@400;500;600;700" },
 ];
 const MAX_LOOKS_PROPIOS = 6;
 
-const DEFECTOS = { estilo_grafico: "tarjetas", eg_armonia: "paleta", eg_vida: "suave", eg_densidad: "comoda", eg_separacion: 30, eg_matices: [20, 140, 260], eg_esquinas: "estilo", eg_tipo: "estilo", eg_looks: [] };
+const DEFECTOS = { estilo_grafico: "tarjetas", eg_densidad: "comoda", eg_esquinas: "estilo", eg_tipo: "estilo", eg_looks: [] };
 const IDS = ESTILOS_GRAFICOS.map((e) => e.id);
 const fuentesCargadas = new Set();
 
 function esDemo() { return new URLSearchParams(location.search).get("demo") === "1"; }
 function porId(lista, id, defecto) { return lista.find((x) => x.id === id) ? id : defecto; }
-function numero(v, min, max, defecto) { const n = Number(v); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : defecto; }
-
 // Valores vigentes de la persona, siempre saneados.
 function leer(datos) {
   const c = datos?.configuracion || {};
-  const m = Array.isArray(c.eg_matices) ? c.eg_matices : DEFECTOS.eg_matices;
   return {
     estilo: porId(ESTILOS_GRAFICOS, c.estilo_grafico, DEFECTOS.estilo_grafico),
-    armonia: porId(ARMONIAS, c.eg_armonia, DEFECTOS.eg_armonia),
-    vida: porId(VIDAS, c.eg_vida, DEFECTOS.eg_vida),
     densidad: porId(DENSIDADES, c.eg_densidad, DEFECTOS.eg_densidad),
-    separacion: numero(c.eg_separacion, 10, 60, DEFECTOS.eg_separacion),
-    matices: [0, 1, 2].map((i) => numero(m[i], 0, 360, DEFECTOS.eg_matices[i])),
     esquinas: porId(ESQUINAS, c.eg_esquinas, DEFECTOS.eg_esquinas),
     tipo: porId(TIPOGRAFIAS, c.eg_tipo, DEFECTOS.eg_tipo),
     looks: (Array.isArray(c.eg_looks) ? c.eg_looks : []).filter((l) => l && typeof l.id === "string" && typeof l.nombre === "string").slice(0, MAX_LOOKS_PROPIOS),
   };
-}
-
-/* ------------------------------ Color ------------------------------ */
-
-// OKLCH con "color relativo" (sale de la paleta, sin calcular nada aquí). La
-// luminosidad la fija el modo (--eg-L en el CSS), así el contraste con el fondo
-// y con el texto encima queda garantizado por construcción: ≥ 4.5:1.
-const SOPORTA_OKLCH = (() => { try { return CSS.supports("color", "oklch(from red l c h)"); } catch { return false; } })();
-
-export function coloresDeArmonia(id, v) {
-  const a = ARMONIAS.find((x) => x.id === id);
-  if (!SOPORTA_OKLCH || id === "paleta") {
-    return { c: ["var(--accent-1)", "var(--accent-2)", "color-mix(in oklab, var(--accent-1) 50%, var(--accent-2))"], on: "var(--on-accent)" };
-  }
-  const sep = v.separacion;
-  const rel = (ang, dl) => `oklch(from var(--accent-1) calc(var(--eg-L) + ${dl}) min(calc(c * 1.15), .17) calc(h + ${ang}))`;
-  if (id === "personalizada") {
-    return { c: v.matices.map((h) => `oklch(var(--eg-L) .14 ${h})`), on: "var(--eg-on-auto)" };
-  }
-  let ang = a.ang.slice();
-  if (a.usaSep) ang = a.dividida ? [0, 180 - sep, 180 + sep] : [0, sep, -sep];
-  return { c: ang.map((g, i) => rel(g, a.dl[i])), on: "var(--eg-on-auto)" };
 }
 
 /* --------------------------- Aplicar al DOM --------------------------- */
@@ -125,14 +86,14 @@ function cargarFuente(id, lista = ESTILOS_GRAFICOS) {
 function pintar(v) {
   const r = document.documentElement;
   r.dataset.estiloGrafico = v.estilo;
-  r.dataset.egVida = v.vida;
+  r.dataset.egVida = "suave";
   r.dataset.egDensidad = v.densidad;
-  r.dataset.egArmonia = v.armonia;
   r.dataset.egEsquinas = v.esquinas;
   r.dataset.egTipo = v.tipo;
-  const col = coloresDeArmonia(v.armonia, v);
-  col.c.forEach((c, i) => r.style.setProperty(`--eg-c${i + 1}`, c));
-  r.style.setProperty("--eg-on", col.on);
+  const familia = TIPOGRAFIAS.find((t) => t.id === v.tipo)?.familia;
+  ["--eg-letra", "--font-body", "--font-display"].forEach((n) => familia
+    ? r.style.setProperty(n, `"${familia}", system-ui, sans-serif`)
+    : r.style.removeProperty(n));
   cargarFuente(v.estilo);
   cargarFuente(v.tipo, TIPOGRAFIAS);
 }
@@ -172,22 +133,13 @@ function chips(grupo, lista, actual, extra = () => "") {
 }
 
 function construirOpciones(cont, v, abierto) {
-  // «Tarjetas» no usa estas opciones: se avisa en vez de mostrar controles que no hacen nada.
-  if (v.estilo === "tarjetas") {
-    cont.innerHTML = `<p class="muted ajuste-subtitulo eg-aviso">Para cambiar colores extra, esquinas o letra, elige otro diseño arriba.</p>`;
-    return;
-  }
-  const punto = (x) => {
-    const c = coloresDeArmonia(x.id, v).c;
-    return `<span class="eg-puntos" aria-hidden="true">${c.map((k) => `<i style="background:${k}"></i>`).join("")}</span>`;
-  };
-  const arm = ARMONIAS.find((x) => x.id === v.armonia);
-  const sep = arm?.usaSep ? `
-    <label class="eg-deslizador"><span>Qué tan separados: <b id="eg-sep-valor">${v.separacion}°</b></span>
-      <input type="range" min="10" max="60" step="5" value="${v.separacion}" data-eg-sep></label>` : "";
-  const mat = v.armonia === "personalizada" ? `<div class="eg-matices">${v.matices.map((h, i) => `
-    <label class="eg-deslizador"><span>Color ${i + 1}: <b>${h}°</b></span>
-      <input type="range" class="eg-tono" min="0" max="360" step="5" value="${h}" data-eg-matiz="${i}"></label>`).join("")}</div>` : "";
+  const letras = `<div class="eg-bloque"><span class="form-label">Letra</span>
+    <div class="eg-letras" role="radiogroup" aria-label="Letra">${TIPOGRAFIAS.map((t) => `
+      <button type="button" class="eg-letra${t.id === v.tipo ? " active" : ""}" role="radio" aria-checked="${t.id === v.tipo}" data-eg-tipo="${t.id}">
+        <b aria-hidden="true"${t.familia ? ` style="font-family:'${t.familia}',system-ui"` : ""}>Aa</b><span>${t.nombre}</span>
+      </button>`).join("")}</div></div>`;
+  // «Tarjetas» solo admite cambiar la letra.
+  if (v.estilo === "tarjetas") { cont.innerHTML = letras; return; }
   const grupo = (titulo, ayuda, cuerpo) => `<div class="eg-bloque"><span class="form-label">${titulo}</span><p class="muted ajuste-subtitulo">${ayuda}</p>${cuerpo}</div>`;
   const propios = v.looks.map((l) => `
     <span class="eg-look">
@@ -197,32 +149,29 @@ function construirOpciones(cont, v, abierto) {
   const guardar = v.looks.length < MAX_LOOKS_PROPIOS ? `
     <div class="eg-guardar-look"><input type="text" class="form-input" id="eg-look-nombre" maxlength="24" placeholder="Ponle un nombre" aria-label="Nombre de tu combinación">
       <button type="button" class="btn btn-secondary" data-eg-look-guardar>Guardar lo de arriba</button></div>` : `<p class="muted ajuste-subtitulo">Ya tienes ${MAX_LOOKS_PROPIOS}. Borra una para guardar otra.</p>`;
-  cont.innerHTML = `
+  cont.innerHTML = `${letras}
     <details class="eg-avanzado"${abierto ? " open" : ""}>
-      <summary><span>Ajustes avanzados del diseño</span><small>Colores extra, esquinas, letra y más</small></summary>
+      <summary><span>Más ajustes</span><small>Espaciado, esquinas y combinaciones guardadas</small></summary>
       <div class="eg-avanzado-cuerpo">
-        ${grupo("Colores extra", "Además de tu paleta, la app puede usar tonos que combinan con ella. " + (arm?.desc || ""), chips("armonia", ARMONIAS, v.armonia, punto) + sep + mat)}
-        ${grupo("Cantidad de color", "Qué tanto color se ve en la pantalla.", chips("vida", VIDAS, v.vida))}
         ${grupo("Espaciado", "Cuánto aire hay entre las cosas.", chips("densidad", DENSIDADES, v.densidad))}
         ${grupo("Esquinas", "Qué tan redondeados son botones y bloques.", chips("esquinas", ESQUINAS, v.esquinas))}
-        ${grupo("Letra", "El tipo de letra de Configuración y del menú.", chips("tipo", TIPOGRAFIAS, v.tipo))}
         ${grupo("Mis combinaciones", "Guarda tus ajustes de arriba con un nombre para volver a ellos cuando quieras.", (propios ? `<div class="eg-chips">${propios}</div>` : "") + guardar)}
         <button type="button" class="btn btn-secondary eg-reset" data-eg-reset>Volver al diseño original</button>
       </div>
     </details>`;
 }
 
-const CAMPOS_LOOK = ["estilo", "armonia", "vida", "densidad", "separacion", "matices", "esquinas", "tipo"];
-const CLAVE_CFG = { estilo: "estilo_grafico", armonia: "eg_armonia", vida: "eg_vida", densidad: "eg_densidad", separacion: "eg_separacion", matices: "eg_matices", esquinas: "eg_esquinas", tipo: "eg_tipo" };
+const CAMPOS_LOOK = ["estilo", "densidad", "esquinas", "tipo"];
+const CLAVE_CFG = { estilo: "estilo_grafico", densidad: "eg_densidad", esquinas: "eg_esquinas", tipo: "eg_tipo" };
 // Un look completo → claves de configuración (lo que no define, vuelve a su valor por defecto).
 function cfgDeLook(l) {
-  const base = { ...DEFECTOS, eg_matices: DEFECTOS.eg_matices.slice() };
+  const base = DEFECTOS;
   const out = {};
   CAMPOS_LOOK.forEach((k) => { out[CLAVE_CFG[k]] = l[k] !== undefined ? (Array.isArray(l[k]) ? l[k].slice() : l[k]) : base[CLAVE_CFG[k]]; });
   return out;
 }
 function lookCoincide(l, v) {
-  return ["estilo", "armonia", "vida", "densidad"].every((k) => l[k] === v[k]) && (l.esquinas ?? "estilo") === v.esquinas && (l.tipo ?? "estilo") === v.tipo;
+  return ["estilo", "densidad"].every((k) => l[k] === v[k]) && (l.esquinas ?? "estilo") === v.esquinas && (l.tipo ?? "estilo") === v.tipo;
 }
 
 export function inicializarEstiloGraficoAjustes() {
@@ -258,9 +207,7 @@ export function inicializarEstiloGraficoAjustes() {
   opc.addEventListener("click", (ev) => {
     const b = ev.target.closest("button");
     if (!b) return;
-    if (b.dataset.egArmonia) guardar({ eg_armonia: b.dataset.egArmonia });
-    else if (b.dataset.egVida) guardar({ eg_vida: b.dataset.egVida });
-    else if (b.dataset.egDensidad) guardar({ eg_densidad: b.dataset.egDensidad });
+    if (b.dataset.egDensidad) guardar({ eg_densidad: b.dataset.egDensidad });
     else if (b.dataset.egEsquinas) guardar({ eg_esquinas: b.dataset.egEsquinas });
     else if (b.dataset.egTipo) guardar({ eg_tipo: b.dataset.egTipo });
     else if (b.dataset.egLook) {
@@ -276,28 +223,9 @@ export function inicializarEstiloGraficoAjustes() {
       CAMPOS_LOOK.forEach((k) => { nuevo[k] = Array.isArray(v[k]) ? v[k].slice() : v[k]; });
       guardar({ eg_looks: [...v.looks, nuevo].slice(0, MAX_LOOKS_PROPIOS) });
     }
-    else if (b.hasAttribute("data-eg-reset")) guardar({ ...DEFECTOS, eg_matices: DEFECTOS.eg_matices.slice(), eg_looks: v.looks });
+    else if (b.hasAttribute("data-eg-reset")) guardar({ ...DEFECTOS, eg_looks: v.looks });
     else return;
     refrescar();
   });
-  // Deslizadores: se aplican en vivo y se guardan al soltar, sin reconstruir (no pierde el foco).
-  opc.addEventListener("input", (ev) => {
-    const t = ev.target;
-    if (t.matches("[data-eg-sep]")) {
-      const sep = Number(t.value);
-      v = { ...v, separacion: sep }; pintar(v);
-      opc.querySelector("#eg-sep-valor").textContent = `${sep}°`;
-    } else if (t.matches("[data-eg-matiz]")) {
-      const m = v.matices.slice(); m[Number(t.dataset.egMatiz)] = Number(t.value);
-      v = { ...v, matices: m }; pintar(v);
-      t.closest("label").querySelector("b").textContent = `${t.value}°`;
-    }
-  });
-  opc.addEventListener("change", (ev) => {
-    const t = ev.target;
-    if (t.matches("[data-eg-sep]")) guardar({ eg_separacion: Number(t.value) });
-    else if (t.matches("[data-eg-matiz]")) guardar({ eg_matices: v.matices.slice() });
-    else return;
-    refrescar();
-  });
+  TIPOGRAFIAS.forEach((t) => cargarFuente(t.id, TIPOGRAFIAS));
 }
