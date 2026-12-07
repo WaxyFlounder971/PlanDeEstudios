@@ -20,6 +20,7 @@ export const ESTILOS_GRAFICOS = [
   { id: "tarjetas", nombre: "Tarjetas", descripcion: "Paneles con relieve, el diseño de siempre.", fuente: null },
   { id: "orbita", nombre: "Órbita", descripcion: "Sin cajas: formas redondas y letra geométrica.", fuente: "Space+Grotesk:wght@400;500;600;700" },
   { id: "gaceta", nombre: "Gaceta", descripcion: "Editorial y ordenado: bloques sólidos, títulos firmes.", fuente: "Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;500;600" },
+  { id: "plano", nombre: "Plano", descripcion: "Sin cajas ni rellenos: color plano y esquinas rectas.", fuente: null },
 ];
 
 const IDS = ESTILOS_GRAFICOS.map((e) => e.id);

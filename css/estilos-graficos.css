@@ -6,7 +6,7 @@
    así que cada estilo se ve bien en las 13 paletas y en los 3 modos.
    Solo cambia la forma: tarjetas, tipografía, controles y separadores.
 
-   Se activa con <html data-estilo-grafico="orbita|gaceta">. "tarjetas" no
+   Se activa con <html data-estilo-grafico="orbita|gaceta|plano">. "tarjetas" no
    tiene reglas: es el CSS de design-system.css tal cual.
 
    ALCANCE ACTUAL: Órbita y Gaceta cambian el fondo, la barra lateral y todo
@@ -16,7 +16,7 @@
    ========================================================================= */
 
 /* ---------- Mosaicos del selector (se ven igual en los 3 estilos) ---------- */
-#ajuste-estilo-grafico-mosaicos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 8px; width: 100%; }
+#ajuste-estilo-grafico-mosaicos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 8px; width: 100%; }
 .eg-mosaico {
   display: flex; flex-direction: column; gap: 12px; width: 100%; text-align: left;
   padding: 12px; font: inherit; color: var(--text-primary); cursor: pointer;
@@ -69,6 +69,19 @@
 .eg-maq-orbita .eg-maq-abierta .eg-maq-marca { background: var(--text-primary); }
 .eg-maq-orbita .eg-maq-pill { height: 16px; }
 
+/* Plano: sin cajas ni rellenos; líneas finas, color plano, esquinas casi rectas */
+.eg-maq-plano { gap: 9px; border-radius: 4px; }
+.eg-maq-plano .eg-maq-avatar { border-radius: 3px; }
+.eg-maq-plano .eg-maq-perfil { padding-bottom: 9px; }
+.eg-maq-plano .eg-maq-nombre { border-radius: 1px; }
+.eg-maq-plano .eg-maq-titulo { border-radius: 1px; }
+.eg-maq-plano > .eg-maq-fila { padding-top: 9px; border-top: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); }
+.eg-maq-plano .eg-maq-marca { width: 9px; height: 9px; border-radius: 0; background: var(--text-muted); }
+.eg-maq-plano .eg-maq-abierta .eg-maq-marca { background: var(--accent-1); }
+.eg-maq-plano .eg-maq-pills { padding: 0; gap: 12px; border-radius: 0; background: none; }
+.eg-maq-plano .eg-maq-pill { height: 9px; border-radius: 0; background: none; border-bottom: 2px solid color-mix(in srgb, var(--text-primary) 16%, transparent); }
+.eg-maq-plano .eg-maq-pill.activo { background: none; border-bottom-color: var(--accent-1); }
+
 /* Gaceta (Contemporary Editorial): banner de color arriba y filas sólidas con esquinas suaves */
 .eg-maq-gaceta { gap: 7px; background: color-mix(in srgb, var(--accent-1) 5%, var(--bg-canvas)); border-radius: 10px; }
 .eg-maq-gaceta > .eg-maq-perfil { padding: 10px; border-radius: 8px; background: var(--accent-1); }
@@ -96,6 +109,8 @@
   .eg-maq-avatar { width: 18px; height: 18px; }
   .eg-maq-perfil { gap: 6px; }
   .eg-maq-marca { width: 11px !important; height: 11px !important; }
+  .eg-mosaico-nombre { font-size: .8rem; }
+  .eg-maq-pills { gap: 3px !important; }
 }
 
 /* =========================================================================
@@ -344,10 +359,126 @@ html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-grupo #ajuste-
 html[data-estilo-grafico="gaceta"] #seccion-configuracion .fila-nav-orden { background: var(--ed-surface-alt); border: 1px solid transparent; border-radius: 10px; }
 html[data-estilo-grafico="gaceta"] #seccion-configuracion .fila-nav-orden:hover { border-color: var(--ed-primary); }
 html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-icono-vista { border-radius: 8px; border-color: var(--ed-border); background: var(--ed-surface); }
+
+/* =========================================================================
+   PLANO — cero tarjetas, color plano, esquinas casi rectas, sin rellenos.
+   Una sola familia (la de la app). Solo líneas de 1 px como separadores.
+   El color de la paleta aparece únicamente en lo activo y en el botón principal.
+   ========================================================================= */
+html[data-estilo-grafico="plano"] {
+  --pl-linea: color-mix(in srgb, var(--text-primary) 16%, transparent);
+  --pl-linea-fuerte: color-mix(in srgb, var(--text-primary) 38%, transparent);
+  --pl-radio: 3px;
+}
+html[data-estilo-grafico="plano"],
+html[data-estilo-grafico="plano"] body { background-color: var(--bg-canvas); background-image: none; }
+html[data-estilo-grafico="plano"] #seccion-configuracion { gap: 0; }
+
+/* Menú lateral: lista de texto, sin panel; la activa lleva una barra de color */
+html[data-estilo-grafico="plano"] #app-sidebar { background: var(--bg-canvas); }
+@media (min-width: 900px) {
+  html[data-estilo-grafico="plano"] #app-sidebar {
+    background: transparent; border-color: transparent; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+html[data-estilo-grafico="plano"] .mobile-topbar {
+  background: var(--bg-canvas); border-color: var(--pl-linea); box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html[data-estilo-grafico="plano"] #app-sidebar .sidebar-titulo { font-weight: 700; letter-spacing: -.01em; }
+html[data-estilo-grafico="plano"] #app-sidebar .btn-nav:not(.oculto) {
+  border-radius: 0; background: none; border-color: transparent; box-shadow: none; font-weight: 500;
+}
+html[data-estilo-grafico="plano"] #app-sidebar .btn-nav.btn-secondary { color: var(--text-secondary); }
+html[data-estilo-grafico="plano"] #app-sidebar .btn-nav.btn-secondary:hover { background: none; color: var(--text-primary); }
+html[data-estilo-grafico="plano"] #app-sidebar .btn-nav.btn-primary {
+  background: none; color: var(--text-primary); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent-1);
+}
+
+/* 1. Sin tarjetas: ni caja, ni borde, ni sombra, ni desenfoque */
+html[data-estilo-grafico="plano"] #seccion-configuracion .glass-card,
+html[data-estilo-grafico="plano"] #seccion-configuracion .glass-panel {
+  background: none; background-image: none; border: 0; border-radius: 0; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0;
+}
+
+/* 2. Perfil: texto directo sobre el fondo, sin banner */
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-usuario { padding: 4px 0 22px; gap: 16px; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-usuario > .ajuste-usuario-avatar,
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-usuario > .ajuste-usuario-avatar > img { border-radius: var(--pl-radio); box-shadow: none; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-usuario-saludo { font-weight: 700; letter-spacing: -.02em; color: var(--text-primary); }
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-usuario-correo {
+  background: none; -webkit-text-fill-color: currentColor; color: var(--text-muted); font-weight: 400;
+}
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-usuario-editar {
+  background: none; border: 0; box-shadow: none; color: var(--text-primary); padding-left: 0; padding-right: 0;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* 3. Secciones: una línea fina arriba de cada una; el chevron es solo un símbolo */
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion { gap: 0; border-top: 1px solid var(--pl-linea); }
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion-cabecera { padding: 16px 0; gap: 12px; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion-cabecera h2 { font-weight: 700; letter-spacing: -.01em; color: var(--text-primary); }
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion-chevron {
+  background: none; box-shadow: none; border: 0; margin: 0; width: auto; height: auto; color: var(--text-muted);
+}
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion:not(.colapsada) .ajuste-seccion-chevron { color: var(--accent-1); }
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion-cabecera:focus-visible { outline: 2px solid var(--accent-1); outline-offset: 2px; border-radius: 0; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion-cuerpo { gap: 22px; padding: 2px 0 26px; }
+
+/* 4. Etiquetas y ayudas */
+html[data-estilo-grafico="plano"] #seccion-configuracion .form-label { font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .muted,
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-subtitulo { color: var(--text-muted); }
+
+/* 5. Selectores: solo texto; la opción elegida lleva una línea gruesa debajo */
+html[data-estilo-grafico="plano"] #seccion-configuracion .pill-group { background: none; padding: 0; gap: 22px; border-radius: 0; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .pill-item {
+  flex: 0 0 auto; background: none; border-radius: 0; box-shadow: none; padding: 6px 0; font-weight: 500;
+  color: var(--text-muted); border-bottom: 2px solid transparent;
+}
+html[data-estilo-grafico="plano"] #seccion-configuracion .pill-item:hover { color: var(--text-primary); }
+html[data-estilo-grafico="plano"] #seccion-configuracion .pill-item.active,
+html[data-estilo-grafico="plano"] #seccion-configuracion .pill-switch-binario .pill-item.active {
+  background: none; box-shadow: none; color: var(--text-primary); font-weight: 700; border-bottom-color: var(--accent-1);
+}
+html[data-estilo-grafico="plano"] #seccion-configuracion .pill-switch-thumb { display: none; }
+
+/* 6. Campos: solo una línea inferior */
+html[data-estilo-grafico="plano"] #seccion-configuracion .form-input,
+html[data-estilo-grafico="plano"] #seccion-configuracion .select-custom-boton {
+  background: none; border: 0; border-bottom: 1px solid var(--pl-linea-fuerte); border-radius: 0; box-shadow: none;
+  padding-left: 0; padding-right: 0; color: var(--text-primary);
+}
+html[data-estilo-grafico="plano"] #seccion-configuracion .form-input:focus,
+html[data-estilo-grafico="plano"] #seccion-configuracion .select-custom-boton:focus-visible { outline: 0; border-bottom: 2px solid var(--accent-1); }
+
+/* 7. Botones: uno sólido (el principal) y el resto, texto plano */
+html[data-estilo-grafico="plano"] #seccion-configuracion .btn { border-radius: var(--pl-radio); font-weight: 600; box-shadow: none; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .btn-primary { background: var(--accent-1); background-image: none; color: var(--on-accent); border: 0; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .btn-primary:hover { box-shadow: none; filter: brightness(.92); }
+html[data-estilo-grafico="plano"] #seccion-configuracion .btn:not(.btn-primary) {
+  background: none; border: 0; color: var(--text-primary); padding-left: 0; padding-right: 0;
+}
+html[data-estilo-grafico="plano"] #seccion-configuracion .btn:not(.btn-primary):hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .btn-danger,
+html[data-estilo-grafico="plano"] #seccion-configuracion .btn-discreto-peligro { color: var(--color-danger); }
+
+/* 8. Subgrupos y listas: sin marco; filas separadas por una línea */
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-grupo { border: 0; background: none; padding: 0; gap: 22px; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-grupo #ajuste-iconos-nav { border-top: 0; padding-top: 0; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .fila-nav-orden {
+  background: none; border: 0; border-bottom: 1px solid var(--pl-linea); border-radius: 0; padding: 12px 0;
+}
+html[data-estilo-grafico="plano"] #seccion-configuracion .fila-nav-orden:hover { background: none; border-bottom-color: var(--pl-linea-fuerte); }
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-icono-vista { background: none; border: 0; border-radius: var(--pl-radio); }
+
 /* ---------- Móvil ---------- */
 @media (max-width: 600px) {
   html[data-estilo-grafico="gaceta"] #seccion-configuracion .glass-card { padding: 16px; }
   html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario { padding: 20px 16px; }
+  html[data-estilo-grafico="plano"] #seccion-configuracion .pill-group { gap: 16px; }
   html[data-estilo-grafico="orbita"] #seccion-configuracion { border-radius: 24px; padding: 18px 16px 10px; }
   html[data-estilo-grafico="orbita"] #seccion-configuracion .ajuste-usuario > .ajuste-usuario-avatar { width: 72px; height: 72px; }
   html[data-estilo-grafico="orbita"] #seccion-configuracion .ajuste-seccion-cabecera h2 { font-size: calc(var(--enc-fs-titulo, 1.21875rem) * 1.25); }
