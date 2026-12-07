@@ -31,18 +31,18 @@ export const ESTILOS_GRAFICOS = [
 // sobre el color principal de la paleta; `dl` ajusta la luminosidad (OKLCH).
 export const ARMONIAS = [
   { id: "paleta", nombre: "Solo mi paleta", desc: "Usa únicamente los dos acentos de tu paleta." },
-  { id: "monocromatica", nombre: "Monocromática", desc: "Variaciones de luz del mismo color. La más sobria.", ang: [0, 0, 0], dl: [0, 0.1, -0.1] },
-  { id: "analoga", nombre: "Análoga", desc: "Colores vecinos en el círculo cromático. Tranquila.", ang: [0, 1, -1], dl: [0, 0, 0], usaSep: true },
-  { id: "complementaria", nombre: "Complementaria", desc: "El color opuesto: mucho contraste y energía.", ang: [0, 180, 180], dl: [0, 0, 0.08] },
-  { id: "dividida", nombre: "Compl. dividida", desc: "Los dos colores a los lados del opuesto. Viva sin ser agresiva.", ang: [0, 180, 180], dl: [0, 0, 0], usaSep: true, dividida: true },
-  { id: "triadica", nombre: "Triádica", desc: "Tres colores separados 120°. La más colorida.", ang: [0, 120, 240], dl: [0, 0, 0] },
-  { id: "personalizada", nombre: "Personalizada", desc: "Tú eliges hasta tres matices de apoyo." },
+  { id: "monocromatica", nombre: "Un solo color", desc: "Tonos claros y oscuros de tu color. La más sobria.", ang: [0, 0, 0], dl: [0, 0.1, -0.1] },
+  { id: "analoga", nombre: "Colores vecinos", desc: "Tonos cercanos a tu color. Tranquila.", ang: [0, 1, -1], dl: [0, 0, 0], usaSep: true },
+  { id: "complementaria", nombre: "Color opuesto", desc: "Suma el color contrario al tuyo: mucho contraste.", ang: [0, 180, 180], dl: [0, 0, 0.08] },
+  { id: "dividida", nombre: "Opuesto suave", desc: "Dos colores junto al opuesto. Viva sin ser agresiva.", ang: [0, 180, 180], dl: [0, 0, 0], usaSep: true, dividida: true },
+  { id: "triadica", nombre: "Tres colores", desc: "Tres tonos bien separados. La más colorida.", ang: [0, 120, 240], dl: [0, 0, 0] },
+  { id: "personalizada", nombre: "A mi gusto", desc: "Tú eliges hasta tres tonos." },
 ];
 export const VIDAS = [
-  { id: "sobrio", nombre: "Sobrio", desc: "El color solo aparece en lo activo." },
-  { id: "suave", nombre: "Suave", desc: "Tinte leve y marcas de color en los títulos." },
-  { id: "vivo", nombre: "Vivo", desc: "Cada sección con su propio matiz." },
-  { id: "total", nombre: "Total", desc: "Secciones como bloques de color pleno." },
+  { id: "sobrio", nombre: "Mínimo", desc: "El color solo aparece en lo que está activo." },
+  { id: "suave", nombre: "Suave", desc: "Fondo con un toque de color y marcas en los títulos." },
+  { id: "vivo", nombre: "Alto", desc: "Cada sección con su propio color." },
+  { id: "total", nombre: "Máximo", desc: "Los títulos de sección son bloques de color." },
 ];
 export const DENSIDADES = [
   { id: "comoda", nombre: "Cómoda", desc: "Más aire y zonas táctiles grandes." },
@@ -50,24 +50,16 @@ export const DENSIDADES = [
 ];
 
 export const ESQUINAS = [
-  { id: "estilo", nombre: "Las del estilo", desc: "Cada estilo trae las suyas." },
+  { id: "estilo", nombre: "Según el diseño", desc: "Cada diseño trae las suyas." },
   { id: "rectas", nombre: "Rectas", desc: "Casi sin redondeo." },
   { id: "suaves", nombre: "Suaves", desc: "Redondeo medio." },
   { id: "redondas", nombre: "Redondas", desc: "Cápsulas y esquinas amplias." },
 ];
 export const TIPOGRAFIAS = [
-  { id: "estilo", nombre: "La del estilo", desc: "Cada estilo trae la suya." },
+  { id: "estilo", nombre: "Según el diseño", desc: "Cada diseño trae la suya." },
   { id: "app", nombre: "La de la app", desc: "La letra de siempre." },
   { id: "geometrica", nombre: "Geométrica", desc: "Space Grotesk: moderna y redonda.", fuente: "Space+Grotesk:wght@400;500;600;700" },
   { id: "editorial", nombre: "Editorial", desc: "Archivo y Source Sans: sobria y clara.", fuente: "Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;500;600" },
-];
-// Looks rápidos: combinaciones listas, de cómodas a atrevidas.
-export const LOOKS = [
-  { id: "enfoque", nombre: "Enfoque", desc: "Cómodo y sin ruido, para estudiar.", estilo: "plano", armonia: "paleta", vida: "sobrio", densidad: "comoda" },
-  { id: "campus", nombre: "Campus", desc: "Tarjetas de siempre, cercano.", estilo: "tarjetas", armonia: "paleta", vida: "suave", densidad: "comoda" },
-  { id: "oficina", nombre: "Oficina", desc: "Profesional y compacto.", estilo: "gaceta", armonia: "monocromatica", vida: "suave", densidad: "compacta" },
-  { id: "orbita", nombre: "Órbita", desc: "Atrevido y suave.", estilo: "orbita", armonia: "analoga", vida: "vivo", densidad: "comoda" },
-  { id: "pop", nombre: "Pop", desc: "Atrevido y vibrante.", estilo: "bloques", armonia: "triadica", vida: "total", densidad: "comoda" },
 ];
 const MAX_LOOKS_PROPIOS = 6;
 
@@ -179,47 +171,45 @@ function chips(grupo, lista, actual, extra = () => "") {
     </button>`).join("")}</div>`;
 }
 
-function construirOpciones(cont, v) {
+function construirOpciones(cont, v, abierto) {
+  // «Tarjetas» no usa estas opciones: se avisa en vez de mostrar controles que no hacen nada.
+  if (v.estilo === "tarjetas") {
+    cont.innerHTML = `<p class="muted ajuste-subtitulo eg-aviso">Para cambiar colores extra, esquinas o letra, elige otro diseño arriba.</p>`;
+    return;
+  }
   const punto = (x) => {
     const c = coloresDeArmonia(x.id, v).c;
     return `<span class="eg-puntos" aria-hidden="true">${c.map((k) => `<i style="background:${k}"></i>`).join("")}</span>`;
   };
   const arm = ARMONIAS.find((x) => x.id === v.armonia);
   const sep = arm?.usaSep ? `
-    <label class="eg-deslizador"><span>Separación de tonos: <b id="eg-sep-valor">${v.separacion}°</b></span>
+    <label class="eg-deslizador"><span>Qué tan separados: <b id="eg-sep-valor">${v.separacion}°</b></span>
       <input type="range" min="10" max="60" step="5" value="${v.separacion}" data-eg-sep></label>` : "";
   const mat = v.armonia === "personalizada" ? `<div class="eg-matices">${v.matices.map((h, i) => `
-    <label class="eg-deslizador"><span>Matiz ${i + 1}: <b>${h}°</b></span>
+    <label class="eg-deslizador"><span>Color ${i + 1}: <b>${h}°</b></span>
       <input type="range" class="eg-tono" min="0" max="360" step="5" value="${h}" data-eg-matiz="${i}"></label>`).join("")}</div>` : "";
-  const looks = [...LOOKS.map((l) => ({ ...l, propio: false })), ...v.looks.map((l) => ({ ...l, propio: true, desc: "Tu look guardado." }))];
-  const chipLook = (l) => `
+  const grupo = (titulo, ayuda, cuerpo) => `<div class="eg-bloque"><span class="form-label">${titulo}</span><p class="muted ajuste-subtitulo">${ayuda}</p>${cuerpo}</div>`;
+  const propios = v.looks.map((l) => `
     <span class="eg-look">
-      <button type="button" class="eg-chip${lookCoincide(l, v) ? " active" : ""}" role="radio" aria-checked="${lookCoincide(l, v)}" data-eg-look="${l.id}" title="${l.desc}"><span>${l.nombre}</span></button>
-      ${l.propio ? `<button type="button" class="eg-look-borrar" data-eg-look-borrar="${l.id}" aria-label="Borrar el look ${l.nombre}" title="Borrar">✕</button>` : ""}
-    </span>`;
-  const guardarLook = v.looks.length < MAX_LOOKS_PROPIOS ? `
-    <div class="eg-guardar-look"><input type="text" class="form-input" id="eg-look-nombre" maxlength="24" placeholder="Nombre de tu look" aria-label="Nombre de tu look">
-      <button type="button" class="btn btn-secondary" data-eg-look-guardar>Guardar mi look</button></div>` : `<p class="muted ajuste-subtitulo">Llegaste al máximo de ${MAX_LOOKS_PROPIOS} looks propios. Borra uno para guardar otro.</p>`;
+      <button type="button" class="eg-chip${lookCoincide(l, v) ? " active" : ""}" data-eg-look="${l.id}" title="Aplicar «${l.nombre}»"><span>${l.nombre}</span></button>
+      <button type="button" class="eg-look-borrar" data-eg-look-borrar="${l.id}" aria-label="Borrar «${l.nombre}»" title="Borrar">✕</button>
+    </span>`).join("");
+  const guardar = v.looks.length < MAX_LOOKS_PROPIOS ? `
+    <div class="eg-guardar-look"><input type="text" class="form-input" id="eg-look-nombre" maxlength="24" placeholder="Ponle un nombre" aria-label="Nombre de tu combinación">
+      <button type="button" class="btn btn-secondary" data-eg-look-guardar>Guardar lo de arriba</button></div>` : `<p class="muted ajuste-subtitulo">Ya tienes ${MAX_LOOKS_PROPIOS}. Borra una para guardar otra.</p>`;
   cont.innerHTML = `
-    <div class="eg-bloque"><span class="form-label">Looks rápidos</span>
-      <p class="muted ajuste-subtitulo">Combinaciones listas con un toque, de cómodas a atrevidas. Después puedes ajustar cada detalle.</p>
-      <div class="eg-chips" role="radiogroup" aria-label="Looks rápidos">${looks.map(chipLook).join("")}</div>${guardarLook}</div>
-    <div class="eg-bloque"><span class="form-label">Armonía de color</span>
-      <p class="muted ajuste-subtitulo">De dónde salen los colores de apoyo. Todos parten de tu paleta. <em>${arm?.desc || ""}</em></p>
-      ${chips("armonia", ARMONIAS, v.armonia, punto)}${sep}${mat}</div>
-    <div class="eg-bloque"><span class="form-label">Vida</span>
-      <p class="muted ajuste-subtitulo">Cuánto color se usa en la pantalla.</p>
-      ${chips("vida", VIDAS, v.vida)}</div>
-    <div class="eg-bloque"><span class="form-label">Densidad</span>
-      <p class="muted ajuste-subtitulo">Cuánto aire hay entre los elementos.</p>
-      ${chips("densidad", DENSIDADES, v.densidad)}</div>
-    <div class="eg-bloque"><span class="form-label">Esquinas</span>
-      <p class="muted ajuste-subtitulo">Qué tan redondeados son botones, selectores y bloques.</p>
-      ${chips("esquinas", ESQUINAS, v.esquinas)}</div>
-    <div class="eg-bloque"><span class="form-label">Tipografía</span>
-      <p class="muted ajuste-subtitulo">La letra de Configuración y del menú lateral.</p>
-      ${chips("tipo", TIPOGRAFIAS, v.tipo)}</div>
-    <div class="eg-bloque"><button type="button" class="btn btn-secondary" data-eg-reset>Volver al diseño original</button></div>`;
+    <details class="eg-avanzado"${abierto ? " open" : ""}>
+      <summary><span>Ajustes avanzados del diseño</span><small>Colores extra, esquinas, letra y más</small></summary>
+      <div class="eg-avanzado-cuerpo">
+        ${grupo("Colores extra", "Además de tu paleta, la app puede usar tonos que combinan con ella. " + (arm?.desc || ""), chips("armonia", ARMONIAS, v.armonia, punto) + sep + mat)}
+        ${grupo("Cantidad de color", "Qué tanto color se ve en la pantalla.", chips("vida", VIDAS, v.vida))}
+        ${grupo("Espaciado", "Cuánto aire hay entre las cosas.", chips("densidad", DENSIDADES, v.densidad))}
+        ${grupo("Esquinas", "Qué tan redondeados son botones y bloques.", chips("esquinas", ESQUINAS, v.esquinas))}
+        ${grupo("Letra", "El tipo de letra de Configuración y del menú.", chips("tipo", TIPOGRAFIAS, v.tipo))}
+        ${grupo("Mis combinaciones", "Guarda tus ajustes de arriba con un nombre para volver a ellos cuando quieras.", (propios ? `<div class="eg-chips">${propios}</div>` : "") + guardar)}
+        <button type="button" class="btn btn-secondary eg-reset" data-eg-reset>Volver al diseño original</button>
+      </div>
+    </details>`;
 }
 
 const CAMPOS_LOOK = ["estilo", "armonia", "vida", "densidad", "separacion", "matices", "esquinas", "tipo"];
@@ -240,7 +230,10 @@ export function inicializarEstiloGraficoAjustes() {
   const opc = document.getElementById("ajuste-eg-opciones");
   if (!cont || !estado.datos?.configuracion) return;
   let v = leer(estado.datos);
-  const refrescar = () => { construirMosaicos(cont, v.estilo); if (opc) construirOpciones(opc, v); pintar(v); };
+  const refrescar = () => {
+    const abierto = !!opc?.querySelector("details.eg-avanzado[open]");
+    construirMosaicos(cont, v.estilo); if (opc) construirOpciones(opc, v, abierto); pintar(v);
+  };
   refrescar();
   IDS.forEach((id) => cargarFuente(id)); // las vistas previas necesitan su fuente
   if (cont.dataset.listenerEstiloGrafico) return;
@@ -271,7 +264,7 @@ export function inicializarEstiloGraficoAjustes() {
     else if (b.dataset.egEsquinas) guardar({ eg_esquinas: b.dataset.egEsquinas });
     else if (b.dataset.egTipo) guardar({ eg_tipo: b.dataset.egTipo });
     else if (b.dataset.egLook) {
-      const l = [...LOOKS, ...v.looks].find((x) => x.id === b.dataset.egLook);
+      const l = v.looks.find((x) => x.id === b.dataset.egLook);
       if (!l) return;
       guardar(cfgDeLook(l));
     } else if (b.dataset.egLookBorrar) guardar({ eg_looks: v.looks.filter((x) => x.id !== b.dataset.egLookBorrar) });

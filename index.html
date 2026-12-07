@@ -490,49 +490,51 @@
           <button type="button" class="ajuste-seccion-cabecera"><h2 class="texto-encabezado-seccion">Personalizar</h2><span class="ajuste-seccion-chevron">▾</span></button>
           <div class="ajuste-seccion-cuerpo">
 
-          <!-- Estilo gráfico: los mosaicos los dibuja js/ui/estilo-grafico.js. Estilos en css/estilos-graficos.css. -->
+          <div>
+            <span class="form-label">Apariencia</span>
+            <div class="eg-modo-switch" id="selector-modos-apariencia" role="group" aria-label="Apariencia">
+              <button type="button" class="eg-modo-btn" data-modo-tema="light" aria-label="Modo claro" title="Modo claro"><svg class="eg-ico eg-sol" viewBox="0 0 32 32" aria-hidden="true"><g class="eg-sol-rayos" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"><path d="M16 3.2v3.2M16 25.6v3.2M3.2 16h3.2M25.6 16h3.2M6.9 6.9l2.3 2.3M22.8 22.8l2.3 2.3M25.1 6.9l-2.3 2.3M9.2 22.8l-2.3 2.3"/></g><circle class="eg-sol-nucleo" cx="16" cy="16" r="6.4" fill="#FFC53D"/><circle cx="14.1" cy="14.1" r="2.3" fill="#FFE49A" opacity=".85"/></svg></button>
+              <button type="button" class="eg-modo-btn" data-modo-tema="dark" aria-label="Modo color" title="Modo color"><svg class="eg-ico eg-arco" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="2.3"><path class="a1" pathLength="1" d="M3.5 24.5a12.5 12.5 0 0 1 25 0" stroke="#FF4D6D"/><path class="a2" pathLength="1" d="M7.2 24.5a8.8 8.8 0 0 1 17.6 0" stroke="#FFB020"/><path class="a3" pathLength="1" d="M10.9 24.5a5.1 5.1 0 0 1 10.2 0" stroke="#3DDC97"/></g><circle class="a4" cx="16" cy="24.5" r="1.7" fill="#4C8DFF"/></svg></button>
+              <button type="button" class="eg-modo-btn" data-modo-tema="true-dark" aria-label="Modo oscuro" title="Modo oscuro"><svg class="eg-ico eg-luna" viewBox="0 0 32 32" aria-hidden="true"><path class="eg-luna-cuerpo" d="M26.2 19.6A11 11 0 0 1 12.4 5.8 11 11 0 1 0 26.2 19.6z" fill="#DCE3FF"/><circle cx="19.6" cy="22.2" r="1.3" fill="#B7C3F5"/><circle cx="14.4" cy="17.8" r="1" fill="#B7C3F5"/><path class="eg-estrella e1" d="M24.4 5.2l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z" fill="#fff"/><circle class="eg-estrella e2" cx="28" cy="13.6" r="1" fill="#fff"/></svg></button>
+            </div>
+          </div>
+
+<div>
+            <span class="form-label">Paleta de color</span>
+            <div class="palette-grid" id="grid-paletas"></div>
+          </div>
+
+<div id="ajuste-tamano-texto">
+            <span class="form-label">Tamaño de letra</span>
+            <p class="muted ajuste-subtitulo">El contenido se ajusta para que el texto no se corte.</p>
+            <div class="pill-group" role="group" aria-label="Tamaño de letra">
+              <button type="button" class="pill-item pill-tamano" data-tamano-texto="pequeno" aria-label="Pequeño" title="Pequeño"><span class="aa aa-pequeno" aria-hidden="true">Aa</span></button>
+              <button type="button" class="pill-item pill-tamano" data-tamano-texto="mediano" aria-label="Mediano" title="Mediano"><span class="aa aa-mediano" aria-hidden="true">Aa</span></button>
+              <button type="button" class="pill-item pill-tamano" data-tamano-texto="grande" aria-label="Grande" title="Grande"><span class="aa aa-grande" aria-hidden="true">Aa</span></button>
+            </div>
+          </div>
+
+<!-- Estilo gráfico: los mosaicos los dibuja js/ui/estilo-grafico.js. Estilos en css/estilos-graficos.css. -->
           <div id="ajuste-estilo-grafico">
-            <span class="form-label" id="label-estilo-grafico">Estilo gráfico</span>
-            <p class="muted ajuste-subtitulo">Cambia la forma de la pantalla, no tus colores. Por ahora solo se ve en Configuración.</p>
+            <span class="form-label" id="label-estilo-grafico">Diseño de la app</span>
+            <p class="muted ajuste-subtitulo">Elige cómo se ve y se organiza la app. Tus colores no cambian.</p>
             <div id="ajuste-estilo-grafico-mosaicos" role="radiogroup" aria-labelledby="label-estilo-grafico"></div>
 <div id="ajuste-eg-opciones"></div>
           </div>
 
-          <div id="ajuste-tamano-texto">
-            <span class="form-label">Tamaño de letra</span>
-            <p class="muted ajuste-subtitulo">El contenido se ajusta para que el texto no se corte.</p>
-            <div class="pill-group" role="group" aria-label="Tamaño de letra">
-              <button type="button" class="pill-item" data-tamano-texto="pequeno">Pequeño</button>
-              <button type="button" class="pill-item" data-tamano-texto="mediano">Mediano</button>
-              <button type="button" class="pill-item" data-tamano-texto="grande">Grande</button>
-            </div>
-          </div>
-
-          <div>
-            <span class="form-label">Apariencia</span>
-            <div class="pill-group selector-modos-apariencia" id="selector-modos-apariencia" role="group" aria-label="Apariencia">
-              <button type="button" class="pill-item" data-modo-tema="light">Modo claro</button>
-              <button type="button" class="pill-item" data-modo-tema="dark">Modo color</button>
-              <button type="button" class="pill-item" data-modo-tema="true-dark">Modo oscuro</button>
-            </div>
-          </div>
-          <div>
+<div>
             <span class="form-label">Calidad</span>
             <p class="muted ajuste-subtitulo">Fancy puede usar más recursos en algunos dispositivos.</p>
             <div class="row-between"><span>Modo fancy</span><label class="switch switch-tema"><input type="checkbox" id="switch-rendimiento"><span class="track"><span class="thumb"></span></span></label></div>
           </div>
-          <div>
+
+<div>
             <span class="form-label">Menú lateral</span>
             <p class="muted ajuste-subtitulo">Se contrae solo si hace falta espacio.</p>
             <div class="row-between"><span>No contraer</span><label class="switch switch-tema"><input type="checkbox" id="switch-no-contraer-menu"><span class="track"><span class="thumb"></span></span></label></div>
           </div>
 
-          <div>
-            <span class="form-label">Paleta de color</span>
-            <div class="palette-grid" id="grid-paletas"></div>
-          </div>
-
-          <div>
+<div>
             <span class="form-label">Navegación</span>
             <p class="muted ajuste-subtitulo">Elige qué secciones mostrar y arrastra <span class="handle-mover" style="display:inline; padding:0 2px; cursor:default;">⋮⋮</span> para cambiar el orden. Resumen y Configuración quedan fijos.</p>
             <div id="lista-nav-oculta" class="stack" style="gap:8px;"></div>
