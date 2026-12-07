@@ -34,7 +34,7 @@
   width: 20px; height: 20px; border-radius: 50%; font-size: .72rem;
   background: var(--accent-1); color: var(--on-accent);
 }
-.eg-mosaico-desc { font-size: .82rem; color: var(--text-muted); line-height: 1.35; }
+.eg-mosaico-desc { font-size: .9rem; color: var(--text-muted); line-height: 1.35; }
 
 /* Maqueta: mini pantalla de Ajustes con las reglas de cada estilo (en miniatura) */
 .eg-maq {
@@ -421,7 +421,8 @@ html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion { gap: 
 html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion-cabecera { padding: 16px 0; gap: 12px; }
 html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion-cabecera h2 { font-weight: 700; letter-spacing: -.01em; color: var(--text-primary); }
 html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion-chevron {
-  background: none; box-shadow: none; border: 0; margin: 0; width: auto; height: auto; color: var(--text-muted);
+  display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+  background: none; box-shadow: none; border: 0; margin: 0; color: var(--text-secondary); font-size: 1.1rem;
 }
 html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion:not(.colapsada) .ajuste-seccion-chevron { color: var(--accent-1); }
 html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion-cabecera:focus-visible { outline: 2px solid var(--accent-1); outline-offset: 2px; border-radius: 0; }
@@ -459,8 +460,9 @@ html[data-estilo-grafico="plano"] #seccion-configuracion .btn { border-radius: v
 html[data-estilo-grafico="plano"] #seccion-configuracion .btn-primary { background: var(--accent-1); background-image: none; color: var(--on-accent); border: 0; }
 html[data-estilo-grafico="plano"] #seccion-configuracion .btn-primary:hover { box-shadow: none; filter: brightness(.92); }
 html[data-estilo-grafico="plano"] #seccion-configuracion .btn:not(.btn-primary) {
-  background: none; border: 0; color: var(--text-primary); padding-left: 0; padding-right: 0;
+  background: none; border: 0; color: var(--text-primary); padding-left: 4px; padding-right: 4px;
 }
+html[data-estilo-grafico="plano"] #seccion-configuracion .btn:not(.btn-primary):not(.btn-block):hover { background: color-mix(in srgb, var(--text-primary) 8%, transparent); }
 html[data-estilo-grafico="plano"] #seccion-configuracion .btn:not(.btn-primary):hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
 html[data-estilo-grafico="plano"] #seccion-configuracion .btn-danger,
 html[data-estilo-grafico="plano"] #seccion-configuracion .btn-discreto-peligro { color: var(--color-danger); }
@@ -490,16 +492,16 @@ html[data-estilo-grafico="plano"] #seccion-configuracion .fila-nav-orden { font-
 
 /* ---- Pantalla ancha: el cuerpo de cada sección se reparte en dos columnas ---- */
 html[data-estilo-grafico="plano"] #seccion-configuracion { container-type: inline-size; container-name: pl-config; }
-@container pl-config (min-width: 820px) {
+@container pl-config (min-width: 700px) {
   /* Columnas que se equilibran solas: lo alto (Navegación) no deja huecos en la otra columna */
   html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion:not(.colapsada) > .ajuste-seccion-cuerpo {
-    display: block; column-count: 2; column-gap: 64px; column-fill: balance;
+    display: block; column-count: 2; column-gap: 48px; column-fill: balance;
   }
   html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion-cuerpo > * { break-inside: avoid; margin-bottom: 30px; }
   /* Lo que necesita aire o es largo ocupa todo el ancho */
   html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion-cuerpo > :is(
     #ajuste-estilo-grafico, #ajuste-personalizar-marca, #ajuste-intro-apertura, #lista-enlaces,
-    .muted, .btn-block, .glass-card, .row-between, .creditos-bloque, #seccion-datos-respaldo
+    .muted, .btn-block
   ) { column-span: all; margin-top: 4px; }
   /* Personalizar: logo e iconos del menú lado a lado dentro de su grupo */
   html[data-estilo-grafico="plano"] #seccion-configuracion #ajuste-personalizar-marca {
@@ -507,6 +509,31 @@ html[data-estilo-grafico="plano"] #seccion-configuracion { container-type: inlin
   }
   html[data-estilo-grafico="plano"] #seccion-configuracion #ajuste-personalizar-marca > #ajuste-iconos-nav { grid-column: 1 / -1; }
 }
+
+/* =========================================================================
+   LEGIBILIDAD COMÚN a Órbita, Gaceta y Plano
+   Mínimos pensados para la vista y el dedo: texto de 14 px o más (salvo las
+   etiquetas de la paleta, que viven dentro de un cuadrito) y áreas táctiles
+   de 40–44 px. «Tarjetas» no se toca.
+   ========================================================================= */
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion {
+  --eg-min-toque: 44px;
+}
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion :is(.form-label, #label-estilo-grafico) { font-size: 1rem; }
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion :is(.muted, .ajuste-subtitulo, .finanzas-perfil-detalle, .creditos-etiqueta, .creditos-feedback-texto) { font-size: .92rem !important; line-height: 1.5; }
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .badge { font-size: .85rem; padding: 5px 12px; }
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .pill-item { font-size: 1rem; min-height: var(--eg-min-toque); display: inline-flex; align-items: center; justify-content: center; }
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .btn { min-height: var(--eg-min-toque); font-size: 1rem; }
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .btn-discreto { min-height: 40px; font-size: .95rem; }
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .btn[title]:not(.btn-block) { min-width: var(--eg-min-toque); }
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .form-input,
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .select-custom-boton { min-height: var(--eg-min-toque); font-size: 1rem; }
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .ajuste-seccion-cabecera { min-height: 56px; }
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .ajuste-seccion-chevron { min-width: 40px; min-height: 40px; font-size: 1.1rem; }
+/* Paleta: cuadros más grandes y etiqueta legible */
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .palette-swatch { font-size: .75rem; font-weight: 700; min-width: 64px; min-height: 64px; }
+/* Tabla de días del Horario */
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .tabla-dias-horario-header span { font-size: .85rem; }
 
 /* ---------- Móvil ---------- */
 @media (max-width: 600px) {
