@@ -25,6 +25,15 @@ Exporta:
 * `mostrarToastAccion(mensaje, textoBoton, alConfirmar)` — muestra un toast persistente con un botón de acción, para avisos que requieren confirmación del usuario en vez de desvanecerse solos.
 * `restaurarEstadoSidebar()` — restaura el estado colapsado/expandido del sidebar guardado en localStorage.
 
+### estilo-grafico.js
+Propósito: Selector «Estilo gráfico» de Configuración > Personalizar (mosaicos Tarjetas / Plano / Gaceta / Órbita / Bloques; armonía (OKLCH relativo), vida y densidad (`eg_armonia`, `eg_vida`, `eg_densidad`, `eg_separacion`, `eg_matices`)). Solo pone `data-estilo-grafico` en `<html>`; los estilos viven en `css/estilos-graficos.css` y no definen colores propios (usan la paleta activa). Se guarda en `configuracion.estilo_grafico`.
+Depende de: core/schema.js, core/storage/storage-sync.js, core/storage/storage.js
+Exporta:
+
+* `ESTILOS_GRAFICOS` — lista de estilos (`id`, `nombre`, `descripcion`, `fuente`).
+* `aplicarEstiloGrafico(datos)` — aplica el estilo guardado al arrancar o tras sincronizar; sin valor = `tarjetas`.
+* `inicializarEstiloGraficoAjustes()` — dibuja los mosaicos en `#ajuste-estilo-grafico-mosaicos` y guarda la elección.
+
 ### paleta-personalizada.js
 Propósito: Flujo para crear una paleta de colores personalizada ("Crear mi paleta", 15ª opción del selector de paletas), generado 100% por JS (overlay + modal).
 Depende de: core/schema.js, core/storage/storage-sync.js, core/storage/storage.js, ui/tema.js
@@ -61,3 +70,9 @@ Exporta:
 * `calcularVariablesDerivadas(colores)` — a partir de los 6 colores elegidos por el usuario, calcula todas las variables CSS derivadas que necesita una paleta (texto, paneles, glows, badges, etc.).
 * `aplicarColoresPersonalizadosInline(colores)` — aplica las variables derivadas como estilos inline sobre `:root` (mayor prioridad que las reglas `[data-palette]`).
 * `limpiarColoresPersonalizadosInline()` — remueve todas las variables CSS inline de la paleta personalizada, para volver limpio a una paleta fija.
+
+- v3.30.15 · estilo-grafico.js: se quita coloresDeArmonia(); TIPOGRAFIAS con 12 opciones.
+
+- v3.30.16 · TIPOGRAFIAS: 7 letras bien distintas (incluye píxel tipo Minecraft).
+
+- v3.30.17 · las letras se pintan en #ajuste-eg-letra; nueva letra Fancy.

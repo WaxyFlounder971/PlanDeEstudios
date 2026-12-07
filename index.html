@@ -64,7 +64,7 @@
 </script>
 <link rel="stylesheet" href="css/design-system.css?v=3.27.25">
 <link rel="stylesheet" href="css/personalizar-marca.css?v=1">
-<link rel="stylesheet" href="css/estilos-graficos.css?v=2">
+<link rel="stylesheet" href="css/estilos-graficos.css?v=3">
 <link rel="icon" type="image/png" href="imagenes/LogoAppFolder-512.png" data-app-favicon>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2563EB">
@@ -488,7 +488,12 @@
 
         <section class="glass-card stack ajuste-seccion colapsada">
           <button type="button" class="ajuste-seccion-cabecera"><h2 class="texto-encabezado-seccion">Personalizar</h2><span class="ajuste-seccion-chevron">▾</span></button>
-          <div class="ajuste-seccion-cuerpo">
+          <div class="ajuste-seccion-cuerpo eg-personalizar">
+
+                    <div>
+            <span class="form-label">Paleta de color</span>
+            <div class="palette-grid" id="grid-paletas"></div>
+          </div>
 
           <div class="eg-fila-doble">
           <div>
@@ -509,29 +514,27 @@
           </div>
           </div>
 
-<div>
-            <span class="form-label">Paleta de color</span>
-            <div class="palette-grid" id="grid-paletas"></div>
-          </div>
+          <div id="ajuste-eg-letra"></div>
 
-<!-- Estilo gráfico: los mosaicos los dibuja js/ui/estilo-grafico.js. Estilos en css/estilos-graficos.css. -->
-          <div id="ajuste-estilo-grafico">
-            <span class="form-label" id="label-estilo-grafico">Diseño de la app</span>
-            <p class="muted ajuste-subtitulo">Elige cómo se ve y se organiza la app. Tus colores no cambian.</p>
-            <div id="ajuste-estilo-grafico-mosaicos" role="radiogroup" aria-labelledby="label-estilo-grafico"></div>
-<div id="ajuste-eg-opciones"></div>
-          </div>
-
+          <div class="eg-fila-doble eg-fila-ajustes">
 <div>
             <span class="form-label">Calidad</span>
             <p class="muted ajuste-subtitulo">Fancy puede usar más recursos en algunos dispositivos.</p>
             <div class="row-between"><span>Modo fancy</span><label class="switch switch-tema"><input type="checkbox" id="switch-rendimiento"><span class="track"><span class="thumb"></span></span></label></div>
           </div>
-
 <div>
             <span class="form-label">Menú lateral</span>
             <p class="muted ajuste-subtitulo">Se contrae solo si hace falta espacio.</p>
             <div class="row-between"><span>No contraer</span><label class="switch switch-tema"><input type="checkbox" id="switch-no-contraer-menu"><span class="track"><span class="thumb"></span></span></label></div>
+          </div>
+</div>
+
+          <!-- Estilo gráfico: los mosaicos los dibuja js/ui/estilo-grafico.js. Estilos en css/estilos-graficos.css. -->
+          <div id="ajuste-estilo-grafico">
+            <span class="form-label" id="label-estilo-grafico">Diseño de la app</span>
+            <p class="muted ajuste-subtitulo">Elige cómo se ve y se organiza la app. Tus colores no cambian.</p>
+            <div id="ajuste-estilo-grafico-mosaicos" role="radiogroup" aria-labelledby="label-estilo-grafico"></div>
+<div id="ajuste-eg-opciones"></div>
           </div>
 
 <div>

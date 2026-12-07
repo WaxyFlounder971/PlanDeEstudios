@@ -92,3 +92,11 @@ Cambio 2026-11-13 (Horario angosto): «+» de la barra inferior sin resplandor; 
 Cambio 2026-11-13 (alineación de la barra superior móvil): ◀ (`.te-det-volver`) y ⋮ (`.agenda-btn-ajustes`, `.te-det-config` dentro de `.mobile-topbar`) se dibujan con CSS (puntos/triángulo centrados en su caja) en vez de caracteres, para que queden al mismo nivel que ☰ y 🔗 sin depender de la tipografía. Bloque final de `css/design-system.css`.
 
 Cambio 2026-11-13 (Finanzas angosta): en <900px la barra superior muestra título + subtítulo de la pantalla de Finanzas activa en vez del logo «Wapper» (`finanzas` en `SECCIONES_CON_CTX`, publicado desde `construirEncabezadoFinanzas`), el encabezado de la página se oculta y el ojo de «Ocultar importes» pasa a la esquina superior derecha de la primera tarjeta de Inicio (`.finanzas-ojo--tarjeta`). Movimientos ya no tiene fila propia de título + «Añadir movimiento». Bloque final de `css/design-system.css`.
+
+## css/estilos-graficos.css
+Propósito: estilos gráficos alternativos («Órbita», «Gaceta» = Contemporary Editorial y «Plano» = sin tarjetas, color plano, «Bloques» = bloques de color plano, desplegable «Ajustes avanzados del diseño» (armonía, cantidad de color, espaciado, esquinas, letra, combinaciones guardadas), tipografía, selector «Aa» y el interruptor animado sol/arcoíris/luna (`.eg-modo-switch`), más Vida (sobrio/suave/vivo/total), Densidad y filas título-izquierda/control-derecha vía `data-eg-vida`, `data-eg-densidad` y `--eg-c1..3`; esta usa tokens `--ed-*` derivados de la paleta) activados con `<html data-estilo-grafico="orbita|gaceta">`; «tarjetas» es el CSS normal. No define colores: solo usa las variables de la paleta (`--bg-canvas`, `--text-primary`, `--accent-1`…). Hoy actúa solo sobre `#seccion-configuracion`; incluye también los mosaicos del selector (`.eg-mosaico`, `.eg-maq-*`).
+Depende de: variables de `design-system.css`. Se referencia desde `index.html`.
+
+- v3.30.15 · estilos-graficos.css: .eg-fila-doble, .eg-tam-switch, .eg-letras; se quitan Vida/Armonía.
+
+- v3.30.17 · Personalizar centrado; nuevo orden; mosaicos 5 o 3+2; letras 4+4.
