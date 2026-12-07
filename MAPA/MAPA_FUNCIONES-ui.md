@@ -26,7 +26,7 @@ Exporta:
 * `restaurarEstadoSidebar()` — restaura el estado colapsado/expandido del sidebar guardado en localStorage.
 
 ### estilo-grafico.js
-Propósito: Selector «Estilo gráfico» de Configuración > Personalizar (mosaicos Tarjetas / Órbita / Gaceta / Plano). Solo pone `data-estilo-grafico` en `<html>`; los estilos viven en `css/estilos-graficos.css` y no definen colores propios (usan la paleta activa). Se guarda en `configuracion.estilo_grafico`.
+Propósito: Selector «Estilo gráfico» de Configuración > Personalizar (mosaicos Tarjetas / Plano / Gaceta / Órbita / Bloques; armonía (OKLCH relativo), vida y densidad (`eg_armonia`, `eg_vida`, `eg_densidad`, `eg_separacion`, `eg_matices`)). Solo pone `data-estilo-grafico` en `<html>`; los estilos viven en `css/estilos-graficos.css` y no definen colores propios (usan la paleta activa). Se guarda en `configuracion.estilo_grafico`.
 Depende de: core/schema.js, core/storage/storage-sync.js, core/storage/storage.js
 Exporta:
 
