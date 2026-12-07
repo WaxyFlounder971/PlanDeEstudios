@@ -38,18 +38,13 @@ export const ESQUINAS = [
   { id: "redondas", nombre: "Redondas", desc: "Cápsulas y esquinas amplias." },
 ];
 export const TIPOGRAFIAS = [
-  { id: "estilo", nombre: "Del diseño" },
-  { id: "app", nombre: "Clásica", familia: "Inter" },
-  { id: "geometrica", nombre: "Geométrica", familia: "Space Grotesk", fuente: "Space+Grotesk:wght@400;500;600;700" },
-  { id: "editorial", nombre: "Editorial", familia: "Source Sans 3", fuente: "Source+Sans+3:wght@400;500;600;700" },
-  { id: "amable", nombre: "Amable", familia: "Nunito", fuente: "Nunito:wght@400;500;600;700" },
-  { id: "redonda", nombre: "Redonda", familia: "Quicksand", fuente: "Quicksand:wght@400;500;600;700" },
-  { id: "popular", nombre: "Moderna", familia: "Poppins", fuente: "Poppins:wght@400;500;600;700" },
-  { id: "elegante", nombre: "Elegante", familia: "Outfit", fuente: "Outfit:wght@400;500;600;700" },
-  { id: "lectura", nombre: "Lectura fácil", familia: "Lexend", fuente: "Lexend:wght@400;500;600;700" },
-  { id: "fresca", nombre: "Fresca", familia: "Plus Jakarta Sans", fuente: "Plus+Jakarta+Sans:wght@400;500;600;700" },
-  { id: "libro", nombre: "De libro", familia: "Lora", fuente: "Lora:wght@400;500;600;700" },
-  { id: "revista", nombre: "Revista", familia: "Fraunces", fuente: "Fraunces:wght@400;500;600;700" },
+  { id: "estilo", nombre: "Original" },
+  { id: "roboto", nombre: "Roboto", pila: "'Roboto', system-ui, sans-serif", fuente: "Roboto:wght@400;500;700" },
+  { id: "times", nombre: "Times", pila: "'Times New Roman', 'Tinos', serif", fuente: "Tinos:wght@400;700" },
+  { id: "minecraft", nombre: "Minecraft", pila: "'Pixelify Sans', monospace", fuente: "Pixelify+Sans:wght@400;500;600;700" },
+  { id: "comic", nombre: "Cómic", pila: "'Comic Neue', 'Comic Sans MS', cursive", fuente: "Comic+Neue:wght@400;700" },
+  { id: "maquina", nombre: "Máquina", pila: "'Courier Prime', 'Courier New', monospace", fuente: "Courier+Prime:wght@400;700" },
+  { id: "mano", nombre: "A mano", pila: "'Patrick Hand', cursive", fuente: "Patrick+Hand" },
 ];
 const MAX_LOOKS_PROPIOS = 6;
 
@@ -90,9 +85,9 @@ function pintar(v) {
   r.dataset.egDensidad = v.densidad;
   r.dataset.egEsquinas = v.esquinas;
   r.dataset.egTipo = v.tipo;
-  const familia = TIPOGRAFIAS.find((t) => t.id === v.tipo)?.familia;
-  ["--eg-letra", "--font-body", "--font-display"].forEach((n) => familia
-    ? r.style.setProperty(n, `"${familia}", system-ui, sans-serif`)
+  const pila = TIPOGRAFIAS.find((t) => t.id === v.tipo)?.pila;
+  ["--eg-letra", "--font-body", "--font-display"].forEach((n) => pila
+    ? r.style.setProperty(n, pila)
     : r.style.removeProperty(n));
   cargarFuente(v.estilo);
   cargarFuente(v.tipo, TIPOGRAFIAS);
@@ -136,7 +131,7 @@ function construirOpciones(cont, v, abierto) {
   const letras = `<div class="eg-bloque"><span class="form-label">Letra</span>
     <div class="eg-letras" role="radiogroup" aria-label="Letra">${TIPOGRAFIAS.map((t) => `
       <button type="button" class="eg-letra${t.id === v.tipo ? " active" : ""}" role="radio" aria-checked="${t.id === v.tipo}" data-eg-tipo="${t.id}">
-        <b aria-hidden="true"${t.familia ? ` style="font-family:'${t.familia}',system-ui"` : ""}>Aa</b><span>${t.nombre}</span>
+        <b aria-hidden="true"${t.pila ? ` style="font-family:${t.pila}"` : ""}>Aa</b><span>${t.nombre}</span>
       </button>`).join("")}</div></div>`;
   // «Tarjetas» solo admite cambiar la letra.
   if (v.estilo === "tarjetas") { cont.innerHTML = letras; return; }

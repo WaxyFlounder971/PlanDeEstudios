@@ -72,3 +72,5 @@ Exporta:
 * `limpiarColoresPersonalizadosInline()` — remueve todas las variables CSS inline de la paleta personalizada, para volver limpio a una paleta fija.
 
 - v3.30.15 · estilo-grafico.js: se quita coloresDeArmonia(); TIPOGRAFIAS con 12 opciones.
+
+- v3.30.16 · TIPOGRAFIAS: 7 letras bien distintas (incluye píxel tipo Minecraft).
