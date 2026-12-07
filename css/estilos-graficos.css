@@ -27,7 +27,7 @@
 .eg-mosaico:hover { background: color-mix(in srgb, var(--text-primary) 7%, transparent); }
 .eg-mosaico:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 .eg-mosaico.active { border-color: var(--accent-1); background: var(--accent-1-10); }
-.eg-mosaico-texto { display: flex; flex-direction: column; gap: 2px; padding: 0 4px 4px; }
+.eg-mosaico-texto { display: flex; flex-direction: column; gap: 2px; padding: 0 4px 4px; flex: 1; }
 .eg-mosaico-nombre { font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 .eg-mosaico.active .eg-mosaico-nombre::after {
   content: "✓"; display: inline-flex; align-items: center; justify-content: center;
@@ -38,7 +38,7 @@
 
 /* Maqueta: mini pantalla de Ajustes con las reglas de cada estilo (en miniatura) */
 .eg-maq {
-  display: flex; flex-direction: column; width: 100%; padding: 16px 18px 14px; gap: 10px;
+  display: flex; flex-direction: column; justify-content: center; width: 100%; height: 250px; padding: 16px 18px 14px; gap: 10px;
   background: var(--bg-canvas); border-radius: 12px; overflow: hidden; pointer-events: none;
   border: 1px solid var(--border-glass);
 }
@@ -71,7 +71,7 @@
 
 /* Plano: sin cajas ni rellenos; líneas finas, color plano, esquinas casi rectas */
 .eg-maq-plano { gap: 9px; border-radius: 4px; }
-.eg-maq-plano .eg-maq-avatar { border-radius: 3px; }
+
 .eg-maq-plano .eg-maq-perfil { padding-bottom: 9px; }
 .eg-maq-plano .eg-maq-nombre { border-radius: 1px; }
 .eg-maq-plano .eg-maq-titulo { border-radius: 1px; }
@@ -96,7 +96,7 @@
 
 @media (min-width: 700px) {
   /* En pantallas anchas la vista previa gana alto. */
-  .eg-maq { padding: 20px 20px 16px; gap: 12px; }
+  .eg-maq { padding: 20px 20px 16px; gap: 12px; height: 270px; }
 }
 @media (max-width: 600px) {
   /* En celular los tres siguen en una sola fila: se compactan y se oculta la descripción. */
@@ -105,7 +105,7 @@
   .eg-mosaico-desc { display: none; }
   .eg-mosaico-texto { padding: 0 2px 2px; }
   .eg-mosaico-nombre { font-size: .9rem; }
-  .eg-maq { padding: 10px 8px; gap: 8px; border-radius: 9px; }
+  .eg-maq { padding: 10px 8px; gap: 8px; border-radius: 9px; height: 168px; }
   .eg-maq-avatar { width: 18px; height: 18px; }
   .eg-maq-perfil { gap: 6px; }
   .eg-maq-marca { width: 11px !important; height: 11px !important; }
@@ -297,8 +297,8 @@ html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario::after
   width: 46px; height: 46px; right: 70px; bottom: -16px; border-radius: 50%; background: var(--ed-on-primary); opacity: .16;
 }
 html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario > * { position: relative; z-index: 1; }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario > .ajuste-usuario-avatar { border-radius: var(--ed-radio-m); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ed-on-primary) 40%, transparent); }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario > .ajuste-usuario-avatar > img { border-radius: var(--ed-radio-m); }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario > .ajuste-usuario-avatar { border-radius: 50%; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ed-on-primary) 40%, transparent); }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario > .ajuste-usuario-avatar > img { border-radius: 50%; }
 html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario-saludo { font-family: var(--ed-fuente-titulo); font-weight: 700; letter-spacing: -.01em; color: var(--ed-on-primary); }
 html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario-correo {
   background: none; -webkit-text-fill-color: currentColor; color: color-mix(in srgb, var(--ed-on-primary) 88%, transparent); font-weight: 500; letter-spacing: 0;
@@ -406,7 +406,7 @@ html[data-estilo-grafico="plano"] #seccion-configuracion .glass-panel {
 /* 2. Perfil: texto directo sobre el fondo, sin banner */
 html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-usuario { padding: 4px 0 22px; gap: 16px; }
 html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-usuario > .ajuste-usuario-avatar,
-html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-usuario > .ajuste-usuario-avatar > img { border-radius: var(--pl-radio); box-shadow: none; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-usuario > .ajuste-usuario-avatar > img { border-radius: 50%; box-shadow: none; }
 html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-usuario-saludo { font-weight: 700; letter-spacing: -.02em; color: var(--text-primary); }
 html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-usuario-correo {
   background: none; -webkit-text-fill-color: currentColor; color: var(--text-muted); font-weight: 400;
@@ -477,7 +477,7 @@ html[data-estilo-grafico="plano"] #seccion-configuracion .fila-nav-orden:hover {
 html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-icono-vista { background: none; border: 0; border-radius: var(--pl-radio); }
 
 /* ---- Legibilidad: más grande y con más contraste ---- */
-html[data-estilo-grafico="plano"] #seccion-configuracion { max-width: 1120px; font-size: 1rem; }
+html[data-estilo-grafico="plano"] #seccion-configuracion { max-width: 960px; font-size: 1rem; }
 html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion-cabecera h2 { font-size: 1.4rem; }
 html[data-estilo-grafico="plano"] #seccion-configuracion .form-label { font-size: 1rem; margin-bottom: 6px; }
 html[data-estilo-grafico="plano"] #seccion-configuracion .muted,
@@ -490,25 +490,7 @@ html[data-estilo-grafico="plano"] #seccion-configuracion .select-custom-boton { 
 html[data-estilo-grafico="plano"] #seccion-configuracion .btn { font-size: 1rem; }
 html[data-estilo-grafico="plano"] #seccion-configuracion .fila-nav-orden { font-size: 1rem; padding: 14px 0; }
 
-/* ---- Pantalla ancha: el cuerpo de cada sección se reparte en dos columnas ---- */
-html[data-estilo-grafico="plano"] #seccion-configuracion { container-type: inline-size; container-name: pl-config; }
-@container pl-config (min-width: 700px) {
-  /* Columnas que se equilibran solas: lo alto (Navegación) no deja huecos en la otra columna */
-  html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion:not(.colapsada) > .ajuste-seccion-cuerpo {
-    display: block; column-count: 2; column-gap: 48px; column-fill: balance;
-  }
-  html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion-cuerpo > * { break-inside: avoid; margin-bottom: 30px; }
-  /* Lo que necesita aire o es largo ocupa todo el ancho */
-  html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion-cuerpo > :is(
-    #ajuste-estilo-grafico, #ajuste-personalizar-marca, #ajuste-intro-apertura, #lista-enlaces,
-    .muted, .btn-block
-  ) { column-span: all; margin-top: 4px; }
-  /* Personalizar: logo e iconos del menú lado a lado dentro de su grupo */
-  html[data-estilo-grafico="plano"] #seccion-configuracion #ajuste-personalizar-marca {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; row-gap: 30px; align-items: start;
-  }
-  html[data-estilo-grafico="plano"] #seccion-configuracion #ajuste-personalizar-marca > #ajuste-iconos-nav { grid-column: 1 / -1; }
-}
+/* Una sola columna: cada ajuste ocupa su fila completa, alineado a la izquierda. */
 
 /* =========================================================================
    LEGIBILIDAD COMÚN a Órbita, Gaceta y Plano
@@ -531,12 +513,28 @@ html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-es
 html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .ajuste-seccion-cabecera { min-height: 56px; }
 html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .ajuste-seccion-chevron { min-width: 40px; min-height: 40px; font-size: 1.1rem; }
 /* Paleta: cuadros más grandes y etiqueta legible */
-html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .palette-swatch { font-size: .75rem; font-weight: 700; min-width: 64px; min-height: 64px; }
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .palette-swatch { font-size: .7rem; font-weight: 700; white-space: nowrap; word-break: keep-all; overflow-wrap: normal; hyphens: none; letter-spacing: -.01em; }
 /* Tabla de días del Horario */
 html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .tabla-dias-horario-header span { font-size: .85rem; }
 
+/* ---- Todo a la izquierda (nada centrado por accidente) ---- */
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion :is(.tarjeta-creditos, .creditos-bloque, .creditos-feedback-texto) { text-align: left; }
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .creditos-beta-lista { align-items: flex-start; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .btn:not(.btn-primary) { justify-content: flex-start; text-align: left; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .btn-block:not(.btn-primary) { width: auto; align-self: flex-start; }
+
+/* ---- Selector de perfil de Finanzas: opciones de dos líneas que no se pisan ---- */
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .pill-grid-2 {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 6px 22px; overflow: visible;
+}
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .finanzas-perfil-opcion {
+  flex: none; align-items: flex-start; justify-content: flex-start; text-align: left; white-space: normal; overflow: visible; padding: 10px 4px; gap: 3px;
+}
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"]) #seccion-configuracion .finanzas-perfil-opcion { padding: 12px 16px; }
+
 /* ---------- Móvil ---------- */
 @media (max-width: 600px) {
+  html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="plano"]) #seccion-configuracion .pill-grid-2 { grid-template-columns: 1fr; }
   html[data-estilo-grafico="gaceta"] #seccion-configuracion .glass-card { padding: 16px; }
   html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario { padding: 20px 16px; }
   html[data-estilo-grafico="plano"] #seccion-configuracion .pill-group { gap: 16px; }
