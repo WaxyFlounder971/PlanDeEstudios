@@ -474,6 +474,40 @@ html[data-estilo-grafico="plano"] #seccion-configuracion .fila-nav-orden {
 html[data-estilo-grafico="plano"] #seccion-configuracion .fila-nav-orden:hover { background: none; border-bottom-color: var(--pl-linea-fuerte); }
 html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-icono-vista { background: none; border: 0; border-radius: var(--pl-radio); }
 
+/* ---- Legibilidad: más grande y con más contraste ---- */
+html[data-estilo-grafico="plano"] #seccion-configuracion { max-width: 1120px; font-size: 1rem; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion-cabecera h2 { font-size: 1.4rem; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .form-label { font-size: 1rem; margin-bottom: 6px; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .muted,
+html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-subtitulo,
+html[data-estilo-grafico="plano"] #seccion-configuracion .form-hint { color: var(--text-secondary); font-size: .92rem; line-height: 1.5; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .pill-item { font-size: 1rem; padding: 8px 0; color: var(--text-secondary); }
+html[data-estilo-grafico="plano"] #seccion-configuracion .pill-group { gap: 26px; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .form-input,
+html[data-estilo-grafico="plano"] #seccion-configuracion .select-custom-boton { font-size: 1rem; padding-top: 10px; padding-bottom: 10px; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .btn { font-size: 1rem; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .fila-nav-orden { font-size: 1rem; padding: 14px 0; }
+
+/* ---- Pantalla ancha: el cuerpo de cada sección se reparte en dos columnas ---- */
+html[data-estilo-grafico="plano"] #seccion-configuracion { container-type: inline-size; container-name: pl-config; }
+@container pl-config (min-width: 820px) {
+  /* Columnas que se equilibran solas: lo alto (Navegación) no deja huecos en la otra columna */
+  html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion:not(.colapsada) > .ajuste-seccion-cuerpo {
+    display: block; column-count: 2; column-gap: 64px; column-fill: balance;
+  }
+  html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion-cuerpo > * { break-inside: avoid; margin-bottom: 30px; }
+  /* Lo que necesita aire o es largo ocupa todo el ancho */
+  html[data-estilo-grafico="plano"] #seccion-configuracion .ajuste-seccion-cuerpo > :is(
+    #ajuste-estilo-grafico, #ajuste-personalizar-marca, #ajuste-intro-apertura, #lista-enlaces,
+    .muted, .btn-block, .glass-card, .row-between, .creditos-bloque, #seccion-datos-respaldo
+  ) { column-span: all; margin-top: 4px; }
+  /* Personalizar: logo e iconos del menú lado a lado dentro de su grupo */
+  html[data-estilo-grafico="plano"] #seccion-configuracion #ajuste-personalizar-marca {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; row-gap: 30px; align-items: start;
+  }
+  html[data-estilo-grafico="plano"] #seccion-configuracion #ajuste-personalizar-marca > #ajuste-iconos-nav { grid-column: 1 / -1; }
+}
+
 /* ---------- Móvil ---------- */
 @media (max-width: 600px) {
   html[data-estilo-grafico="gaceta"] #seccion-configuracion .glass-card { padding: 16px; }
