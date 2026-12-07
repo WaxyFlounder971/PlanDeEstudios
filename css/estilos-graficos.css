@@ -1,0 +1,790 @@
+/* =========================================================================
+   ESTILOS GRÁFICOS — Ajustes > Personalizar > Estilo gráfico
+   -------------------------------------------------------------------------
+   Capa independiente de las paletas y del modo claro/oscuro. Se activa con
+   <html data-estilo-grafico="tarjetas | pop | editorial"> (ui/estilo-grafico.js).
+
+     · tarjetas  → diseño actual; este archivo no le agrega nada.
+     · pop       → «Pop Vibrante» (identidad Space Grotesk).
+     · editorial → «Tinta y Papel» (editorial contemporáneo).
+
+   Arquitectura:
+     1. Tokens semánticos por estilo y modo (--color-primary, --color-surface…).
+        Cambiar la paleta completa de un estilo = editar SOLO ese bloque.
+     2. Puente: los tokens semánticos alimentan las variables que ya usan los
+        componentes de la app (--bg-card, --text-primary, --gradient-accent…).
+     3. Ajustes de forma por componente (radios, bordes, tipografía).
+
+   ⚠️ FASE DE PRUEBA: todo está acotado a la sección Configuración
+   (#seccion-configuracion y el lienzo que la contiene). Para extender un
+   estilo a otra sección, sumar su selector a los bloques 2 y 3 — los
+   tokens (bloque 1) ya sirven tal cual.
+   ========================================================================= */
+
+
+/* ======================= MOSAICOS DEL SELECTOR ==========================
+   Se ven igual en cualquier estilo: cada mosaico es una vista previa fija
+   del estilo que representa (no del tema actual). */
+
+.eg-mosaicos { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+
+.eg-mosaico {
+  --eg-mosaico-radio: 20px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 2px solid var(--border-glass);
+  border-radius: var(--eg-mosaico-radio);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.eg-mosaico:hover { transform: translateY(-2px); }
+.eg-mosaico:active { transform: scale(0.99); }
+.eg-mosaico:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.eg-mosaico.seleccionado {
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-1) 30%, transparent);
+  cursor: default;
+}
+.eg-mosaico.seleccionado:hover { transform: none; }
+
+.eg-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(118px, 24vw, 164px);
+  overflow: hidden;
+}
+.eg-preview span { display: block; }
+
+.eg-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px 14px;
+}
+.eg-textos { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.eg-nombre { font-size: 1.05rem; line-height: 1.2; }
+.eg-desc { font-size: 0.8rem; line-height: 1.35; opacity: 0.78; }
+.eg-marca {
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1.5px solid currentColor;
+  white-space: nowrap;
+}
+
+/* --- Mosaico «Tarjetas» (vidrio + degradados) --- */
+.eg-mosaico--tarjetas .eg-preview {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(59, 130, 246, 0.55) 0%, transparent 50%),
+    radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.35) 0%, transparent 45%),
+    #0A0E17;
+}
+.eg-mosaico--tarjetas .egp-tarjeta {
+  position: absolute; left: 7%; top: 16%; width: 58%; height: 68%;
+  border-radius: 16px; padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  display: flex !important; flex-direction: column; justify-content: space-between;
+  z-index: 2;
+}
+.eg-mosaico--tarjetas .egp-tarjeta--atras {
+  left: auto; right: 6%; top: 26%; width: 34%; height: 58%; z-index: 1;
+  background: rgba(255, 255, 255, 0.05);
+}
+.eg-mosaico--tarjetas .egp-linea { height: 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.28); width: 55%; }
+.eg-mosaico--tarjetas .egp-linea--corta { width: 38%; background: rgba(255, 255, 255, 0.55); }
+.eg-mosaico--tarjetas .egp-pills { display: flex !important; gap: 4px; padding: 3px; border-radius: 99px; background: rgba(0, 0, 0, 0.3); }
+.eg-mosaico--tarjetas .egp-pill { flex: 1; height: 12px; border-radius: 99px; }
+.eg-mosaico--tarjetas .egp-pill--on { background: linear-gradient(90deg, #2563EB, #38BDF8); }
+.eg-mosaico--tarjetas .egp-fila { display: flex !important; align-items: center; justify-content: space-between; }
+.eg-mosaico--tarjetas .egp-switch { width: 28px; height: 16px; border-radius: 99px; background: linear-gradient(90deg, #2563EB, #38BDF8); position: relative; }
+.eg-mosaico--tarjetas .egp-switch span { position: absolute; right: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+.eg-mosaico--tarjetas .eg-pie { background: #111726; color: #F1F5FE; }
+.eg-mosaico--tarjetas .eg-nombre { font-family: 'Sora', 'Segoe UI', system-ui, sans-serif; font-weight: 700; }
+.eg-mosaico--tarjetas .eg-desc { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+.eg-mosaico--tarjetas.seleccionado .eg-marca { background: linear-gradient(90deg, #2563EB, #38BDF8); border-color: transparent; color: #fff; }
+
+/* --- Mosaico «Pop Vibrante» (Space Grotesk, bloques sólidos) --- */
+.eg-mosaico--pop .eg-preview {
+  background: #F3BDE0;
+  display: grid !important;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 8px;
+  padding: 12px;
+  box-sizing: border-box;
+  font-family: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+}
+.eg-mosaico--pop .egp-col { display: grid !important; grid-template-rows: 1fr 1fr; gap: 8px; min-height: 0; }
+.eg-mosaico--pop .egp-bloque {
+  border-radius: 16px; padding: 10px 12px; min-height: 0;
+  display: flex !important; flex-direction: column; justify-content: space-between;
+}
+.eg-mosaico--pop .egp-bloque--negro { background: #151313; color: #fff; }
+.eg-mosaico--pop .egp-bloque--amarillo { background: #F0DB3B; color: #151313; flex-direction: row; align-items: flex-end; }
+.eg-mosaico--pop .egp-bloque--rosa { background: #FF34A4; color: #151313; flex-direction: row; align-items: flex-end; justify-content: flex-start; gap: 4px; }
+.eg-mosaico--pop .egp-num { font-weight: 700; font-size: clamp(2rem, 7vw, 3rem); line-height: 0.9; letter-spacing: -0.04em; color: #FF34A4; }
+.eg-mosaico--pop .egp-num--chico { font-size: 1.5rem; color: #151313; }
+.eg-mosaico--pop .egp-etq { font-size: 0.7rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+.eg-mosaico--pop .egp-chip { font-size: 0.65rem; font-weight: 600; padding: 3px 8px; border-radius: 99px; background: #151313; color: #fff; white-space: nowrap; }
+.eg-mosaico--pop .egp-chip--blanco { background: #fff; color: #151313; }
+.eg-mosaico--pop .eg-pie { background: #151313; color: #fff; }
+.eg-mosaico--pop .eg-nombre { font-family: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+.eg-mosaico--pop .eg-desc { font-family: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif; }
+.eg-mosaico--pop .eg-marca { font-family: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif; }
+.eg-mosaico--pop.seleccionado .eg-marca { background: #F0DB3B; border-color: #F0DB3B; color: #151313; }
+
+/* --- Mosaico «Tinta y Papel» (editorial) --- */
+.eg-mosaico--editorial .eg-preview {
+  background: #F2ECE1;
+  color: #1B1A17;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  display: flex !important;
+  flex-direction: column;
+  gap: 8px;
+}
+.eg-mosaico--editorial .egp-cabecera {
+  display: flex !important; justify-content: space-between;
+  border-bottom: 1px solid #1B1A17; padding-bottom: 5px;
+  font: 600 0.62rem/1 'Inter', 'Segoe UI', system-ui, sans-serif;
+  text-transform: uppercase; letter-spacing: 0.16em;
+}
+.eg-mosaico--editorial .egp-titular {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 500; font-size: clamp(1.35rem, 4.6vw, 2rem); line-height: 1.02; letter-spacing: -0.02em;
+}
+.eg-mosaico--editorial .egp-titular em { font-style: italic; color: #C8411B; }
+.eg-mosaico--editorial .egp-columnas { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: auto; }
+.eg-mosaico--editorial .egp-columnas span {
+  height: 18px;
+  background: repeating-linear-gradient(to bottom, rgba(27, 26, 23, 0.28) 0 2px, transparent 2px 6px);
+}
+.eg-mosaico--editorial .eg-pie { background: #FAF6EE; color: #1B1A17; border-top: 1px solid #1B1A17; }
+.eg-mosaico--editorial .eg-nombre { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 1.15rem; }
+.eg-mosaico--editorial .eg-desc { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-style: italic; }
+.eg-mosaico--editorial .eg-marca { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.65rem; }
+.eg-mosaico--editorial.seleccionado .eg-marca { background: #1B1A17; border-color: #1B1A17; color: #FAF6EE; }
+
+@media (prefers-reduced-motion: reduce) {
+  .eg-mosaico, .eg-mosaico:hover, .eg-mosaico:active { transition: none; transform: none; }
+}
+
+
+/* ===================== 1. TOKENS SEMÁNTICOS =============================
+   Se declaran en el lienzo de Configuración (cuando está visible) y los
+   hereda todo lo que hay dentro. */
+
+/* ---------- Pop Vibrante · oscuro (modos «color» y «oscuro») ---------- */
+html[data-estilo-grafico="pop"] .app-contenido:has(> #seccion-configuracion:not(.oculto)) {
+  --color-primary: #FF34A4;          /* rosa intenso */
+  --color-secondary: #F0DB3B;        /* amarillo */
+  --color-accent: #F3BDE0;           /* rosa suave */
+  --color-background: #151313;
+  --color-surface: #221E1F;
+  --color-surface-secondary: #2E292A;
+  --color-text: #FFFFFF;
+  --color-text-muted: #BDB2B7;
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-border-strong: #4A4245;
+  --color-success: #3DDC84;
+  --color-warning: #F0DB3B;
+  --color-danger: #FF5A5F;
+  /* Derivados (también parte de la paleta, para no tocar componentes) */
+  --color-on-primary: #151313;
+  --color-on-secondary: #151313;
+  --color-inverse: #F3BDE0;          /* bloque destacado (tarjeta de perfil) */
+  --color-on-inverse: #151313;
+  --color-selected: #F0DB3B;         /* fondo de lo seleccionado */
+  --color-on-selected: #151313;
+  --color-focus: #F0DB3B;
+  --eg-font-display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --eg-font-body: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --eg-radius-card: 28px;
+  --eg-radius-control: 14px;
+}
+/* ---------- Pop Vibrante · claro (la referencia: rosa/negro/amarillo) ---------- */
+html[data-estilo-grafico="pop"][data-mode="light"] .app-contenido:has(> #seccion-configuracion:not(.oculto)) {
+  --color-primary: #FF34A4;
+  --color-secondary: #F0DB3B;
+  --color-accent: #151313;
+  --color-background: #F3BDE0;
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #F5EEF2;
+  --color-text: #151313;
+  --color-text-muted: #5E5459;
+  --color-border: rgba(21, 19, 19, 0.12);
+  --color-border-strong: #D9CCD3;
+  --color-success: #1E8E4E;
+  --color-warning: #B8860B;
+  --color-danger: #D7263D;
+  --color-on-primary: #151313;
+  --color-on-secondary: #151313;
+  --color-inverse: #151313;
+  --color-on-inverse: #FFFFFF;
+  --color-selected: #151313;
+  --color-on-selected: #FFFFFF;
+  --color-focus: #FF34A4;
+}
+
+/* ---------- Tinta y Papel · oscuro ---------- */
+html[data-estilo-grafico="editorial"] .app-contenido:has(> #seccion-configuracion:not(.oculto)) {
+  --color-primary: #F2784B;          /* bermellón claro */
+  --color-secondary: #8FB3D9;        /* azul tinta, desaturado */
+  --color-accent: #EEE7D9;
+  --color-background: #14130F;
+  --color-surface: #1C1A16;
+  --color-surface-secondary: #26231E;
+  --color-text: #EEE7D9;
+  --color-text-muted: #A39B8C;
+  --color-border: rgba(238, 231, 217, 0.18);
+  --color-border-strong: rgba(238, 231, 217, 0.55);
+  --color-success: #7BC496;
+  --color-warning: #E0B25A;
+  --color-danger: #F07167;
+  --color-on-primary: #14130F;
+  --color-on-secondary: #14130F;
+  --color-inverse: #EEE7D9;
+  --color-on-inverse: #14130F;
+  --color-selected: #EEE7D9;
+  --color-on-selected: #14130F;
+  --color-focus: #F2784B;
+  --eg-font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --eg-font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --eg-radius-card: 0px;
+  --eg-radius-control: 3px;
+}
+/* ---------- Tinta y Papel · claro ---------- */
+html[data-estilo-grafico="editorial"][data-mode="light"] .app-contenido:has(> #seccion-configuracion:not(.oculto)) {
+  --color-primary: #C8411B;          /* bermellón */
+  --color-secondary: #1F3A5F;        /* azul tinta */
+  --color-accent: #1B1A17;
+  --color-background: #F2ECE1;       /* papel */
+  --color-surface: #FAF6EE;
+  --color-surface-secondary: #ECE5D8;
+  --color-text: #1B1A17;             /* tinta */
+  --color-text-muted: #6B655B;
+  --color-border: rgba(27, 26, 23, 0.16);
+  --color-border-strong: rgba(27, 26, 23, 0.7);
+  --color-success: #2F6B47;
+  --color-warning: #9A6408;
+  --color-danger: #B42318;
+  --color-on-primary: #FFFFFF;
+  --color-on-secondary: #FFFFFF;
+  --color-inverse: #1B1A17;
+  --color-on-inverse: #FAF6EE;
+  --color-selected: #1B1A17;
+  --color-on-selected: #FAF6EE;
+  --color-focus: #C8411B;
+}
+
+
+/* ===================== 2. PUENTE A LOS COMPONENTES ======================
+   Los componentes existentes ya leen estas variables; al redefinirlas acá
+   heredan el estilo sin duplicar ni tocar su CSS original. */
+
+html[data-estilo-grafico="pop"] .app-contenido:has(> #seccion-configuracion:not(.oculto)),
+html[data-estilo-grafico="editorial"] .app-contenido:has(> #seccion-configuracion:not(.oculto)) {
+  background: var(--color-background);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+html[data-estilo-grafico="pop"] #seccion-configuracion,
+html[data-estilo-grafico="editorial"] #seccion-configuracion {
+  --bg-card: var(--color-surface);
+  --bg-panel: var(--color-surface-secondary);
+  --border-glass: var(--color-border);
+  --border-glass-fuerte: var(--color-border-strong);
+  --text-primary: var(--color-text);
+  --text-secondary: var(--color-text);
+  --text-muted: var(--color-text-muted);
+  --accent-1: var(--color-primary);
+  --accent-2: var(--color-focus);
+  --accent-1-40: var(--color-border-strong);
+  --gradient-accent: var(--color-primary);
+  --gradient-accent-alt: var(--color-selected);
+  --gradient-accent-alt2: var(--color-primary);
+  --on-accent: var(--color-on-selected);
+  --shadow-glass: none;
+  --shadow-float: none;
+  --font-display: var(--eg-font-display);
+  --font-body: var(--eg-font-body);
+  --radius-lg: var(--eg-radius-card);
+  --radius-md: var(--eg-radius-control);
+  --radius-sm: var(--eg-radius-control);
+  color: var(--color-text);
+  font-family: var(--eg-font-body);
+}
+
+
+/* ===================== 3a. POP VIBRANTE — COMPONENTES ================== */
+
+html[data-estilo-grafico="pop"] #seccion-configuracion { gap: 14px; }
+
+/* Tipografía */
+html[data-estilo-grafico="pop"] #seccion-configuracion h1,
+html[data-estilo-grafico="pop"] #seccion-configuracion h2,
+html[data-estilo-grafico="pop"] #seccion-configuracion h3 {
+  font-family: var(--eg-font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+}
+html[data-estilo-grafico="pop"] #seccion-configuracion p { color: var(--color-text-muted); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .muted { color: var(--color-text-muted); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .form-label {
+  font-family: var(--eg-font-display);
+  font-weight: 600;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+}
+html[data-estilo-grafico="pop"] #seccion-configuracion a { color: inherit; text-decoration-color: var(--color-primary); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* Tarjetas: sólidas, muy redondeadas, sin vidrio ni sombra */
+html[data-estilo-grafico="pop"] #seccion-configuracion .glass-card {
+  background: var(--color-surface);
+  border: 2px solid transparent;
+  border-radius: var(--eg-radius-card);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 22px 24px;
+}
+html[data-estilo-grafico="pop"] #seccion-configuracion .glass-panel {
+  background: var(--color-surface-secondary);
+  border-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html[data-estilo-grafico="pop"] #seccion-configuracion .ajuste-seccion:not(.colapsada) { border-color: var(--color-text); }
+
+/* Cabecera de cada sección: título grande + botón circular */
+html[data-estilo-grafico="pop"] #seccion-configuracion .ajuste-seccion-cabecera { min-height: 40px; }
+html[data-estilo-grafico="pop"] #seccion-configuracion .texto-encabezado-seccion {
+  font-size: calc(var(--enc-fs-titulo, 1.21875rem) * 1.08);
+  font-weight: 700;
+}
+html[data-estilo-grafico="pop"] #seccion-configuracion .ajuste-seccion-chevron {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-surface-secondary);
+  color: var(--color-text);
+  font-size: 0.85rem;
+  transition: transform var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+}
+html[data-estilo-grafico="pop"] #seccion-configuracion .ajuste-seccion-cabecera:hover .ajuste-seccion-chevron { background: var(--color-secondary); color: var(--color-on-secondary); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .ajuste-seccion:not(.colapsada) .ajuste-seccion-chevron { background: var(--color-primary); color: var(--color-on-primary); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .ajuste-seccion-cabecera:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 6px; border-radius: 12px; }
+
+/* Tarjeta de perfil: el bloque de color protagonista */
+html[data-estilo-grafico="pop"] #seccion-configuracion .ajuste-usuario {
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
+  padding: 26px 24px;
+}
+html[data-estilo-grafico="pop"] #seccion-configuracion .ajuste-usuario-saludo {
+  color: var(--color-on-inverse);
+  font-size: calc(var(--enc-fs-titulo, 1.21875rem) * 1.55);
+  letter-spacing: -0.035em;
+}
+html[data-estilo-grafico="pop"] #seccion-configuracion .ajuste-usuario-correo { color: var(--color-on-inverse); opacity: 0.72; font-weight: 500; background: none; -webkit-text-fill-color: currentColor; }
+html[data-estilo-grafico="pop"] #seccion-configuracion .ajuste-usuario-avatar { background: var(--color-secondary); box-shadow: none; }
+html[data-estilo-grafico="pop"] #seccion-configuracion .ajuste-usuario-inicial {
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+  border-color: var(--color-inverse);
+  font-family: var(--eg-font-display);
+  font-weight: 700;
+}
+html[data-estilo-grafico="pop"] #seccion-configuracion .ajuste-usuario .btn-secondary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+html[data-estilo-grafico="pop"] #seccion-configuracion .ajuste-usuario .btn-secondary:hover { background: var(--color-secondary); border-color: var(--color-secondary); color: var(--color-on-secondary); }
+
+/* Tarjeta de demo (solo en modo demo): bloque amarillo */
+html[data-estilo-grafico="pop"] #seccion-configuracion #demo-funciones-simuladas { background: var(--color-secondary); color: var(--color-on-secondary); }
+html[data-estilo-grafico="pop"] #seccion-configuracion #demo-funciones-simuladas h2,
+html[data-estilo-grafico="pop"] #seccion-configuracion #demo-funciones-simuladas p { color: var(--color-on-secondary); }
+html[data-estilo-grafico="pop"] #seccion-configuracion #demo-funciones-simuladas .badge { background: #151313; color: #fff; border-color: #151313; }
+
+/* Botones */
+html[data-estilo-grafico="pop"] #seccion-configuracion .btn { font-family: var(--eg-font-display); font-weight: 500; letter-spacing: 0.01em; }
+html[data-estilo-grafico="pop"] #seccion-configuracion .btn-primary { background: var(--color-primary); color: var(--color-on-primary); box-shadow: none; font-weight: 600; }
+html[data-estilo-grafico="pop"] #seccion-configuracion .btn-primary:hover { background: var(--color-text); color: var(--color-background); box-shadow: none; }
+html[data-estilo-grafico="pop"] #seccion-configuracion .btn-secondary { background: transparent; color: var(--color-text); border: 2px solid var(--color-text); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .btn-secondary:hover { background: var(--color-secondary); color: var(--color-on-secondary); border-color: var(--color-secondary); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .btn-danger { border-width: 2px; color: var(--color-danger); border-color: var(--color-danger); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .btn-danger:hover { background: var(--color-danger); color: #fff; }
+html[data-estilo-grafico="pop"] #seccion-configuracion .btn-discreto { color: var(--color-text); font-family: var(--eg-font-display); font-weight: 500; text-decoration: underline; text-decoration-color: var(--color-primary); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+html[data-estilo-grafico="pop"] #seccion-configuracion .btn-discreto:hover { background: var(--color-surface-secondary); color: var(--color-text); }
+html[data-estilo-grafico="pop"] #seccion-configuracion :is(.btn, .btn-discreto, .pill-item):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+html[data-estilo-grafico="pop"] #seccion-configuracion :is(.btn, .pill-item, .btn-discreto):disabled,
+html[data-estilo-grafico="pop"] #seccion-configuracion :is(.btn, .pill-item)[aria-disabled="true"] { opacity: 0.42; cursor: not-allowed; transform: none; }
+
+/* Selectores de píldoras: fondo gris, seleccionado sólido de alto contraste */
+html[data-estilo-grafico="pop"] #seccion-configuracion .pill-group { background: var(--color-surface-secondary); padding: 5px; }
+html[data-estilo-grafico="pop"] #seccion-configuracion .pill-item { font-family: var(--eg-font-display); font-weight: 500; color: var(--color-text-muted); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .pill-item:hover:not(.active) { color: var(--color-text); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .pill-item.active { background: var(--color-selected); color: var(--color-on-selected); box-shadow: none; font-weight: 600; }
+html[data-estilo-grafico="pop"] #seccion-configuracion .pill-switch-thumb { background: var(--color-selected); box-shadow: none; top: 5px; bottom: 5px; left: 5px; }
+html[data-estilo-grafico="pop"] #seccion-configuracion .pill-switch-binario .pill-item.active { color: var(--color-on-selected); }
+
+/* Interruptores */
+html[data-estilo-grafico="pop"] #seccion-configuracion .switch .track { background: var(--color-border-strong); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .switch input:checked + .track { background: var(--color-primary); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .switch .thumb { box-shadow: none; }
+html[data-estilo-grafico="pop"][data-mode="light"] #seccion-configuracion .switch input:checked + .track .thumb { background: #151313; }
+html[data-estilo-grafico="pop"] #seccion-configuracion .switch input:focus-visible + .track { outline: 3px solid var(--color-focus); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .switch input:disabled + .track { opacity: 0.45; cursor: not-allowed; }
+
+/* Formularios: fondo diferenciado, borde discreto, foco y error claros */
+html[data-estilo-grafico="pop"] #seccion-configuracion :is(.form-input, .form-select, .form-textarea, .select-custom-boton) {
+  background: var(--color-surface-secondary);
+  border: 2px solid transparent;
+  border-radius: var(--eg-radius-control);
+  color: var(--color-text);
+  font-family: var(--eg-font-body);
+}
+html[data-estilo-grafico="pop"][data-mode="light"] #seccion-configuracion :is(.form-input, .form-select, .form-textarea) { color-scheme: light; }
+html[data-estilo-grafico="pop"] #seccion-configuracion :is(.form-input, .form-select, .form-textarea, .select-custom-boton):hover { border-color: var(--color-border-strong); }
+html[data-estilo-grafico="pop"] #seccion-configuracion :is(.form-input, .form-select, .form-textarea):focus,
+html[data-estilo-grafico="pop"] #seccion-configuracion .select-custom-boton[aria-expanded="true"] {
+  border-color: var(--color-text);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 35%, transparent);
+  outline: none;
+}
+html[data-estilo-grafico="pop"] #seccion-configuracion :is(.form-input, .form-select, .form-textarea)[aria-invalid="true"] { border-color: var(--color-danger); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .select-custom-lista { background: var(--color-surface); border: 2px solid var(--color-text); border-radius: 16px; box-shadow: none; }
+html[data-estilo-grafico="pop"] #seccion-configuracion .select-custom-opcion:hover { background: var(--color-surface-secondary); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .select-custom-opcion.activa { background: var(--color-selected); color: var(--color-on-selected); }
+
+/* Listados (orden de navegación, tablas de Horario) */
+html[data-estilo-grafico="pop"] #seccion-configuracion .fila-nav-orden {
+  background: var(--color-surface-secondary);
+  border: 2px solid transparent;
+  border-radius: 16px;
+}
+html[data-estilo-grafico="pop"] #seccion-configuracion .fila-nav-orden:hover { border-color: var(--color-text); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .ajuste-grupo { border: 0; background: var(--color-surface-secondary); border-radius: 22px; }
+html[data-estilo-grafico="pop"] #seccion-configuracion .ajuste-grupo #ajuste-iconos-nav { border-top-color: var(--color-border-strong); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .pm-icono { border-color: var(--color-border-strong); background: var(--color-surface); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .tabla-dias-horario-header { font-family: var(--eg-font-display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; color: var(--color-text); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .tabla-dias-horario-fila { border-color: var(--color-border); }
+
+/* Paletas */
+html[data-estilo-grafico="pop"] #seccion-configuracion .palette-swatch { border-radius: 16px; border-width: 3px; font-family: var(--eg-font-display); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .palette-swatch.selected { border-color: var(--color-text); }
+
+/* Indicadores de estado: pequeñas fichas cromáticas sólidas */
+html[data-estilo-grafico="pop"] #seccion-configuracion .badge { font-family: var(--eg-font-display); font-weight: 600; border-radius: 999px; }
+html[data-estilo-grafico="pop"] #seccion-configuracion .badge-success { background: var(--color-success); color: #fff; border-color: var(--color-success); }
+html[data-estilo-grafico="pop"] #seccion-configuracion .badge-warning { background: var(--color-secondary); color: #151313; border-color: var(--color-secondary); }
+
+/* Selector de estilo dentro del propio estilo */
+html[data-estilo-grafico="pop"] #seccion-configuracion .eg-mosaico { border-color: transparent; }
+html[data-estilo-grafico="pop"] #seccion-configuracion .eg-mosaico.seleccionado { border-color: var(--color-text); box-shadow: 0 0 0 3px var(--color-primary); }
+
+@media (max-width: 600px) {
+  html[data-estilo-grafico="pop"] #seccion-configuracion .glass-card { padding: 18px; border-radius: 24px; }
+  html[data-estilo-grafico="pop"] #seccion-configuracion .ajuste-usuario { padding: 20px 18px; }
+  html[data-estilo-grafico="pop"] #seccion-configuracion .ajuste-usuario-saludo { font-size: calc(var(--enc-fs-titulo, 1.21875rem) * 1.3); }
+  html[data-estilo-grafico="pop"] #seccion-configuracion .ajuste-seccion-chevron { width: 32px; height: 32px; }
+}
+
+
+/* ===================== 3b. TINTA Y PAPEL — COMPONENTES ================= */
+
+/* Las secciones se leen como un índice de revista: separadas por filetes
+   y numeradas, en vez de tarjetas flotantes. */
+html[data-estilo-grafico="editorial"] #seccion-configuracion { gap: 0; counter-reset: eg-seccion; }
+
+/* Tipografía */
+html[data-estilo-grafico="editorial"] #seccion-configuracion h1,
+html[data-estilo-grafico="editorial"] #seccion-configuracion h2,
+html[data-estilo-grafico="editorial"] #seccion-configuracion h3 {
+  font-family: var(--eg-font-display);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--color-text);
+  font-variation-settings: "opsz" 72;
+}
+html[data-estilo-grafico="editorial"] #seccion-configuracion p { color: var(--color-text-muted); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .muted {
+  color: var(--color-text-muted);
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+}
+html[data-estilo-grafico="editorial"] #seccion-configuracion .form-label {
+  font-family: var(--eg-font-body);
+  font-weight: 600;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-text);
+}
+html[data-estilo-grafico="editorial"] #seccion-configuracion a { color: var(--color-primary); text-underline-offset: 3px; }
+
+/* Bloques: sin tarjeta, filete superior de tinta */
+html[data-estilo-grafico="editorial"] #seccion-configuracion .glass-card {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--color-border-strong);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 20px 4px 22px;
+}
+html[data-estilo-grafico="editorial"] #seccion-configuracion > .glass-card:last-of-type { border-bottom: 1px solid var(--color-border-strong); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .glass-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-seccion:not(.colapsada) {
+  background: var(--color-surface);
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+/* Cabeceras numeradas «01 — Ajustes generales» y +/− en vez de chevron */
+html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-seccion { counter-increment: eg-seccion; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-seccion-cabecera { align-items: baseline; min-height: 40px; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-seccion-cabecera h2 { display: flex; align-items: baseline; gap: 14px; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-seccion-cabecera h2::before {
+  content: counter(eg-seccion, decimal-leading-zero);
+  flex: none;
+  font-family: var(--eg-font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+html[data-estilo-grafico="editorial"] #seccion-configuracion .texto-encabezado-seccion {
+  font-size: calc(var(--enc-fs-titulo, 1.21875rem) * 1.18);
+  font-weight: 400;
+}
+html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-seccion:not(.colapsada) .texto-encabezado-seccion { font-style: italic; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-seccion-chevron {
+  font-size: 0;
+  width: 22px;
+  text-align: center;
+  color: var(--color-text);
+  transform: none !important;
+}
+html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-seccion-chevron::before {
+  content: "+";
+  font-family: var(--eg-font-body);
+  font-size: 1.35rem;
+  font-weight: 300;
+  line-height: 1;
+}
+html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-seccion:not(.colapsada) .ajuste-seccion-chevron::before { content: "\2212"; color: var(--color-primary); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-seccion-cabecera:hover .texto-encabezado-seccion { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-seccion-cabecera:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-seccion-cuerpo { padding-top: 8px; gap: 18px; }
+
+/* Perfil: titular de portada */
+html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-usuario { border-top: 3px solid var(--color-text); padding-top: 24px; padding-bottom: 26px; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-usuario-saludo {
+  font-family: var(--eg-font-display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: calc(var(--enc-fs-titulo, 1.21875rem) * 1.7);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--color-text);
+}
+html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-usuario-correo {
+  font-family: var(--eg-font-body);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-usuario-avatar { background: var(--color-inverse); box-shadow: none; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-usuario-inicial {
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
+  border-color: var(--color-background);
+  font-family: var(--eg-font-display);
+  font-weight: 500;
+  font-style: italic;
+}
+
+html[data-estilo-grafico="editorial"] #seccion-configuracion #demo-funciones-simuladas { background: var(--color-surface-secondary); border-top-color: var(--color-primary); padding-left: 18px; padding-right: 18px; }
+
+/* Botones: rectos, tinta sólida o filete */
+html[data-estilo-grafico="editorial"] #seccion-configuracion .btn {
+  border-radius: var(--eg-radius-control);
+  font-family: var(--eg-font-body);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+html[data-estilo-grafico="editorial"] #seccion-configuracion .btn-primary { background: var(--color-text); color: var(--color-background); box-shadow: none; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .btn-primary:hover { background: var(--color-primary); color: var(--color-on-primary); box-shadow: none; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .btn-secondary { background: transparent; color: var(--color-text); border: 1px solid var(--color-border-strong); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .btn-secondary:hover { background: var(--color-text); color: var(--color-background); border-color: var(--color-text); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .btn-danger { border: 1px solid var(--color-danger); color: var(--color-danger); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .btn-danger:hover { background: var(--color-danger); color: #fff; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .btn-discreto {
+  border-radius: 0;
+  color: var(--color-text);
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-underline-offset: 4px;
+}
+html[data-estilo-grafico="editorial"] #seccion-configuracion .btn-discreto:hover { background: transparent; color: var(--color-primary); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion :is(.btn, .btn-discreto, .pill-item):focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion :is(.btn, .pill-item, .btn-discreto):disabled,
+html[data-estilo-grafico="editorial"] #seccion-configuracion :is(.btn, .pill-item)[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* Píldoras: barra segmentada con filete fino */
+html[data-estilo-grafico="editorial"] #seccion-configuracion .pill-group {
+  background: transparent;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--eg-radius-control);
+  padding: 3px;
+}
+html[data-estilo-grafico="editorial"] #seccion-configuracion .pill-item {
+  border-radius: 2px;
+  font-family: var(--eg-font-body);
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+html[data-estilo-grafico="editorial"] #seccion-configuracion .pill-item:hover:not(.active) { color: var(--color-text); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .pill-item.active { background: var(--color-selected); color: var(--color-on-selected); box-shadow: none; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .pill-switch-thumb { background: var(--color-selected); border-radius: 2px; box-shadow: none; top: 3px; bottom: 3px; left: 3px; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .pill-switch-binario .pill-item.active { color: var(--color-on-selected); }
+
+/* Interruptores casi rectos */
+html[data-estilo-grafico="editorial"] #seccion-configuracion .switch .track { background: transparent; border: 1px solid var(--color-border-strong); border-radius: 3px; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .switch .thumb { background: var(--color-text); border-radius: 2px; box-shadow: none; top: 4px; left: 4px; width: 18px; height: 18px; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .switch input:checked + .track { background: var(--color-primary); border-color: var(--color-primary); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .switch input:checked + .track .thumb { background: var(--color-on-primary); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .switch input:focus-visible + .track { outline: 2px solid var(--color-focus); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .switch input:disabled + .track { opacity: 0.4; cursor: not-allowed; }
+
+/* Formularios: renglón subrayado, como un formulario impreso */
+html[data-estilo-grafico="editorial"] #seccion-configuracion :is(.form-input, .form-select, .form-textarea, .select-custom-boton) {
+  background: var(--color-surface);
+  border: 0;
+  border-bottom: 1px solid var(--color-border-strong);
+  border-radius: 0;
+  color: var(--color-text);
+  font-family: var(--eg-font-body);
+}
+html[data-estilo-grafico="editorial"][data-mode="light"] #seccion-configuracion :is(.form-input, .form-select, .form-textarea) { color-scheme: light; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion :is(.form-input, .form-select, .form-textarea):focus,
+html[data-estilo-grafico="editorial"] #seccion-configuracion .select-custom-boton[aria-expanded="true"] {
+  border-bottom: 2px solid var(--color-primary);
+  box-shadow: none;
+  outline: none;
+}
+html[data-estilo-grafico="editorial"] #seccion-configuracion :is(.form-input, .form-select, .form-textarea)[aria-invalid="true"] { border-bottom-color: var(--color-danger); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .select-custom-lista { background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: 0; box-shadow: none; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .select-custom-opcion { border-radius: 0; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .select-custom-opcion:hover { background: var(--color-surface-secondary); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .select-custom-opcion.activa { background: var(--color-selected); color: var(--color-on-selected); }
+
+/* Listados: filas limpias con separadores finos */
+html[data-estilo-grafico="editorial"] #seccion-configuracion .fila-nav-orden {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+}
+html[data-estilo-grafico="editorial"] #seccion-configuracion .fila-nav-orden:hover { background: var(--color-surface-secondary); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion #lista-nav-oculta { gap: 0 !important; border-top: 1px solid var(--color-border-strong); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-grupo { border: 1px solid var(--color-border-strong); border-radius: 0; background: transparent; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-grupo #ajuste-iconos-nav { border-top: 1px solid var(--color-border); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .pm-icono { border-color: var(--color-border-strong); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .tabla-dias-horario-header { font-family: var(--eg-font-body); font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.66rem; color: var(--color-text); border-bottom: 1px solid var(--color-border-strong); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .tabla-dias-horario-fila { border-color: var(--color-border); }
+
+/* Paletas: muestras de imprenta */
+html[data-estilo-grafico="editorial"] #seccion-configuracion .palette-swatch { border-radius: 2px; border-width: 2px; font-family: var(--eg-font-body); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.55rem; }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .palette-swatch.selected { border-color: var(--color-text); outline: 1px solid var(--color-text); outline-offset: 2px; }
+
+/* Indicadores de estado: punto de color + texto, sin caja */
+html[data-estilo-grafico="editorial"] #seccion-configuracion .badge {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding-left: 0;
+  font-family: var(--eg-font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text);
+}
+html[data-estilo-grafico="editorial"] #seccion-configuracion .badge::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 1px;
+}
+html[data-estilo-grafico="editorial"] #seccion-configuracion .badge-success::before { background: var(--color-success); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .badge-warning::before { background: var(--color-warning); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .badge-info::before { background: var(--color-secondary); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .badge-purple::before { background: var(--color-primary); }
+
+/* Selector de estilo dentro del propio estilo */
+html[data-estilo-grafico="editorial"] #seccion-configuracion .eg-mosaico { --eg-mosaico-radio: 2px; border: 1px solid var(--color-border-strong); }
+html[data-estilo-grafico="editorial"] #seccion-configuracion .eg-mosaico.seleccionado { border-color: var(--color-text); box-shadow: 0 0 0 1px var(--color-text), 0 0 0 5px var(--color-background), 0 0 0 6px var(--color-primary); }
+
+@media (max-width: 600px) {
+  html[data-estilo-grafico="editorial"] #seccion-configuracion .glass-card { padding: 18px 2px 20px; }
+  html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-seccion:not(.colapsada),
+  html[data-estilo-grafico="editorial"] #seccion-configuracion #demo-funciones-simuladas { padding-left: 14px; padding-right: 14px; }
+  html[data-estilo-grafico="editorial"] #seccion-configuracion .ajuste-usuario-saludo { font-size: calc(var(--enc-fs-titulo, 1.21875rem) * 1.4); }
+}
+
+/* Sin animaciones de más si el sistema lo pide */
+@media (prefers-reduced-motion: reduce) {
+  html[data-estilo-grafico] #seccion-configuracion .ajuste-seccion-chevron { transition: none; }
+}
+
+/* Nombres de paleta largos en pantallas angostas: con letras más anchas que
+   Inter se partían a media palabra ("blanc/o"). */
+@media (max-width: 480px) {
+  html[data-estilo-grafico="pop"] #seccion-configuracion .palette-swatch,
+  html[data-estilo-grafico="editorial"] #seccion-configuracion .palette-swatch { font-size: 0.5rem; overflow-wrap: normal; word-break: keep-all; letter-spacing: 0; }
+}
