@@ -20,7 +20,6 @@ import { renderizarPlanEstudios } from "../plan/plan-vista-lista.js";
 import { abrirConfirmacion, construirPillSwitchBinario, mostrarToast } from "../ui/componentes.js";
 import { COLORES_PREVIEW_PALETA, FONDO_PREVIEW_AZUCARADO, TEXTO_PREVIEW_PALETA, aplicarPaleta, obtenerModoDisenoLocal, obtenerModoTemaLocal, guardarModoTemaLocal, guardarModoDisenoLocal } from "../ui/tema.js";
 import { iniciarFlujoPaletaPersonalizada } from "../ui/paleta-personalizada.js";
-import { aplicarEstiloGrafico, normalizarEstiloGrafico, renderizarSelectorEstiloGrafico } from "../ui/estilo-grafico.js";
 import { crearIconoSeccion } from "../ui/icono-seccion.js";
 import { fijarMenuLateralNoContraer, menuLateralNoContraer } from "../ui/layout-lateral.js";
 import { obtenerSemestresOrdenCronologico } from "../semestres/semestres.js";
@@ -86,27 +85,6 @@ function inicializarIconosNavAjustes() {
       marcarCambioPendiente();
     });
   });
-}
-
-// Estilo gráfico (Ajustes > Personalizar): Tarjetas / Pop Vibrante / Tinta y
-// Papel. Mismo patrón que los iconos del menú: escribe sobre el objeto
-// vigente de configuración, pone el atributo en <html> y sincroniza. Ver
-// ui/estilo-grafico.js y css/estilos-graficos.css.
-function inicializarEstiloGraficoAjustes() {
-  const cont = document.getElementById("estilo-grafico-mosaicos");
-  if (!cont || !estado.datos?.configuracion) return;
-  const pintar = () => {
-    renderizarSelectorEstiloGrafico(cont, {
-      actual: aplicarEstiloGrafico(estado.datos),
-      alElegir: (nuevo) => {
-        estado.datos.configuracion.estilo_grafico = normalizarEstiloGrafico(nuevo);
-        sellarTimestamp(estado.datos.configuracion);
-        marcarCambioPendiente();
-        pintar();
-      },
-    });
-  };
-  pintar();
 }
 
 function inicializarBorradoCuentaApp() {
@@ -1642,7 +1620,6 @@ function renderizarAjustes() {
   inicializarAccesoDocumentosLegales();
   inicializarTamanoTextoAjustes();
   inicializarIconosNavAjustes();
-  inicializarEstiloGraficoAjustes();
   inicializarBorradoCuentaApp();
   inicializarAccordionAjustes();
   inicializarAsistenteAjustes();

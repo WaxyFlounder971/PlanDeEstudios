@@ -17,12 +17,6 @@ Cambios v3.28.0 B: los Enlaces rápidos adoptan el tratamiento de navegación si
 
 ---
 
-## css/estilos-graficos.css (2026-12-07)
-Propósito: estilos gráficos seleccionables desde Ajustes > Personalizar > Estilo gráfico, activados con `html[data-estilo-grafico="tarjetas|pop|editorial"]` (ver `js/ui/estilo-grafico.js`). «Tarjetas» es el diseño actual y no agrega reglas. Independiente de `data-palette`/`data-mode`: cada estilo trae su propia paleta en versión clara (`data-mode="light"`) y oscura (modo color / oscuro).
-Estructura: (1) tokens semánticos por estilo y modo — `--color-primary`, `--color-secondary`, `--color-accent`, `--color-background`, `--color-surface`, `--color-surface-secondary`, `--color-text`, `--color-text-muted`, `--color-border`, `--color-success`, `--color-warning`, `--color-danger` + derivados (`--color-on-primary`, `--color-inverse`, `--color-selected`, `--color-focus`…); (2) puente que alimenta las variables existentes (`--bg-card`, `--text-primary`, `--gradient-accent`, `--font-display`…); (3) forma por componente (tarjetas, cabeceras, botones, pills, switches, formularios, listados, badges). Cambiar la paleta de un estilo = editar solo su bloque de tokens.
-Clases propias: `.eg-mosaicos`, `.eg-mosaico(--tarjetas|--pop|--editorial)`, `.eg-preview`, `.eg-pie`, `.eg-nombre`, `.eg-desc`, `.eg-marca`, `.egp-*` (piezas de las vistas previas).
-⚠️ Fase de prueba: los bloques 2 y 3 están acotados a `#seccion-configuracion` (y su lienzo `.app-contenido:has(> #seccion-configuracion:not(.oculto))`). Para extender un estilo a otra sección se suma su selector ahí; los tokens no cambian.
-
 ## css/design-system.css (7555 líneas al 2026-11-07)
 Propósito: sistema de diseño único de la app — base glassmorphism (tarjetas translúcidas + blur), botones, pills, badges, switches, modales, y estilos específicos de cada sección (Plan de Estudios, Agenda, Horario, paleta personalizada, etc.). Soporta 13 paletas de color × 2 modos (claro/oscuro) vía atributos en `<html>`.
 Depende de: nada (CSS puro, sin imports). Se referencia desde `index.html` y `amigos.html`.

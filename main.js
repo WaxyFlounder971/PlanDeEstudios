@@ -55,7 +55,6 @@ import "./asistente/asistente.js";
 import { inicializarBloqueoScrollModales } from "./ui/modal-scroll.js";
 import { abrirConfirmacion, agregarLongPress, inicializarAutoScrollSelectoresEnModales, inicializarBotonesCerrarModal, inicializarLayoutResponsivo, inicializarModalConfirmacion, inicializarNavegacionBotonesMouse, mostrarPantallaCargaSesion as mostrarPantallaCargaSesionBase, mostrarToast, mostrarToastAccion, ocultarPantallaCargaSesion as ocultarPantallaCargaSesionBase, restaurarEstadoSidebar } from "./ui/componentes.js";
 import { confirmarUniversidadNoInvertida } from "./ui/aviso-universidad.js";
-import { aplicarEstiloGrafico } from "./ui/estilo-grafico.js";
 import { aplicarPaleta, aplicarTemaGuardadoLocalmente, obtenerModoTemaLocal, obtenerModoDisenoLocal, guardarModoTemaLocal } from "./ui/tema.js";
 import { inicializarIdiomas, traducirTextoInterfaz } from "./core/i18n.js";
 import { inicializarNotas, renderizarNotas } from "./notas/notas.js";
@@ -728,7 +727,6 @@ async function iniciarAplicacionDemo() {
     estado.ultimoModifiedTimeConocido = null;
     aplicarTamanoTexto(estado.datos);
     aplicarEstiloIconosNav(estado.datos);
-    aplicarEstiloGrafico(estado.datos);
     iniciarAnchoSidebarAutomatico();
     // El arranque normal también registra navegación y eventos de cada
     // módulo. La demo omite deliberadamente auth/sync, así que inicializa
@@ -1264,7 +1262,6 @@ function mostrarAppInterno() {
   window.procesarNotasCompartidas?.();
   aplicarTamanoTexto(estado.datos);
   aplicarEstiloIconosNav(estado.datos);
-  aplicarEstiloGrafico(estado.datos);
   iniciarAnchoSidebarAutomatico();
   const modoVistaDemo = new URLSearchParams(location.search).get("preview") === "1" ? (cfg.modo || "dark") : "dark";
   aplicarPaleta(cfg.paleta, MODO_DEMO ? modoVistaDemo : obtenerModoTemaLocal(), cfg.paleta === "personalizada" ? cfg.paleta_personalizada?.colores : undefined);
