@@ -25,23 +25,21 @@ Exporta:
 * `mostrarToastAccion(mensaje, textoBoton, alConfirmar)` — muestra un toast persistente con un botón de acción, para avisos que requieren confirmación del usuario en vez de desvanecerse solos.
 * `restaurarEstadoSidebar()` — restaura el estado colapsado/expandido del sidebar guardado en localStorage.
 
+### estilo-grafico.js
+Propósito: Selector «Estilo gráfico» de Configuración > Personalizar (mosaicos Tarjetas / Órbita / Gaceta). Solo pone `data-estilo-grafico` en `<html>`; los estilos viven en `css/estilos-graficos.css` y no definen colores propios (usan la paleta activa). Se guarda en `configuracion.estilo_grafico`.
+Depende de: core/schema.js, core/storage/storage-sync.js, core/storage/storage.js
+Exporta:
+
+* `ESTILOS_GRAFICOS` — lista de estilos (`id`, `nombre`, `descripcion`, `fuente`).
+* `aplicarEstiloGrafico(datos)` — aplica el estilo guardado al arrancar o tras sincronizar; sin valor = `tarjetas`.
+* `inicializarEstiloGraficoAjustes()` — dibuja los mosaicos en `#ajuste-estilo-grafico-mosaicos` y guarda la elección.
+
 ### paleta-personalizada.js
 Propósito: Flujo para crear una paleta de colores personalizada ("Crear mi paleta", 15ª opción del selector de paletas), generado 100% por JS (overlay + modal).
 Depende de: core/schema.js, core/storage/storage-sync.js, core/storage/storage.js, ui/tema.js
 Exporta:
 
 * `iniciarFlujoPaletaPersonalizada({alGuardar}?)` — punto de entrada llamado desde config-ajustes.js; abre el overlay del flujo de creación de paleta. `alGuardar` es un callback (típicamente `renderizarAjustes`) para refrescar el grid de paletas al terminar.
-
-### estilo-grafico.js
-Propósito: Selector «Estilo gráfico» de Ajustes > Personalizar (Tarjetas / Pop Vibrante / Tinta y Papel). Pone `data-estilo-grafico` en `<html>`; lo visual vive en `css/estilos-graficos.css`. Fase de prueba: los estilos nuevos solo restilan `#seccion-configuracion`. El valor se guarda en `configuracion.estilo_grafico` (sincronizado; vacío o desconocido = `"tarjetas"`).
-Depende de: (ninguno — DOM)
-Exporta:
-
-* `ESTILOS_GRAFICOS` / `ESTILO_GRAFICO_DEFECTO` — catálogo `{id, nombre, descripcion}` de los estilos y el valor por defecto (`"tarjetas"`).
-* `normalizarEstiloGrafico(valor)` — devuelve un id válido o el por defecto.
-* `aplicarEstiloGrafico(datos)` — aplica `datos.configuracion.estilo_grafico` a `<html>` y devuelve el id aplicado; si no es «Tarjetas», carga las fuentes del estilo. Lo llaman `main.js` (arranque y demo) y `config-ajustes.js`.
-* `cargarFuentesEstilosGraficos()` — inyecta una sola vez Space Grotesk + Fraunces desde Google Fonts (nunca en `?demo=1`, que no pide recursos a terceros).
-* `renderizarSelectorEstiloGrafico(contenedor, {actual, alElegir})` — dibuja los tres mosaicos (botones `role="radio"` a todo el ancho, con vista previa del estilo) y la navegación con flechas.
 
 ### tema.js
 Propósito: Aplicación de paletas y modo claro/oscuro sobre `<html>`, más utilidades puras de color (conversión, mezcla, derivación de variables CSS) usadas tanto por el tema fijo como por la paleta personalizada.

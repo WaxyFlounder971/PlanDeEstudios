@@ -17,12 +17,6 @@ Cambios v3.28.0 B: los Enlaces rápidos adoptan el tratamiento de navegación si
 
 ---
 
-## css/estilos-graficos.css (2026-12-07)
-Propósito: estilos gráficos seleccionables desde Ajustes > Personalizar > Estilo gráfico, activados con `html[data-estilo-grafico="tarjetas|pop|editorial"]` (ver `js/ui/estilo-grafico.js`). «Tarjetas» es el diseño actual y no agrega reglas. Independiente de `data-palette`/`data-mode`: cada estilo trae su propia paleta en versión clara (`data-mode="light"`) y oscura (modo color / oscuro).
-Estructura: (1) tokens semánticos por estilo y modo — `--color-primary`, `--color-secondary`, `--color-accent`, `--color-background`, `--color-surface`, `--color-surface-secondary`, `--color-text`, `--color-text-muted`, `--color-border`, `--color-success`, `--color-warning`, `--color-danger` + derivados (`--color-on-primary`, `--color-inverse`, `--color-selected`, `--color-focus`…); (2) puente que alimenta las variables existentes (`--bg-card`, `--text-primary`, `--gradient-accent`, `--font-display`…); (3) forma por componente (tarjetas, cabeceras, botones, pills, switches, formularios, listados, badges). Cambiar la paleta de un estilo = editar solo su bloque de tokens.
-Clases propias: `.eg-mosaicos`, `.eg-mosaico(--tarjetas|--pop|--editorial)`, `.eg-preview`, `.eg-pie`, `.eg-nombre`, `.eg-desc`, `.eg-marca`, `.egp-*` (piezas de las vistas previas).
-⚠️ Fase de prueba: los bloques 2 y 3 están acotados a `#seccion-configuracion` (y su lienzo `.app-contenido:has(> #seccion-configuracion:not(.oculto))`). Para extender un estilo a otra sección se suma su selector ahí; los tokens no cambian.
-
 ## css/design-system.css (7555 líneas al 2026-11-07)
 Propósito: sistema de diseño único de la app — base glassmorphism (tarjetas translúcidas + blur), botones, pills, badges, switches, modales, y estilos específicos de cada sección (Plan de Estudios, Agenda, Horario, paleta personalizada, etc.). Soporta 13 paletas de color × 2 modos (claro/oscuro) vía atributos en `<html>`.
 Depende de: nada (CSS puro, sin imports). Se referencia desde `index.html` y `amigos.html`.
@@ -98,3 +92,7 @@ Cambio 2026-11-13 (Horario angosto): «+» de la barra inferior sin resplandor; 
 Cambio 2026-11-13 (alineación de la barra superior móvil): ◀ (`.te-det-volver`) y ⋮ (`.agenda-btn-ajustes`, `.te-det-config` dentro de `.mobile-topbar`) se dibujan con CSS (puntos/triángulo centrados en su caja) en vez de caracteres, para que queden al mismo nivel que ☰ y 🔗 sin depender de la tipografía. Bloque final de `css/design-system.css`.
 
 Cambio 2026-11-13 (Finanzas angosta): en <900px la barra superior muestra título + subtítulo de la pantalla de Finanzas activa en vez del logo «Wapper» (`finanzas` en `SECCIONES_CON_CTX`, publicado desde `construirEncabezadoFinanzas`), el encabezado de la página se oculta y el ojo de «Ocultar importes» pasa a la esquina superior derecha de la primera tarjeta de Inicio (`.finanzas-ojo--tarjeta`). Movimientos ya no tiene fila propia de título + «Añadir movimiento». Bloque final de `css/design-system.css`.
+
+## css/estilos-graficos.css
+Propósito: estilos gráficos alternativos («Órbita» y «Gaceta») activados con `<html data-estilo-grafico="orbita|gaceta">`; «tarjetas» es el CSS normal. No define colores: solo usa las variables de la paleta (`--bg-canvas`, `--text-primary`, `--accent-1`…). Hoy actúa solo sobre `#seccion-configuracion`; incluye también los mosaicos del selector (`.eg-mosaico`, `.eg-maq-*`).
+Depende de: variables de `design-system.css`. Se referencia desde `index.html`.

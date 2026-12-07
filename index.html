@@ -490,12 +490,11 @@
           <button type="button" class="ajuste-seccion-cabecera"><h2 class="texto-encabezado-seccion">Personalizar</h2><span class="ajuste-seccion-chevron">▾</span></button>
           <div class="ajuste-seccion-cuerpo">
 
-          <!-- Estilo gráfico: mosaicos construidos por ui/estilo-grafico.js
-               (inicializarEstiloGraficoAjustes en config-ajustes.js). -->
-          <div id="ajuste-estilo-grafico" class="stack">
+          <!-- Estilo gráfico: los mosaicos los dibuja js/ui/estilo-grafico.js. Estilos en css/estilos-graficos.css. -->
+          <div id="ajuste-estilo-grafico">
             <span class="form-label" id="label-estilo-grafico">Estilo gráfico</span>
-            <p class="muted ajuste-subtitulo">En prueba: por ahora solo cambia el aspecto de Configuración.</p>
-            <div class="eg-mosaicos" id="estilo-grafico-mosaicos" role="radiogroup" aria-labelledby="label-estilo-grafico"></div>
+            <p class="muted ajuste-subtitulo">Cambia la forma de la pantalla, no tus colores. Por ahora solo se ve en Configuración.</p>
+            <div id="ajuste-estilo-grafico-mosaicos" role="radiogroup" aria-labelledby="label-estilo-grafico"></div>
           </div>
 
           <div id="ajuste-tamano-texto">

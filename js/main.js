@@ -6,6 +6,7 @@
 
 import { aplicarModoRendimiento, renderizarAjustes } from "./config/config-ajustes.js";
 import { inicializarModalEnlace, renderizarEnlacesRapidos } from "./config/config-enlaces.js";
+import { aplicarEstiloGrafico } from "./ui/estilo-grafico.js";
 import { buscarOCrearArchivoDatos, habiaIniciadoSesionAntes, leerMotivoSesion, registrarMotivoSesion, restaurarRefreshTokenDeRespaldo, cerrarSesionGoogle, hayRetornoRedireccion, inicializarGoogleAuth, iniciarSesionConGoogle, obtenerMetadatosArchivo, obtenerPerfilGoogle } from "./core/auth.js";
 import { migrarDatosAntiguos, sellarTimestamp } from "./core/schema.js";
 import { fusionarDatos } from "./core/storage/storage-merge.js";
@@ -55,7 +56,6 @@ import "./asistente/asistente.js";
 import { inicializarBloqueoScrollModales } from "./ui/modal-scroll.js";
 import { abrirConfirmacion, agregarLongPress, inicializarAutoScrollSelectoresEnModales, inicializarBotonesCerrarModal, inicializarLayoutResponsivo, inicializarModalConfirmacion, inicializarNavegacionBotonesMouse, mostrarPantallaCargaSesion as mostrarPantallaCargaSesionBase, mostrarToast, mostrarToastAccion, ocultarPantallaCargaSesion as ocultarPantallaCargaSesionBase, restaurarEstadoSidebar } from "./ui/componentes.js";
 import { confirmarUniversidadNoInvertida } from "./ui/aviso-universidad.js";
-import { aplicarEstiloGrafico } from "./ui/estilo-grafico.js";
 import { aplicarPaleta, aplicarTemaGuardadoLocalmente, obtenerModoTemaLocal, obtenerModoDisenoLocal, guardarModoTemaLocal } from "./ui/tema.js";
 import { inicializarIdiomas, traducirTextoInterfaz } from "./core/i18n.js";
 import { inicializarNotas, renderizarNotas } from "./notas/notas.js";

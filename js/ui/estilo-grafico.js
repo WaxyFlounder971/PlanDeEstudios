@@ -1,178 +1,105 @@
 /* =========================================================================
-   ESTILO GRÁFICO — Ajustes > Personalizar > Estilo gráfico
+   ESTILO GRÁFICO — selector de Configuración > Personalizar
    -------------------------------------------------------------------------
-   Tres identidades visuales seleccionables. NO reemplazan paletas ni modo
-   claro/oscuro: viven en una capa aparte (atributo data-estilo-grafico en
-   <html>) y su CSS está en css/estilos-graficos.css, construido sobre
-   variables semánticas (--color-primary, --color-surface, ...), así que
-   cambiar la paleta de un estilo es tocar esas variables y nada más.
+   Cambia SOLO la forma de la interfaz (tarjetas, tipografía, controles,
+   separadores). Los colores siguen saliendo de la paleta y el modo que la
+   persona ya eligió: este módulo no define ni toca ningún color.
 
-     · "tarjetas"   → el diseño de siempre (vidrio + degradados). Sin CSS extra.
-     · "pop"        → «Pop Vibrante»: Space Grotesk, bloques de color sólido.
-     · "editorial"  → «Tinta y Papel»: tipografía de revista, papel y tinta.
-
-   ⚠️ Fase de prueba: por ahora los estilos nuevos SOLO restilan la sección
-   Configuración (selectores acotados a #seccion-configuracion en el CSS).
-   El resto de la app sigue igual hasta que se adapte sección por sección.
-
-   El valor se guarda en estado.datos.configuracion.estilo_grafico y
-   sincroniza como estilo_iconos_nav (sellarTimestamp + cambio pendiente).
-   Sin valor guardado o con un valor desconocido = "tarjetas".
+   Cómo funciona: pone data-estilo-grafico en <html> y el CSS de
+   css/estilos-graficos.css hace el resto. El valor se guarda en
+   configuracion.estilo_grafico (se sincroniza como "Iconos del menú").
+   Hoy el estilo solo se ve en Configuración; el resto de la app se irá
+   sumando en el mismo CSS, sin tocar este archivo.
    ========================================================================= */
 
-export const ESTILO_GRAFICO_DEFECTO = "tarjetas";
+import { estado } from "../core/storage/storage.js";
+import { sellarTimestamp } from "../core/schema.js";
+import { marcarCambioPendiente } from "../core/storage/storage-sync.js";
 
 export const ESTILOS_GRAFICOS = [
-  {
-    id: "tarjetas",
-    nombre: "Tarjetas",
-    descripcion: "El diseño de siempre: vidrio, degradados y tu paleta.",
-  },
-  {
-    id: "pop",
-    nombre: "Pop Vibrante",
-    descripcion: "Bloques de color, letra geométrica y mucho contraste.",
-  },
-  {
-    id: "editorial",
-    nombre: "Tinta y Papel",
-    descripcion: "Tipografía de revista, aire y líneas finas.",
-  },
+  { id: "tarjetas", nombre: "Tarjetas", descripcion: "Paneles con relieve, el diseño de siempre.", fuente: null },
+  { id: "orbita", nombre: "Órbita", descripcion: "Sin cajas: formas redondas y letra geométrica.", fuente: "Space+Grotesk:wght@400;500;600;700" },
+  { id: "gaceta", nombre: "Gaceta", descripcion: "Aire de revista: títulos con serif y líneas finas.", fuente: "Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400" },
 ];
 
-const IDS_VALIDOS = ESTILOS_GRAFICOS.map((e) => e.id);
+const IDS = ESTILOS_GRAFICOS.map((e) => e.id);
+const fuentesCargadas = new Set();
 
-// Fuentes de los estilos nuevos: se piden solo cuando hacen falta (al abrir
-// Ajustes, para que los mosaicos se vean con su letra real, o al aplicar un
-// estilo distinto de «Tarjetas»). La demo no pide recursos a terceros
-// (misma regla que el <script> de fuentes de index.html): ahí se usan las
-// fuentes de respaldo declaradas en el CSS.
-const URL_FUENTES_ESTILOS =
-  "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&display=swap";
-const ID_LINK_FUENTES = "fuentes-estilos-graficos";
+function esDemo() {
+  return new URLSearchParams(location.search).get("demo") === "1";
+}
 
-export function cargarFuentesEstilosGraficos() {
-  if (document.getElementById(ID_LINK_FUENTES)) return;
-  if (new URLSearchParams(location.search).get("demo") === "1") return;
+// Pide la fuente del estilo solo cuando hace falta. En la demo no se pide
+// nada a terceros (queda la fuente de respaldo del CSS).
+function cargarFuente(id) {
+  const estilo = ESTILOS_GRAFICOS.find((e) => e.id === id);
+  if (!estilo?.fuente || fuentesCargadas.has(id) || esDemo()) return;
+  fuentesCargadas.add(id);
   const link = document.createElement("link");
-  link.id = ID_LINK_FUENTES;
   link.rel = "stylesheet";
-  link.href = URL_FUENTES_ESTILOS;
+  link.href = `https://fonts.googleapis.com/css2?family=${estilo.fuente}&display=swap`;
   document.head.appendChild(link);
 }
 
-export function normalizarEstiloGrafico(valor) {
-  return IDS_VALIDOS.includes(valor) ? valor : ESTILO_GRAFICO_DEFECTO;
-}
-
-/** Solo pone el atributo en <html>; todo lo visual sale del CSS, así que
- *  cambiar de estilo no recarga ni re-renderiza nada. */
 export function aplicarEstiloGrafico(datos) {
-  const estilo = normalizarEstiloGrafico(datos?.configuracion?.estilo_grafico);
-  document.documentElement.dataset.estiloGrafico = estilo;
-  if (estilo !== ESTILO_GRAFICO_DEFECTO) cargarFuentesEstilosGraficos();
-  return estilo;
+  const elegido = datos?.configuracion?.estilo_grafico;
+  const id = IDS.includes(elegido) ? elegido : "tarjetas";
+  document.documentElement.dataset.estiloGrafico = id;
+  cargarFuente(id);
 }
 
-/* ---------------------------- Mosaicos ---------------------------------
-   Cada mosaico es un botón (role="radio") a todo el ancho de la tarjeta con
-   una mini-interfaz dibujada en el propio estilo. Los colores de la vista
-   previa son fijos (muestran el estilo, no el tema actual). */
-
-function crearPreview(id) {
-  const prev = document.createElement("span");
-  prev.className = `eg-preview eg-preview--${id}`;
-  prev.setAttribute("aria-hidden", "true");
-  if (id === "tarjetas") {
-    prev.innerHTML = `
-      <span class="egp-glow"></span>
-      <span class="egp-tarjeta">
-        <span class="egp-linea egp-linea--corta"></span>
-        <span class="egp-pills"><span class="egp-pill egp-pill--on"></span><span class="egp-pill"></span><span class="egp-pill"></span></span>
-        <span class="egp-fila"><span class="egp-linea"></span><span class="egp-switch"><span></span></span></span>
-      </span>
-      <span class="egp-tarjeta egp-tarjeta--atras"></span>`;
-  } else if (id === "pop") {
-    prev.innerHTML = `
-      <span class="egp-bloque egp-bloque--negro">
-        <span class="egp-num">9.4</span>
-        <span class="egp-etq">Promedio</span>
-      </span>
-      <span class="egp-col">
-        <span class="egp-bloque egp-bloque--amarillo"><span class="egp-etq">Semestre</span><span class="egp-num egp-num--chico">III</span></span>
-        <span class="egp-bloque egp-bloque--rosa"><span class="egp-chip">Hoy</span><span class="egp-chip egp-chip--blanco">3 clases</span></span>
-      </span>`;
-  } else {
-    prev.innerHTML = `
-      <span class="egp-cabecera"><span>Nº 03</span><span>Ajustes</span></span>
-      <span class="egp-titular">El semestre,<br><em>en limpio.</em></span>
-      <span class="egp-columnas"><span></span><span></span><span></span></span>`;
-  }
-  return prev;
+// Mini pantalla de Ajustes dibujada con las mismas clases del estilo, para
+// que la vista previa sea fiel y use los colores de la paleta actual.
+function maqueta(id) {
+  return `
+    <span class="eg-maq eg-maq-${id}" aria-hidden="true">
+      <span class="eg-maq-perfil"><span class="eg-maq-avatar"></span><span class="eg-maq-nombre"></span></span>
+      <span class="eg-maq-fila eg-maq-abierta"><span class="eg-maq-titulo"></span><span class="eg-maq-marca"></span></span>
+      <span class="eg-maq-pills"><span class="eg-maq-pill activo"></span><span class="eg-maq-pill"></span><span class="eg-maq-pill"></span></span>
+      <span class="eg-maq-fila"><span class="eg-maq-titulo corto"></span><span class="eg-maq-marca"></span></span>
+      <span class="eg-maq-fila"><span class="eg-maq-titulo medio"></span><span class="eg-maq-marca"></span></span>
+    </span>`;
 }
 
-/**
- * Dibuja los mosaicos dentro de `contenedor`.
- * @param {HTMLElement} contenedor
- * @param {{ actual: string, alElegir: (id: string) => void }} opciones
- */
-export function renderizarSelectorEstiloGrafico(contenedor, { actual, alElegir }) {
-  if (!contenedor) return;
-  const elegido = normalizarEstiloGrafico(actual);
-  // Los mosaicos usan la letra real de cada estilo.
-  cargarFuentesEstilosGraficos();
-  const teniaFoco = contenedor.contains(document.activeElement);
-  contenedor.innerHTML = "";
-  ESTILOS_GRAFICOS.forEach((estilo) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `eg-mosaico eg-mosaico--${estilo.id}` + (estilo.id === elegido ? " seleccionado" : "");
-    btn.dataset.estiloGrafico = estilo.id;
-    btn.setAttribute("role", "radio");
-    btn.setAttribute("aria-checked", estilo.id === elegido ? "true" : "false");
-    btn.tabIndex = estilo.id === elegido ? 0 : -1;
+function construirMosaicos(cont, actual) {
+  cont.innerHTML = ESTILOS_GRAFICOS.map((e) => `
+    <button type="button" class="eg-mosaico${e.id === actual ? " active" : ""}" role="radio" aria-checked="${e.id === actual}" data-estilo-grafico="${e.id}">
+      ${maqueta(e.id)}
+      <span class="eg-mosaico-texto">
+        <span class="eg-mosaico-nombre">${e.nombre}</span>
+        <span class="eg-mosaico-desc">${e.descripcion}</span>
+      </span>
+    </button>`).join("");
+}
 
-    btn.appendChild(crearPreview(estilo.id));
-
-    const pie = document.createElement("span");
-    pie.className = "eg-pie";
-    const textos = document.createElement("span");
-    textos.className = "eg-textos";
-    const nombre = document.createElement("span");
-    nombre.className = "eg-nombre";
-    nombre.textContent = estilo.nombre;
-    const desc = document.createElement("span");
-    desc.className = "eg-desc";
-    desc.textContent = estilo.descripcion;
-    textos.append(nombre, desc);
-    const marca = document.createElement("span");
-    marca.className = "eg-marca";
-    marca.textContent = estilo.id === elegido ? "En uso" : "Usar";
-    pie.append(textos, marca);
-    btn.appendChild(pie);
-
-    btn.addEventListener("click", () => {
-      if (btn.classList.contains("seleccionado")) return;
-      alElegir(estilo.id);
+export function inicializarEstiloGraficoAjustes() {
+  const cont = document.getElementById("ajuste-estilo-grafico-mosaicos");
+  if (!cont || !estado.datos?.configuracion) return;
+  const guardado = estado.datos.configuracion.estilo_grafico;
+  const actual = IDS.includes(guardado) ? guardado : "tarjetas";
+  // Ajustes se vuelve a pintar cada vez que se abre: sin duplicar listeners.
+  construirMosaicos(cont, actual);
+  document.documentElement.dataset.estiloGrafico = actual;
+  cargarFuente(actual);
+  // Las vistas previas de los otros estilos necesitan su fuente para verse bien.
+  IDS.forEach(cargarFuente);
+  if (cont.dataset.listenerEstiloGrafico) return;
+  cont.dataset.listenerEstiloGrafico = "1";
+  cont.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-estilo-grafico]");
+    if (!btn || !estado.datos?.configuracion) return;
+    const nuevo = btn.dataset.estiloGrafico;
+    if (!IDS.includes(nuevo)) return;
+    // Escribir siempre sobre el objeto vigente (una sincronización lo puede reemplazar).
+    estado.datos.configuracion.estilo_grafico = nuevo;
+    document.documentElement.dataset.estiloGrafico = nuevo;
+    cargarFuente(nuevo);
+    cont.querySelectorAll("[data-estilo-grafico]").forEach((otro) => {
+      const activo = otro === btn;
+      otro.classList.toggle("active", activo);
+      otro.setAttribute("aria-checked", String(activo));
     });
-    contenedor.appendChild(btn);
+    sellarTimestamp(estado.datos.configuracion);
+    marcarCambioPendiente();
   });
-
-  if (teniaFoco) contenedor.querySelector(".eg-mosaico.seleccionado")?.focus();
-
-  // Navegación con flechas, como un radiogroup nativo.
-  if (!contenedor.dataset.listenerTeclasEg) {
-    contenedor.dataset.listenerTeclasEg = "1";
-    contenedor.addEventListener("keydown", (ev) => {
-      if (!["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft"].includes(ev.key)) return;
-      const botones = [...contenedor.querySelectorAll(".eg-mosaico")];
-      const i = botones.indexOf(document.activeElement);
-      if (i < 0) return;
-      ev.preventDefault();
-      const paso = ev.key === "ArrowDown" || ev.key === "ArrowRight" ? 1 : -1;
-      const destino = botones[(i + paso + botones.length) % botones.length];
-      destino.focus();
-      destino.click();
-    });
-  }
 }
