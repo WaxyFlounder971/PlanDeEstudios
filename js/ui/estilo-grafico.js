@@ -19,7 +19,7 @@ import { marcarCambioPendiente } from "../core/storage/storage-sync.js";
 export const ESTILOS_GRAFICOS = [
   { id: "tarjetas", nombre: "Tarjetas", descripcion: "Paneles con relieve, el diseño de siempre.", fuente: null },
   { id: "orbita", nombre: "Órbita", descripcion: "Sin cajas: formas redondas y letra geométrica.", fuente: "Space+Grotesk:wght@400;500;600;700" },
-  { id: "gaceta", nombre: "Gaceta", descripcion: "Aire de revista: títulos con serif y líneas finas.", fuente: "Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400" },
+  { id: "gaceta", nombre: "Gaceta", descripcion: "Editorial y ordenado: bloques sólidos, títulos firmes.", fuente: "Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;500;600" },
 ];
 
 const IDS = ESTILOS_GRAFICOS.map((e) => e.id);

@@ -9,8 +9,8 @@
    Se activa con <html data-estilo-grafico="orbita|gaceta">. "tarjetas" no
    tiene reglas: es el CSS de design-system.css tal cual.
 
-   ALCANCE ACTUAL: Órbita cambia el fondo, la barra lateral y todo
-   #seccion-configuracion; Gaceta solo #seccion-configuracion. Para llevar un estilo al
+   ALCANCE ACTUAL: Órbita y Gaceta cambian el fondo, la barra lateral y todo
+   #seccion-configuracion. Para llevar un estilo al
    resto de la app, repetir las reglas con otro ancla (#app-sidebar, el
    encabezado, otras secciones) dentro del mismo bloque del estilo.
    ========================================================================= */
@@ -69,18 +69,17 @@
 .eg-maq-orbita .eg-maq-abierta .eg-maq-marca { background: var(--text-primary); }
 .eg-maq-orbita .eg-maq-pill { height: 16px; }
 
-/* Gaceta: líneas finas, marcas +/−, controles subrayados */
-.eg-maq-gaceta { gap: 0; border-radius: 4px; }
-.eg-maq-gaceta > * { padding: 9px 0; border-top: 1px solid color-mix(in srgb, var(--text-primary) 25%, transparent); }
-.eg-maq-gaceta > .eg-maq-perfil { border-top: 0; border-bottom: 2px solid var(--text-primary); padding-top: 0; }
-.eg-maq-gaceta .eg-maq-avatar { border-radius: 2px; }
-.eg-maq-gaceta .eg-maq-titulo { height: 8px; border-radius: 1px; }
-.eg-maq-gaceta .eg-maq-nombre { border-radius: 1px; height: 11px; }
-.eg-maq-gaceta .eg-maq-marca { border-radius: 0; width: 12px; height: 2px; background: var(--text-primary); }
-.eg-maq-gaceta > .eg-maq-fila:last-child { border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 25%, transparent); }
-.eg-maq-gaceta .eg-maq-pills { border-radius: 0; background: transparent; border-top: 0; padding: 4px 0 10px; gap: 14px; }
-.eg-maq-gaceta .eg-maq-pill { border-radius: 0; height: 12px; background: transparent; border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 25%, transparent); }
-.eg-maq-gaceta .eg-maq-pill.activo { background: transparent; border-bottom: 2px solid var(--text-primary); }
+/* Gaceta (Contemporary Editorial): banner de color arriba y filas sólidas con esquinas suaves */
+.eg-maq-gaceta { gap: 7px; background: color-mix(in srgb, var(--accent-1) 5%, var(--bg-canvas)); border-radius: 10px; }
+.eg-maq-gaceta > .eg-maq-perfil { padding: 10px; border-radius: 8px; background: var(--accent-1); }
+.eg-maq-gaceta .eg-maq-avatar { background: var(--on-accent); opacity: .85; }
+.eg-maq-gaceta .eg-maq-nombre { background: var(--on-accent); height: 9px; }
+.eg-maq-gaceta > .eg-maq-fila { padding: 8px 10px; border-radius: 8px; background: var(--bg-header-solido); border: 1px solid color-mix(in srgb, var(--text-primary) 12%, transparent); box-shadow: 0 1px 2px color-mix(in srgb, var(--text-primary) 8%, transparent); }
+.eg-maq-gaceta .eg-maq-marca { width: 12px; height: 12px; border-radius: 4px; background: color-mix(in srgb, var(--accent-1) 25%, transparent); }
+.eg-maq-gaceta > .eg-maq-abierta { border-left: 3px solid var(--accent-1); }
+.eg-maq-gaceta .eg-maq-pills { border-radius: 8px; padding: 3px; background: color-mix(in srgb, var(--text-primary) 7%, transparent); }
+.eg-maq-gaceta .eg-maq-pill { border-radius: 6px; background: transparent; }
+.eg-maq-gaceta .eg-maq-pill.activo { background: var(--accent-1); }
 
 @media (min-width: 700px) {
   /* En pantallas anchas la vista previa gana alto. */
@@ -97,7 +96,6 @@
   .eg-maq-avatar { width: 18px; height: 18px; }
   .eg-maq-perfil { gap: 6px; }
   .eg-maq-marca { width: 11px !important; height: 11px !important; }
-  .eg-maq-gaceta .eg-maq-marca { height: 2px !important; width: 9px !important; }
 }
 
 /* =========================================================================
@@ -212,92 +210,148 @@ html[data-estilo-grafico="orbita"] #seccion-configuracion .fila-nav-orden {
 html[data-estilo-grafico="orbita"] #seccion-configuracion .fila-nav-orden:hover { background: color-mix(in srgb, var(--text-primary) 9%, transparent); }
 
 /* =========================================================================
-   GACETA — aire de revista: serif en los títulos, líneas finas, +/−
+   GACETA = "Contemporary Editorial" — profesional, ordenado, flexible.
+   Tres capas, como pide el prompt:
+     1. Identidad: Archivo (títulos) + Source Sans 3 (texto), formas de 8 a 14 px.
+     2. Paleta: tokens --ed-* que se derivan de la paleta de la app. Cambiar
+        de paleta o de modo cambia todos los colores sin tocar componentes.
+     3. Componentes: solo consumen --ed-*; no tienen ningún color propio.
    ========================================================================= */
 html[data-estilo-grafico="gaceta"] {
-  --eg-serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --eg-linea: color-mix(in srgb, var(--text-primary) 24%, transparent);
+  /* Capa 1 — identidad */
+  --ed-fuente-titulo: "Archivo", "Source Sans 3", system-ui, sans-serif;
+  --ed-fuente-texto: "Source Sans 3", var(--font-body), system-ui, sans-serif;
+  --ed-radio-s: 8px; --ed-radio-m: 12px; --ed-radio-l: 14px;
+  /* Capa 2 — paleta (todo viene de las variables de la app) */
+  --ed-primary: var(--accent-1);
+  --ed-primary-hover: color-mix(in srgb, var(--accent-1) 82%, var(--text-primary));
+  --ed-secondary: var(--accent-2);
+  --ed-on-primary: var(--on-accent);
+  --ed-background: color-mix(in srgb, var(--accent-1) 5%, var(--bg-canvas));
+  --ed-surface: var(--bg-header-solido);
+  --ed-surface-alt: color-mix(in srgb, var(--text-primary) 5%, var(--bg-header-solido));
+  --ed-text: var(--text-primary);
+  --ed-text-muted: var(--text-muted);
+  --ed-border: color-mix(in srgb, var(--text-primary) 13%, transparent);
+  --ed-soft: color-mix(in srgb, var(--accent-1) 13%, transparent);
+  --ed-sombra: 0 1px 2px color-mix(in srgb, var(--text-primary) 9%, transparent), 0 4px 14px color-mix(in srgb, var(--text-primary) 5%, transparent);
 }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion { gap: 0; }
 
-/* 1. Quitar las tarjetas */
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .glass-card,
+/* Fondo y tipografía general */
+html[data-estilo-grafico="gaceta"],
+html[data-estilo-grafico="gaceta"] body { background-color: var(--ed-background); background-image: none; font-family: var(--ed-fuente-texto); }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion { gap: 14px; font-family: var(--ed-fuente-texto); }
+
+/* Navegación: panel sólido; la sección activa lleva fondo suave y una marca de color */
+html[data-estilo-grafico="gaceta"] #app-sidebar,
+html[data-estilo-grafico="gaceta"] #app-sidebar .btn { font-family: var(--ed-fuente-texto); }
+html[data-estilo-grafico="gaceta"] #app-sidebar {
+  background: var(--ed-surface); border: 1px solid var(--ed-border); border-radius: var(--ed-radio-l); box-shadow: var(--ed-sombra);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html[data-estilo-grafico="gaceta"] #app-sidebar .sidebar-titulo { font-family: var(--ed-fuente-titulo); font-weight: 700; }
+html[data-estilo-grafico="gaceta"] #app-sidebar .btn-nav:not(.oculto) { border-radius: 10px; font-weight: 500; }
+html[data-estilo-grafico="gaceta"] #app-sidebar .btn-nav.btn-secondary { color: var(--ed-text); }
+html[data-estilo-grafico="gaceta"] #app-sidebar .btn-nav.btn-secondary:hover { background: var(--ed-surface-alt); }
+html[data-estilo-grafico="gaceta"] #app-sidebar .btn-nav.btn-primary {
+  background: var(--ed-soft); color: var(--ed-text); box-shadow: inset 3px 0 0 var(--ed-primary); font-weight: 600; border-color: transparent;
+}
+html[data-estilo-grafico="gaceta"] .mobile-topbar { background: var(--ed-surface); border-color: var(--ed-border); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* Tarjetas: fondo sólido, borde fino, sombra muy sutil, espacio generoso */
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .glass-card {
+  background: var(--ed-surface); background-image: none; border: 1px solid var(--ed-border); border-radius: var(--ed-radio-l);
+  box-shadow: var(--ed-sombra); -webkit-backdrop-filter: none; backdrop-filter: none; padding: 20px 22px;
+}
 html[data-estilo-grafico="gaceta"] #seccion-configuracion .glass-panel {
-  background: none; background-image: none; border: 0; border-radius: 0; box-shadow: none;
-  -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0;
+  background: var(--ed-surface-alt); border: 0; border-radius: var(--ed-radio-m); box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 
-/* 2. Perfil como cabecera de la página, con una línea gruesa debajo */
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario { padding: 4px 0 22px; gap: 18px; border-bottom: 2px solid var(--text-primary); }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario > .ajuste-usuario-avatar { width: 64px; height: 64px; border-radius: 4px; }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario > .ajuste-usuario-avatar > img { border-radius: 4px; }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario-saludo {
-  font-family: var(--eg-serif); font-weight: 600; font-size: calc(var(--enc-fs-titulo, 1.21875rem) * 1.6); letter-spacing: -.01em; line-height: 1.1;
+/* Perfil: banner del color principal con dos formas discretas */
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario {
+  position: relative; overflow: hidden; gap: 18px; padding: 26px 26px;
+  background: var(--ed-primary); border-color: transparent; color: var(--ed-on-primary);
 }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario-correo { font-family: var(--eg-serif); font-style: italic; color: var(--text-muted); }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario::before,
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario::after { content: ""; position: absolute; pointer-events: none; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario::before {
+  width: 110px; height: 110px; right: -26px; top: -34px; border-radius: 24px; background: var(--ed-secondary); opacity: .55; transform: rotate(14deg);
+}
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario::after {
+  width: 46px; height: 46px; right: 70px; bottom: -16px; border-radius: 50%; background: var(--ed-on-primary); opacity: .16;
+}
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario > * { position: relative; z-index: 1; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario > .ajuste-usuario-avatar { border-radius: var(--ed-radio-m); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ed-on-primary) 40%, transparent); }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario > .ajuste-usuario-avatar > img { border-radius: var(--ed-radio-m); }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario-saludo { font-family: var(--ed-fuente-titulo); font-weight: 700; letter-spacing: -.01em; color: var(--ed-on-primary); }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario-correo {
+  background: none; -webkit-text-fill-color: currentColor; color: color-mix(in srgb, var(--ed-on-primary) 88%, transparent); font-weight: 500; letter-spacing: 0;
+}
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario-editar {
+  background: color-mix(in srgb, var(--ed-on-primary) 18%, transparent); border: 1px solid color-mix(in srgb, var(--ed-on-primary) 50%, transparent); color: var(--ed-on-primary);
+}
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario-editar:hover { background: color-mix(in srgb, var(--ed-on-primary) 28%, transparent); }
 
-/* 3. Secciones: filas separadas por una línea fina; +/− en vez de flecha */
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-seccion { gap: 0; border-bottom: 1px solid var(--eg-linea); }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-seccion-cabecera { padding: 20px 0; }
+/* Secciones: título en Archivo con una marca de color; el chevron va en un cuadrito suave */
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-seccion { gap: 0; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-seccion-cabecera { gap: 12px; }
 html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-seccion-cabecera h2 {
-  font-family: var(--eg-serif); font-weight: 500; letter-spacing: -.005em; line-height: 1.15;
-  font-size: calc(var(--enc-fs-titulo, 1.21875rem) * 1.2);
+  display: flex; align-items: center; gap: 10px; font-family: var(--ed-fuente-titulo); font-weight: 600; letter-spacing: -.005em; color: var(--ed-text);
+}
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-seccion-cabecera h2::before {
+  content: ""; width: 4px; height: 1.1em; border-radius: 2px; background: var(--ed-primary); flex: none;
 }
 html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-seccion-chevron {
-  font-size: 0; margin: 0; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; transform: none !important;
+  display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin: 0; border-radius: 8px;
+  font-size: 1rem; color: var(--ed-text); background: var(--ed-surface-alt);
 }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-seccion-chevron::after {
-  content: "+"; font-family: var(--eg-serif); font-size: 1.6rem; font-weight: 400; line-height: 1; color: var(--text-primary);
-}
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-seccion:not(.colapsada) .ajuste-seccion-chevron::after { content: "−"; }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-seccion-cabecera:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-seccion-cuerpo { gap: 24px; padding: 0 0 28px; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-seccion-cabecera:hover .ajuste-seccion-chevron { background: var(--ed-soft); }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-seccion:not(.colapsada) .ajuste-seccion-chevron { background: var(--ed-primary); color: var(--ed-on-primary); }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-seccion-cabecera:focus-visible { outline: 2px solid var(--ed-primary); outline-offset: 4px; border-radius: 8px; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-seccion:not(.colapsada) .ajuste-seccion-cabecera { padding-bottom: 12px; border-bottom: 1px solid var(--ed-border); margin-bottom: 4px; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-seccion-cuerpo { gap: 20px; padding-top: 8px; }
 
-/* 4. Textos: etiquetas en negrita discreta, ayudas en cursiva */
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .form-label { font-size: .92rem; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-subtitulo { font-family: var(--eg-serif); font-style: italic; font-size: .9rem; color: var(--text-muted); }
+/* Etiquetas y ayudas */
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .form-label { font-size: .9rem; font-weight: 600; color: var(--ed-text); margin-bottom: 4px; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .muted,
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-subtitulo { color: var(--ed-text-muted); }
 
-/* 5. Controles: selector subrayado, botones con filo, campos con línea inferior */
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .pill-group { background: transparent; border-radius: 0; padding: 0; gap: 20px; border-bottom: 1px solid var(--eg-linea); }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .pill-item {
-  flex: 0 1 auto; border-radius: 0; padding: 10px 2px; font-weight: 500; color: var(--text-muted); box-shadow: inset 0 -2px 0 transparent;
-}
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .pill-item:hover { color: var(--text-primary); }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .pill-item.active { background: none; color: var(--text-primary); font-weight: 600; box-shadow: inset 0 -2px 0 var(--text-primary); }
+/* Selectores: pista suave y opción elegida en el color principal */
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .pill-group { background: var(--ed-surface-alt); border-radius: 10px; padding: 4px; gap: 4px; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .pill-item { border-radius: 8px; font-family: var(--ed-fuente-texto); font-weight: 500; font-size: .9rem; color: var(--ed-text-muted); }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .pill-item:hover { color: var(--ed-text); }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .pill-item.active { background: var(--ed-primary); color: var(--ed-on-primary); box-shadow: none; font-weight: 600; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .pill-switch-thumb { border-radius: 8px; background: var(--ed-primary); box-shadow: none; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .pill-switch-binario .pill-item.active { color: var(--ed-on-primary); }
+
+/* Campos y botones */
 html[data-estilo-grafico="gaceta"] #seccion-configuracion .form-input,
 html[data-estilo-grafico="gaceta"] #seccion-configuracion .select-custom-boton {
-  border: 0; border-bottom: 1px solid var(--eg-linea); border-radius: 0; background: transparent; padding-left: 0; padding-right: 0;
+  font-family: var(--ed-fuente-texto); background: var(--ed-surface); border: 1px solid var(--ed-border); border-radius: var(--ed-radio-s); color: var(--ed-text);
 }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .btn { border-radius: 2px; }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .btn-secondary { background: transparent; border: 1px solid var(--text-primary); color: var(--text-primary); }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .btn-secondary:hover { background: color-mix(in srgb, var(--text-primary) 7%, transparent); }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .form-input:focus,
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .select-custom-boton:focus-visible { outline: 2px solid var(--ed-primary); outline-offset: 1px; border-color: var(--ed-primary); }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .btn { font-family: var(--ed-fuente-texto); border-radius: var(--ed-radio-s); font-weight: 600; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .btn-primary { background: var(--ed-primary); color: var(--ed-on-primary); box-shadow: none; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .btn-primary:hover { background: var(--ed-primary-hover); }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .btn-secondary { background: var(--ed-surface); border: 1px solid var(--ed-border); color: var(--ed-text); }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .btn-secondary:hover { background: var(--ed-surface-alt); border-color: var(--ed-primary); }
 
-/* 6. Subgrupos: una línea vertical en vez de un marco */
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-grupo { border: 0; border-left: 2px solid var(--eg-linea); border-radius: 0; padding: 0 0 0 16px; gap: 22px; }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-grupo #ajuste-iconos-nav { border-top: 0; padding-top: 0; }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-icono-vista { border-radius: 2px; }
-
-/* 7. Interruptor deslizante: la pieza que se desliza pasa a ser la línea de subrayado */
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .pill-switch-binario { gap: 0; }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .pill-switch-binario .pill-item { flex: 1 1 0; }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .pill-switch-thumb {
-  top: auto; bottom: 0; left: 0; height: 2px; width: 50%; border-radius: 0; background: var(--text-primary); box-shadow: none;
-}
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .pill-switch-binario[data-opciones="3"] .pill-switch-thumb { width: calc(100% / 3); }
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .pill-switch-binario .pill-item.active { box-shadow: none !important; }
-
-/* 8. Lista de Navegación: filas separadas por una línea fina */
-html[data-estilo-grafico="gaceta"] #seccion-configuracion .fila-nav-orden {
-  border: 0; border-bottom: 1px solid var(--eg-linea); border-radius: 0; background: transparent; padding: 12px 0;
-}
-
+/* Subgrupos y listas: bloques suaves, sin marcos */
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-grupo { border: 0; border-radius: var(--ed-radio-m); background: var(--ed-surface-alt); padding: 16px; gap: 20px; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-grupo #ajuste-iconos-nav { border-top-color: var(--ed-border); }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .fila-nav-orden { background: var(--ed-surface-alt); border: 1px solid transparent; border-radius: 10px; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .fila-nav-orden:hover { border-color: var(--ed-primary); }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-icono-vista { border-radius: 8px; border-color: var(--ed-border); background: var(--ed-surface); }
 /* ---------- Móvil ---------- */
 @media (max-width: 600px) {
+  html[data-estilo-grafico="gaceta"] #seccion-configuracion .glass-card { padding: 16px; }
+  html[data-estilo-grafico="gaceta"] #seccion-configuracion .ajuste-usuario { padding: 20px 16px; }
   html[data-estilo-grafico="orbita"] #seccion-configuracion { border-radius: 24px; padding: 18px 16px 10px; }
   html[data-estilo-grafico="orbita"] #seccion-configuracion .ajuste-usuario > .ajuste-usuario-avatar { width: 72px; height: 72px; }
   html[data-estilo-grafico="orbita"] #seccion-configuracion .ajuste-seccion-cabecera h2 { font-size: calc(var(--enc-fs-titulo, 1.21875rem) * 1.25); }
   html[data-estilo-grafico="orbita"] #seccion-configuracion .pill-item { padding: 10px 12px; font-size: .85rem; }
-  html[data-estilo-grafico="gaceta"] #seccion-configuracion .pill-group { gap: 14px; }
 }
 
 /* ---------- Sin animaciones si la persona lo pidió o el modo de rendimiento lo apaga ---------- */
