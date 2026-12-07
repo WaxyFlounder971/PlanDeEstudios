@@ -9,13 +9,14 @@
    Se activa con <html data-estilo-grafico="orbita|gaceta">. "tarjetas" no
    tiene reglas: es el CSS de design-system.css tal cual.
 
-   ALCANCE ACTUAL: solo #seccion-configuracion. Para llevar un estilo al
+   ALCANCE ACTUAL: Órbita cambia el fondo, la barra lateral y todo
+   #seccion-configuracion; Gaceta solo #seccion-configuracion. Para llevar un estilo al
    resto de la app, repetir las reglas con otro ancla (#app-sidebar, el
    encabezado, otras secciones) dentro del mismo bloque del estilo.
    ========================================================================= */
 
 /* ---------- Mosaicos del selector (se ven igual en los 3 estilos) ---------- */
-#ajuste-estilo-grafico-mosaicos { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 8px; width: 100%; }
+#ajuste-estilo-grafico-mosaicos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 8px; width: 100%; }
 .eg-mosaico {
   display: flex; flex-direction: column; gap: 12px; width: 100%; text-align: left;
   padding: 12px; font: inherit; color: var(--text-primary); cursor: pointer;
@@ -43,10 +44,10 @@
 }
 .eg-maq-perfil { display: flex; align-items: center; gap: 10px; }
 .eg-maq-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-1); flex: none; }
-.eg-maq-nombre { height: 9px; width: 90px; border-radius: 6px; background: var(--text-primary); }
+.eg-maq-nombre { height: 9px; width: 58%; border-radius: 6px; background: var(--text-primary); }
 .eg-maq-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.eg-maq-titulo { height: 8px; width: 120px; border-radius: 6px; background: var(--text-primary); opacity: .85; }
-.eg-maq-titulo.medio { width: 96px; } .eg-maq-titulo.corto { width: 70px; }
+.eg-maq-titulo { height: 8px; width: 64%; border-radius: 6px; background: var(--text-primary); opacity: .85; }
+.eg-maq-titulo.medio { width: 50%; } .eg-maq-titulo.corto { width: 38%; }
 .eg-maq-marca { width: 16px; height: 16px; flex: none; border-radius: 50%; background: color-mix(in srgb, var(--text-primary) 14%, transparent); }
 .eg-maq-pills { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--text-primary) 8%, transparent); }
 .eg-maq-pill { flex: 1; height: 14px; border-radius: 999px; background: color-mix(in srgb, var(--text-primary) 10%, transparent); }
@@ -62,7 +63,7 @@
 
 /* Órbita: sin cajas, títulos grandes, controles en cápsula */
 .eg-maq-orbita { gap: 14px; }
-.eg-maq-orbita .eg-maq-nombre { height: 12px; width: 110px; }
+.eg-maq-orbita .eg-maq-nombre { height: 12px; width: 62%; }
 .eg-maq-orbita .eg-maq-titulo { height: 11px; border-radius: 4px; }
 .eg-maq-orbita .eg-maq-marca { width: 20px; height: 20px; }
 .eg-maq-orbita .eg-maq-abierta .eg-maq-marca { background: var(--text-primary); }
@@ -81,9 +82,22 @@
 .eg-maq-gaceta .eg-maq-pill { border-radius: 0; height: 12px; background: transparent; border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 25%, transparent); }
 .eg-maq-gaceta .eg-maq-pill.activo { background: transparent; border-bottom: 2px solid var(--text-primary); }
 
-@media (min-width: 900px) {
-  /* En pantallas anchas el mosaico sigue ocupando todo el ancho, pero la vista previa gana alto. */
-  .eg-maq { padding: 22px 28px 18px; gap: 12px; }
+@media (min-width: 700px) {
+  /* En pantallas anchas la vista previa gana alto. */
+  .eg-maq { padding: 20px 20px 16px; gap: 12px; }
+}
+@media (max-width: 600px) {
+  /* En celular los tres siguen en una sola fila: se compactan y se oculta la descripción. */
+  #ajuste-estilo-grafico-mosaicos { gap: 6px; }
+  .eg-mosaico { padding: 6px; gap: 8px; border-radius: 14px; }
+  .eg-mosaico-desc { display: none; }
+  .eg-mosaico-texto { padding: 0 2px 2px; }
+  .eg-mosaico-nombre { font-size: .9rem; }
+  .eg-maq { padding: 10px 8px; gap: 8px; border-radius: 9px; }
+  .eg-maq-avatar { width: 18px; height: 18px; }
+  .eg-maq-perfil { gap: 6px; }
+  .eg-maq-marca { width: 11px !important; height: 11px !important; }
+  .eg-maq-gaceta .eg-maq-marca { height: 2px !important; width: 9px !important; }
 }
 
 /* =========================================================================
@@ -93,6 +107,40 @@ html[data-estilo-grafico="orbita"] {
   --eg-fuente: "Space Grotesk", var(--font-body), system-ui, sans-serif;
 }
 html[data-estilo-grafico="orbita"] #seccion-configuracion { gap: 4px; font-family: var(--eg-fuente); }
+
+/* ---- Fondo, barra lateral y hoja de contenido (todo sale de la paleta) ---- */
+html[data-estilo-grafico="orbita"],
+html[data-estilo-grafico="orbita"] body {
+  background-color: color-mix(in srgb, var(--accent-1) 13%, var(--bg-canvas)); background-image: none;
+  font-family: var(--eg-fuente);
+}
+html[data-estilo-grafico="orbita"] #app-sidebar,
+html[data-estilo-grafico="orbita"] #app-sidebar .btn { font-family: var(--eg-fuente); }
+html[data-estilo-grafico="orbita"] #app-sidebar .sidebar-titulo { font-weight: 700; letter-spacing: -.02em; }
+html[data-estilo-grafico="orbita"] #app-sidebar .btn-nav:not(.oculto) { border-radius: 999px; font-weight: 500; }
+html[data-estilo-grafico="orbita"] #app-sidebar .btn-nav.btn-secondary { color: var(--text-secondary); }
+html[data-estilo-grafico="orbita"] #app-sidebar .btn-nav.btn-secondary:hover { background: color-mix(in srgb, var(--accent-1) 14%, transparent); color: var(--text-primary); }
+/* Sección activa: bloque sólido de alto contraste con el color principal de la paleta */
+html[data-estilo-grafico="orbita"] #app-sidebar .btn-nav.btn-primary {
+  background: var(--accent-1); border-color: transparent; color: var(--on-accent); box-shadow: none; font-weight: 600;
+}
+/* Móvil: el menú es un cajón, así que conserva un fondo sólido */
+html[data-estilo-grafico="orbita"] #app-sidebar { background: var(--bg-canvas); }
+@media (min-width: 900px) {
+  html[data-estilo-grafico="orbita"] #app-sidebar {
+    background: transparent; border-color: transparent; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+/* Barra superior del celular: se funde con el fondo teñido */
+html[data-estilo-grafico="orbita"] .mobile-topbar {
+  background: color-mix(in srgb, var(--accent-1) 13%, var(--bg-canvas)); border-color: transparent; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+/* La hoja: Configuración se apoya sobre el fondo teñido como una página, con esquinas grandes */
+html[data-estilo-grafico="orbita"] #seccion-configuracion {
+  background: var(--bg-canvas); border-radius: 32px; padding: 28px 32px 20px;
+}
 
 /* 1. Quitar las tarjetas: nada de caja, borde, sombra ni desenfoque */
 html[data-estilo-grafico="orbita"] #seccion-configuracion .glass-card,
@@ -245,6 +293,7 @@ html[data-estilo-grafico="gaceta"] #seccion-configuracion .fila-nav-orden {
 
 /* ---------- Móvil ---------- */
 @media (max-width: 600px) {
+  html[data-estilo-grafico="orbita"] #seccion-configuracion { border-radius: 24px; padding: 18px 16px 10px; }
   html[data-estilo-grafico="orbita"] #seccion-configuracion .ajuste-usuario > .ajuste-usuario-avatar { width: 72px; height: 72px; }
   html[data-estilo-grafico="orbita"] #seccion-configuracion .ajuste-seccion-cabecera h2 { font-size: calc(var(--enc-fs-titulo, 1.21875rem) * 1.25); }
   html[data-estilo-grafico="orbita"] #seccion-configuracion .pill-item { padding: 10px 12px; font-size: .85rem; }
