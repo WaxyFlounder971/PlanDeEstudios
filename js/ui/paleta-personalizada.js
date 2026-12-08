@@ -494,6 +494,59 @@ function leerColoresBaseDesdeCSS() {
   };
 }
 
+/* ------------------------------ Modo rápido ------------------------------ */
+
+const TONOS = ["#DC2626", "#EA580C", "#CA8A04", "#16A34A", "#0D9488", "#0891B2", "#2563EB", "#4F46E5", "#7C3AED", "#C026D3", "#DB2777", "#64748B"];
+const FONDOS = [["Oscuro", "#0B0C12", "#F5F5FA", 0.08], ["Negro", "#000000", "#F5F5FA", 0], ["Claro", "#F8F8FB", "#16161F", 0.05]];
+
+function contraste(a, b) {
+  const lum = (hex) => [1, 3, 5].map((i) => parseInt(colorAHex(hex).slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+    .reduce((t, c, i) => t + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+  return (x + 0.05) / (y + 0.05);
+}
+
+/** Hasta 3 colores y un fondo: el resto de la paleta se calcula solo. */
+function crearModoRapido({ colores, alCambiar }) {
+  const caja = document.createElement("div");
+  caja.className = "ppz-rapido";
+  const elegidos = [];
+  let fondo = contraste(colores.fondoCanvas, "#000000") > 8 ? 2 : 0;
+  const aplicar = () => {
+    const [, base, texto, tinte] = FONDOS[fondo];
+    const c1 = elegidos[0] || colores.accent1;
+    const { h, s, l } = hexAHsl(c1);
+    const c2 = elegidos[1] || (elegidos.length ? hslAHex(h, s, Math.min(85, l + 16)) : colores.accent2);
+    const canvas = mezclarHex(base, c1, tinte);
+    Object.assign(colores, {
+      fondoCanvas: canvas, fondoCard: mezclarHex(canvas, c1, 0.08), borde: mezclarHex(canvas, c1, 0.26),
+      accent1: c1, accent2: c2, luz: c2, fuente: texto,
+      degradado: { activo: !!elegidos[2], color: elegidos[2] || c2, intensidad: 60, angulo: 100 },
+    });
+    alCambiar();
+  };
+  const pintar = () => {
+    caja.innerHTML = `<h3>Tus colores</h3><p>Toca hasta 3. El 1 es el principal.</p>
+      <div class="ppz-tonos">${TONOS.map((t) => `<button type="button" class="ppz-tono" data-tono="${t}" style="background:${t}" aria-pressed="${elegidos.includes(t)}" aria-label="Color ${t}">${elegidos.indexOf(t) + 1 || ""}</button>`).join("")}</div>
+      <h3>Fondo</h3>
+      <div class="ppz-opciones">${FONDOS.map((f, i) => `<button type="button" class="ppz-opcion" data-fondo="${i}" aria-pressed="${i === fondo}">${f[0]}</button>`).join("")}</div>`;
+  };
+  caja.addEventListener("click", (ev) => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.tono) {
+      const i = elegidos.indexOf(b.dataset.tono);
+      if (i >= 0) elegidos.splice(i, 1);
+      else { if (elegidos.length === 3) elegidos.shift(); elegidos.push(b.dataset.tono); }
+    } else fondo = Number(b.dataset.fondo);
+    aplicar();
+    pintar();
+  });
+  pintar();
+  return caja;
+}
+
 /* ------------------------------ Panel principal ------------------------------ */
 
 function construirOverlay() {
@@ -550,7 +603,7 @@ function abrirPanelDeEdicion(overlay, panel, paletaBase, alGuardar, coloresExist
   subtitulo.className = "ppz-subtitulo";
   subtitulo.textContent = editandoExistente
     ? "Estás editando tu paleta guardada — los cambios se aplican sobre lo que ya tenías."
-    : `Basada en "${paletaBase}" — ajustá lo que quieras, los colores de texto se calculan solos.`;
+    : "Elige tus colores y la app calcula el resto. Si quieres afinar cada uno, usa «Detallado».";
   panel.appendChild(subtitulo);
 
   const base = editandoExistente ? null : leerColoresBaseDesdeCSS();
@@ -693,11 +746,50 @@ function abrirPanelDeEdicion(overlay, panel, paletaBase, alGuardar, coloresExist
   columnas.appendChild(columna1);
   columnas.appendChild(columna2);
 
-  panel.appendChild(columnas);
+  const detallado = document.createElement("div");
+  detallado.hidden = true;
+  detallado.appendChild(columnas);
   // Toggle + rueda + intensidad van debajo de las 2 columnas, arriba de la
   // vista previa. El color del degradado (arriba) va DENTRO de la columna 2.
-  panel.appendChild(seccionDegradado.bloqueInferior);
-  panel.appendChild(vistaPrevia);
+  detallado.appendChild(seccionDegradado.bloqueInferior);
+
+  const aviso = document.createElement("p");
+  aviso.className = "ppz-aviso";
+  aviso.setAttribute("role", "status");
+  const revisarContraste = () => {
+    const bajo = Math.min(contraste(colores.fuente, colores.fondoCanvas), contraste(colores.fuente, colores.fondoCard)) < 4.5;
+    aviso.textContent = bajo ? "Ojo: el texto casi no se distingue del fondo. Cambia el color de «Fuente» o el fondo." : "";
+  };
+  detallado.addEventListener("input", revisarContraste);
+
+  const rapido = crearModoRapido({
+    colores,
+    alCambiar: () => { marcarTocado(); refrescarPreview(); revisarContraste(); },
+  });
+  const pestanas = document.createElement("div");
+  pestanas.className = "ppz-opciones ppz-pestanas";
+  pestanas.innerHTML = '<button type="button" class="ppz-opcion" aria-pressed="true">Rápido</button><button type="button" class="ppz-opcion" aria-pressed="false">Detallado</button>';
+  pestanas.addEventListener("click", (ev) => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    const esDetalle = b === pestanas.lastElementChild;
+    [...pestanas.children].forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    rapido.hidden = esDetalle;
+    detallado.hidden = !esDetalle;
+    // Los selectores finos muestran lo que se eligió en «Rápido».
+    [[gFondo, "fondoCanvas"], [gTarjetas, "fondoCard"], [gBorde, "borde"], [gAcento, "accent1"], [gLuz, "luz"], [gFuente, "fuente"]].forEach(([g, k]) => {
+      g.elemento.querySelector(".ppz-color-nativo").value = colorAHex(colores[k]);
+      g.elemento.querySelector(".ppz-swatch-vivo").style.background = colores[k];
+    });
+  });
+
+  const otraBase = document.createElement("button");
+  otraBase.type = "button";
+  otraBase.className = "ppz-enlace";
+  otraBase.textContent = "Empezar desde otra paleta";
+  otraBase.addEventListener("click", () => abrirPasoElegirBase(overlay, panel, alGuardar));
+
+  panel.append(pestanas, rapido, detallado, vistaPrevia, aviso, otraBase);
   refrescarPreview();
 
   const filaBotones = document.createElement("div");
@@ -811,7 +903,9 @@ function abrirPasoElegirBase(overlay, panel, alGuardar) {
  */
 function iniciarFlujoPaletaPersonalizada({ alGuardar } = {}) {
   const { overlay, panel } = construirOverlay();
-  abrirPasoElegirBase(overlay, panel, alGuardar);
+  const cfg = estado.datos.configuracion;
+  const propia = cfg.paleta_personalizada;
+  abrirPanelDeEdicion(overlay, panel, propia ? propia.basadaEn : cfg.paleta, alGuardar, propia?.colores);
 }
 
 export {

@@ -104,3 +104,7 @@ Depende de: variables de `design-system.css`. Se referencia desde `index.html`.
 - v3.30.18 · cinco tamaños de letra; Monocraft en css/fuentes/.
 
 - v3.30.19 · esquinas globales, densidades, combinar colores, etiquetas sin contorno.
+
+- v3.30.20 · compacta más densa, curvas coherentes, títulos, letras sin tarjeta, guardadas aparte.
+
+- v3.30.21 · slider de espaciado, sync centrado, estilos .ppz-rapido.

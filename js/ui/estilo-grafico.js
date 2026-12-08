@@ -27,8 +27,11 @@ export const ESTILOS_GRAFICOS = [
 ];
 
 export const DENSIDADES = [
-  { id: "comoda", nombre: "Cómoda", desc: "Más aire y zonas táctiles grandes." },
-  { id: "compacta", nombre: "Compacta", desc: "Más contenido por pantalla." },
+  { id: "muy-compacta", nombre: "Muy compacta", desc: "Lo máximo en pantalla" },
+  { id: "compacta", nombre: "Compacta", desc: "Más junto" },
+  { id: "comoda", nombre: "Normal", desc: "El espaciado de siempre" },
+  { id: "amplia", nombre: "Amplia", desc: "Más aire" },
+  { id: "muy-amplia", nombre: "Muy amplia", desc: "Mucho aire" },
 ];
 
 export const ESQUINAS = [
@@ -45,7 +48,7 @@ export const TIPOGRAFIAS = [
   { id: "comic", nombre: "Cómic", pila: "'Comic Neue', 'Comic Sans MS', cursive", fuente: "Comic+Neue:wght@400;700" },
   { id: "maquina", nombre: "Máquina", pila: "'Courier Prime', 'Courier New', monospace", fuente: "Courier+Prime:wght@400;700" },
   { id: "fancy", nombre: "Fancy", pila: "'Dancing Script', cursive", fuente: "Dancing+Script:wght@400;500;600;700" },
-  { id: "mano", nombre: "A mano", pila: "'Patrick Hand', cursive", fuente: "Patrick+Hand" },
+  { id: "marcador", nombre: "Marcador", pila: "'Permanent Marker', cursive", fuente: "Permanent+Marker" },
 ];
 const MAX_LOOKS_PROPIOS = 6;
 
@@ -68,7 +71,7 @@ function leer(datos) {
     esquinas: porId(ESQUINAS, c.eg_esquinas, DEFECTOS.eg_esquinas),
     tipo: porId(TIPOGRAFIAS, c.eg_tipo, DEFECTOS.eg_tipo),
     etiquetas: porId(ETIQUETAS, c.eg_etiquetas, "badge"),
-    colores: (Array.isArray(c.eg_colores) ? c.eg_colores : []).filter((x) => Object.hasOwn(COMBO, x)).slice(0, MAX_COMBO),
+    colores: [], // la combinación vive ahora en «Crear mi paleta»
     looks: (Array.isArray(c.eg_looks) ? c.eg_looks : []).filter((l) => l && typeof l.id === "string" && typeof l.nombre === "string").slice(0, MAX_LOOKS_PROPIOS),
   };
 }
@@ -84,6 +87,8 @@ function cargarFuente(id, lista = ESTILOS_GRAFICOS) {
   link.href = `https://fonts.googleapis.com/css2?family=${e.fuente}&display=swap`;
   document.head.appendChild(link);
 }
+
+let puestos = {};
 
 function pintar(v) {
   const r = document.documentElement;
@@ -102,8 +107,17 @@ function pintar(v) {
   const vars = c1 ? { "--accent-1": c1, "--accent-2": c2, "--eg-c3": c3, "--on-accent": "#ffffff",
     "--gradient-accent": `linear-gradient(100deg, ${c1}, ${c2}, ${c3})`,
     "--accent-1-10": `color-mix(in srgb, ${c1} 12%, transparent)`, "--accent-1-20": `color-mix(in srgb, ${c1} 28%, transparent)` } : {};
-  ["--accent-1", "--accent-2", "--eg-c3", "--on-accent", "--gradient-accent", "--accent-1-10", "--accent-1-20"]
-    .forEach((n) => vars[n] ? r.style.setProperty(n, vars[n]) : r.style.removeProperty(n));
+  // Solo se toca lo que puso la combinación: así no se borran los colores de «Mi paleta».
+  Object.entries(puestos).forEach(([n, [mio, antes]]) => {
+    if (r.style.getPropertyValue(n) !== mio) return;
+    antes ? r.style.setProperty(n, antes) : r.style.removeProperty(n);
+  });
+  puestos = {};
+  Object.entries(vars).forEach(([n, valor]) => {
+    const antes = r.style.getPropertyValue(n);
+    r.style.setProperty(n, valor);
+    puestos[n] = [r.style.getPropertyValue(n), antes];
+  });
   cargarFuente(v.estilo);
   cargarFuente(v.tipo, TIPOGRAFIAS);
 }
@@ -150,12 +164,6 @@ function construirOpciones(cont, v, abierto) {
       </button>`).join("")}</div></div>`;
   const zonaLetra = document.getElementById("ajuste-eg-letra");
   if (zonaLetra) zonaLetra.innerHTML = letras;
-  const zonaCombo = document.getElementById("ajuste-eg-combo");
-  if (zonaCombo) zonaCombo.innerHTML = `<span class="form-label">Combinar colores</span>
-    <p class="muted ajuste-subtitulo">Toca hasta ${MAX_COMBO} colores. El 1 es el principal.</p>
-    <div class="eg-combo">${Object.entries(COMBO).map(([id, hex]) => { const n = v.colores.indexOf(id) + 1; return `
-      <button type="button" class="eg-combo-color" style="background:${hex}" data-eg-color="${id}" aria-pressed="${n > 0}" aria-label="${id}" title="${id}">${n || ""}</button>`; }).join("")}</div>
-    ${v.colores.length ? '<button type="button" class="eg-combo-quitar" data-eg-color="">Quitar combinación</button>' : ""}`;
   const grupo = (titulo, ayuda, cuerpo) => `<div class="eg-bloque"><span class="form-label">${titulo}</span><p class="muted ajuste-subtitulo">${ayuda}</p>${cuerpo}</div>`;
   const propios = v.looks.map((l) => `
     <span class="eg-look">
@@ -169,10 +177,15 @@ function construirOpciones(cont, v, abierto) {
     <details class="eg-avanzado"${abierto ? " open" : ""}>
       <summary><span>Más ajustes</span><small>Espaciado, esquinas y combinaciones guardadas</small></summary>
       <div class="eg-avanzado-cuerpo">
-        ${grupo("Espaciado", "Cuánto aire hay entre las cosas.", chips("densidad", DENSIDADES, v.densidad))}
+        <div class="eg-ajustes-col">
+        ${grupo("Espaciado", "Cuánto aire hay entre las cosas.", ((i) => `<input type="range" class="eg-slider" min="0" max="4" step="1" value="${i}" aria-label="Espaciado" aria-valuetext="${DENSIDADES[i].nombre}">
+          <div class="eg-slider-puntos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><output class="eg-slider-nombre">${DENSIDADES[i].nombre}</output>`)(DENSIDADES.findIndex((d) => d.id === v.densidad)))}
         ${grupo("Esquinas", "Qué tan redondeados son botones y bloques.", chips("esquinas", ESQUINAS, v.esquinas))}
         ${grupo("Etiquetas", "Estados como «Todo sincronizado» y el botón «Salir».", chips("etiquetas", ETIQUETAS, v.etiquetas))}
+        </div>
+        <div class="eg-guardadas">
         ${grupo("Mis combinaciones", "Guarda tus ajustes de arriba con un nombre para volver a ellos cuando quieras.", (propios ? `<div class="eg-chips">${propios}</div>` : "") + guardar)}
+        </div>
         <button type="button" class="btn btn-secondary eg-reset" data-eg-reset>Volver al diseño original</button>
       </div>
     </details>`;
@@ -226,21 +239,18 @@ export function inicializarEstiloGraficoAjustes() {
     guardar({ eg_tipo: b.dataset.egTipo });
     refrescar();
   });
-  document.getElementById("ajuste-eg-combo")?.addEventListener("click", (ev) => {
-    const b = ev.target.closest("[data-eg-color]");
-    if (!b) return;
-    const id = b.dataset.egColor;
-    const lista = !id ? [] : v.colores.includes(id) ? v.colores.filter((x) => x !== id) : [...v.colores, id].slice(-MAX_COMBO);
-    guardar({ eg_colores: lista });
-    refrescar();
-  });
-  // Elegir una paleta normal deshace la combinación.
-  document.getElementById("grid-paletas")?.addEventListener("click", () => {
-    if (!v.colores.length) return;
-    guardar({ eg_colores: [] });
-    refrescar();
-  });
   if (!opc) return;
+  // Slider de espaciado: se ve mientras se mueve y se guarda al soltar.
+  opc.addEventListener("input", (ev) => {
+    if (!ev.target.matches(".eg-slider")) return;
+    const d = DENSIDADES[Number(ev.target.value)];
+    document.documentElement.dataset.egDensidad = d.id;
+    opc.querySelector(".eg-slider-nombre").textContent = d.nombre;
+    ev.target.setAttribute("aria-valuetext", d.nombre);
+  });
+  opc.addEventListener("change", (ev) => {
+    if (ev.target.matches(".eg-slider")) guardar({ eg_densidad: DENSIDADES[Number(ev.target.value)].id });
+  });
   opc.addEventListener("click", (ev) => {
     const b = ev.target.closest("button");
     if (!b) return;

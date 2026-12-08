@@ -912,18 +912,33 @@ html[data-estilo-grafico="plano"][data-eg-esquinas] #seccion-configuracion .ajus
 /* Enlaces rápidos sueltos, como el menú (Tarjetas conserva sus paneles) */
 html:not([data-estilo-grafico="tarjetas"]) .enlaces-lateral.glass-panel { background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; }
 
-/* ---------- Espaciado: dos densidades bien distintas ---------- */
-html[data-eg-densidad="compacta"] #seccion-configuracion .eg-personalizar { gap: 14px; }
-html[data-eg-densidad="compacta"] #seccion-configuracion .ajuste-seccion-cabecera { min-height: 38px !important; padding-block: 4px !important; }
-html[data-eg-densidad="compacta"] .app-sidebar :is(.sidebar-scroll a, .sidebar-scroll button) { min-height: 30px !important; padding-block: 3px !important; margin-block: 0 !important; }
-html[data-eg-densidad="compacta"] #seccion-configuracion :is(.btn, .pill-item, .eg-chip) { min-height: 32px !important; padding-block: 3px !important; }
-html[data-eg-densidad="compacta"] #seccion-configuracion .eg-letra { padding-block: 5px; }
-html[data-eg-densidad="compacta"] #seccion-configuracion .eg-mosaico .eg-maq { height: 232px; gap: 6px; }
-html[data-eg-densidad="comoda"] #seccion-configuracion .eg-personalizar { gap: 48px; }
-html[data-eg-densidad="comoda"] #seccion-configuracion .ajuste-seccion-cabecera { min-height: 76px !important; }
-html[data-eg-densidad="comoda"] .app-sidebar .sidebar-scroll a { min-height: 48px; }
-html[data-eg-densidad="comoda"] #seccion-configuracion :is(.btn, .pill-item, .eg-chip) { min-height: 50px; padding-inline: 22px; }
-html[data-eg-densidad="comoda"] #seccion-configuracion .eg-letra { padding-block: 20px; }
+/* ---------- Espaciado: «Cómoda» es el diseño normal; «Compacta» aprieta de verdad ---------- */
+html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion .eg-personalizar { gap: 8px; }
+html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion .eg-personalizar .form-label { margin-bottom: 3px; }
+html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion .ajuste-subtitulo { margin-block: 0 3px; line-height: 1.25; }
+html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion .ajuste-seccion-cabecera { min-height: 32px !important; padding-block: 2px !important; }
+html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) .app-sidebar :is(.sidebar-scroll a, .sidebar-scroll button) { min-height: 27px !important; padding-block: 2px !important; margin-block: 0 !important; }
+html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) .app-sidebar .sidebar-scroll nav { gap: 0; }
+html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion :is(.btn, .pill-item, .eg-chip) { min-height: 28px !important; padding-block: 2px !important; }
+html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion :is(.eg-modo-switch, .eg-tam-switch) { zoom: .78; }
+html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion #grid-paletas { grid-template-columns: repeat(7, 52px); gap: 6px; }
+html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion #grid-paletas > * { height: 52px; }
+html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) .eg-combo-color { width: 32px; height: 32px; }
+html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion .eg-letras { gap: 2px; }
+html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion .eg-letra { padding-block: 2px; }
+html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion .eg-mosaico .eg-maq { height: 232px; gap: 6px; }
+@media (max-width: 600px) { html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion #grid-paletas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+html[data-eg-densidad="muy-compacta"][data-eg-densidad] #seccion-configuracion .eg-personalizar { gap: 2px; }
+html[data-eg-densidad="muy-compacta"][data-eg-densidad] #seccion-configuracion .ajuste-subtitulo { display: none; }
+html[data-eg-densidad="muy-compacta"][data-eg-densidad] #seccion-configuracion .ajuste-seccion-cabecera { min-height: 28px !important; padding-block: 0 !important; }
+html[data-eg-densidad="muy-compacta"][data-eg-densidad] .app-sidebar .sidebar-scroll :is(a, button) { min-height: 24px !important; padding-block: 0 !important; }
+html:is([data-eg-densidad="amplia"], [data-eg-densidad="muy-amplia"]) #seccion-configuracion .eg-personalizar { gap: 30px; }
+html:is([data-eg-densidad="amplia"], [data-eg-densidad="muy-amplia"]) #seccion-configuracion .ajuste-seccion-cabecera { min-height: 66px !important; }
+html:is([data-eg-densidad="amplia"], [data-eg-densidad="muy-amplia"]) .app-sidebar .sidebar-scroll a { min-height: 44px; }
+html[data-eg-densidad="muy-amplia"] #seccion-configuracion .eg-personalizar { gap: 40px; }
+html[data-eg-densidad="muy-amplia"] #seccion-configuracion .ajuste-seccion-cabecera { min-height: 74px !important; }
+html[data-eg-densidad="muy-amplia"] .app-sidebar .sidebar-scroll a { min-height: 48px; }
 
 /* ---------- Combinar colores ---------- */
 .eg-combo { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
@@ -937,3 +952,58 @@ html[data-eg-combo] #seccion-configuracion .ajuste-seccion:nth-of-type(3n) h2::b
 
 /* ---------- Etiquetas sin contorno ---------- */
 html[data-eg-etiquetas="texto"] :is(.badge, #indicador-sync, #btn-logout) { background: none !important; border-color: transparent !important; box-shadow: none !important; padding-inline: 0 !important; }
+
+/* El degradado llega hasta el borde (sin franjas de otro color en los costados) */
+html :is(button, a, .btn, .pill-item, .badge) { background-origin: border-box !important; }
+
+/* «Redondas»: las cajas usan la misma curva que un botón, no óvalos */
+html[data-eg-esquinas="redondas"] #seccion-configuracion :is(.eg-mosaico, .eg-maq, #grid-paletas > *) { border-radius: 22px !important; }
+html[data-eg-esquinas] #seccion-configuracion .eg-letra { border-radius: 0 !important; }
+
+/* Títulos claramente distintos del texto explicativo */
+#seccion-configuracion .form-label { font-size: 1.12rem; font-weight: 800; color: var(--text-primary); opacity: 1; letter-spacing: 0; text-transform: none; }
+#seccion-configuracion .ajuste-subtitulo { font-size: .82rem; font-weight: 400; color: var(--text-muted); }
+
+/* Letras sueltas, sin tarjeta; la elegida se marca con una línea */
+#seccion-configuracion .eg-letra { background: none !important; box-shadow: none; border-bottom: 3px solid transparent; border-radius: 0 !important; }
+#seccion-configuracion .eg-letra:hover { border-bottom-color: var(--border-glass); }
+#seccion-configuracion .eg-letra.active { border-bottom-color: var(--accent-1); }
+#seccion-configuracion .eg-letra.active :is(b, span) { color: var(--text-primary); font-weight: 700; }
+
+/* Más ajustes a un lado y las combinaciones guardadas al otro, separadas */
+#seccion-configuracion .eg-avanzado { container: egmas / inline-size; }
+#seccion-configuracion .eg-avanzado-cuerpo { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+.eg-ajustes-col { display: flex; flex-direction: column; align-items: center; gap: 20px; min-width: 0; }
+.eg-guardadas { min-width: 0; text-align: center; padding-top: 20px; border-top: 1px solid var(--border-glass); }
+#seccion-configuracion .eg-avanzado-cuerpo .eg-reset { grid-column: 1 / -1; justify-self: center; }
+@container egmas (min-width: 680px) {
+  #seccion-configuracion .eg-avanzado-cuerpo { grid-template-columns: 3fr 2fr; }
+  .eg-guardadas { position: sticky; top: 16px; padding: 0 0 0 24px; border-top: 0; border-left: 1px solid var(--border-glass); }
+}
+
+/* Slider de espaciado (5 puntos; el del centro es el normal) */
+.eg-slider { width: min(320px, 100%); accent-color: var(--accent-1); cursor: pointer; margin: 8px 0 0; }
+.eg-slider-puntos { display: flex; justify-content: space-between; width: min(320px, 100%); padding: 0 6px; box-sizing: border-box; }
+.eg-slider-puntos i { width: 4px; height: 4px; border-radius: 50%; background: var(--text-muted); }
+.eg-slider-puntos i:nth-child(3) { height: 10px; border-radius: 2px; }
+.eg-slider-nombre { display: block; margin-top: 4px; font-weight: 700; }
+
+/* Estado de sincronización centrado en el menú */
+.app-sidebar:not(.colapsada) .row-between:has(> #indicador-sync) { justify-content: center !important; }
+.app-sidebar:not(.colapsada) #indicador-sync { margin-inline: auto !important; width: 100%; justify-content: center !important; text-align: center; box-sizing: border-box; }
+
+/* ---------- Crear mi paleta ---------- */
+.ppz-panel { text-align: center; }
+.ppz-panel [hidden] { display: none !important; }
+.ppz-rapido h3 { margin: 16px 0 4px; font-size: 1.05rem; }
+.ppz-rapido p { margin: 0 0 10px; font-size: .85rem; color: var(--text-muted); }
+.ppz-tonos { display: grid; grid-template-columns: repeat(6, 44px); justify-content: center; gap: 10px; }
+.ppz-tono { width: 44px; height: 44px; border: 0; border-radius: 12px; color: #fff; font: 800 1.05rem/1 system-ui; cursor: pointer; }
+.ppz-tono[aria-pressed="true"] { outline: 3px solid var(--text-primary); outline-offset: 2px; }
+.ppz-opciones { display: flex; justify-content: center; gap: 6px; margin-bottom: 8px; }
+.ppz-opcion { min-height: 42px; padding: 0 22px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--text-secondary); font: inherit; font-weight: 600; cursor: pointer; }
+.ppz-opcion[aria-pressed="true"] { color: var(--text-primary); border-bottom-color: var(--accent-1); }
+.ppz-aviso:not(:empty) { margin: 10px 0; color: var(--color-danger); font-size: .9rem; }
+.ppz-enlace { border: 0; background: none; color: var(--text-secondary); text-decoration: underline; font: inherit; cursor: pointer; margin: 10px 0; }
+
+.ppz-overlay .ppz-panel.glass-card { background: var(--bg-header-solido) !important; backdrop-filter: none !important; }

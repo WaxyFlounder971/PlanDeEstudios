@@ -76,3 +76,7 @@ Exporta:
 - v3.30.16 · TIPOGRAFIAS: 7 letras bien distintas (incluye píxel tipo Minecraft).
 
 - v3.30.19 · estilo-grafico.js: eg_colores (máx. 3) y eg_etiquetas.
+
+- v3.30.20 · pintar() ya no borra los colores de «Mi paleta»; letra Marcador.
+
+- v3.30.21 · paleta-personalizada.js: crearModoRapido(), contraste(); abre directo el editor.
