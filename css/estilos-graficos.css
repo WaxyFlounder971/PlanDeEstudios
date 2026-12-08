@@ -895,3 +895,45 @@ html[data-eg-tipo="minecraft"] * { font-variant-ligatures: none; }
 /* La muestra «Original» no hereda la letra elegida; los nombres de la paleta no crecen para no partirse */
 #seccion-configuracion .eg-letra[data-eg-tipo="estilo"] b { font-family: "Inter", system-ui, sans-serif !important; }
 #seccion-configuracion #grid-paletas > * { font-size: 10px !important; letter-spacing: -.02em; }
+
+/* =========================================================================
+   ESQUINAS: la elección manda en toda la app (la foto de perfil sigue redonda)
+   ========================================================================= */
+html[data-eg-esquinas="rectas"] *:not([class*="avatar"], [class*="perfil-foto"], [class*="perfil-foto"] *, [class*="spinner"], .eg-maq *), html[data-eg-esquinas="rectas"] *:not([class*="avatar"], [class*="perfil-foto"], [class*="perfil-foto"] *, [class*="spinner"], .eg-maq *)::before, html[data-eg-esquinas="rectas"] *:not([class*="avatar"], [class*="perfil-foto"], [class*="perfil-foto"] *, [class*="spinner"], .eg-maq *)::after { border-radius: 0 !important; }
+html[data-eg-esquinas="suaves"] :is(button, .btn, input, select, .badge, .pill-group, .pill-item, .select-custom-boton, .eg-modo-switch, .eg-tam-switch, .eg-chip, .app-sidebar a, #grid-paletas > *, .switch, .switch *), html[data-eg-esquinas="suaves"] :is(button, .btn, input, select, .badge, .pill-group, .pill-item, .select-custom-boton, .eg-modo-switch, .eg-tam-switch, .eg-chip, .app-sidebar a, #grid-paletas > *, .switch, .switch *)::before, html[data-eg-esquinas="suaves"] :is(.glass-panel, .glass-card, textarea, .eg-mosaico, .eg-maq, .eg-letra, .ajuste-seccion, .fila-nav), html[data-eg-esquinas="suaves"] .eg-modo-thumb { border-radius: 8px !important; }
+html[data-eg-esquinas="redondas"] :is(button, .btn, input, select, .badge, .pill-group, .pill-item, .select-custom-boton, .eg-modo-switch, .eg-tam-switch, .eg-chip, .app-sidebar a, #grid-paletas > *, .switch, .switch *), html[data-eg-esquinas="redondas"] :is(button, .btn, input, select, .badge, .pill-group, .pill-item, .select-custom-boton, .eg-modo-switch, .eg-tam-switch, .eg-chip, .app-sidebar a, #grid-paletas > *, .switch, .switch *)::before, html[data-eg-esquinas="redondas"] .eg-modo-thumb { border-radius: 999px !important; }
+html[data-eg-esquinas="redondas"] :is(.glass-panel, .glass-card, textarea, .eg-mosaico, .eg-maq, .eg-letra, .ajuste-seccion, .fila-nav) { border-radius: 22px !important; }
+html[data-estilo-grafico="plano"][data-eg-esquinas] #seccion-configuracion .ajuste-seccion { border-radius: 0 !important; }
+
+/* Diseños siempre 3 arriba y 2 abajo */
+#seccion-configuracion #ajuste-estilo-grafico-mosaicos .eg-mosaico { flex-basis: calc((100% - 2 * 14px) / 3); }
+@container egdis (max-width: 479px) { #seccion-configuracion #ajuste-estilo-grafico-mosaicos .eg-mosaico { flex-basis: calc((100% - 14px) / 2); } }
+
+/* Enlaces rápidos sueltos, como el menú (Tarjetas conserva sus paneles) */
+html:not([data-estilo-grafico="tarjetas"]) .enlaces-lateral.glass-panel { background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; }
+
+/* ---------- Espaciado: dos densidades bien distintas ---------- */
+html[data-eg-densidad="compacta"] #seccion-configuracion .eg-personalizar { gap: 14px; }
+html[data-eg-densidad="compacta"] #seccion-configuracion .ajuste-seccion-cabecera { min-height: 38px !important; padding-block: 4px !important; }
+html[data-eg-densidad="compacta"] .app-sidebar :is(.sidebar-scroll a, .sidebar-scroll button) { min-height: 30px !important; padding-block: 3px !important; margin-block: 0 !important; }
+html[data-eg-densidad="compacta"] #seccion-configuracion :is(.btn, .pill-item, .eg-chip) { min-height: 32px !important; padding-block: 3px !important; }
+html[data-eg-densidad="compacta"] #seccion-configuracion .eg-letra { padding-block: 5px; }
+html[data-eg-densidad="compacta"] #seccion-configuracion .eg-mosaico .eg-maq { height: 232px; gap: 6px; }
+html[data-eg-densidad="comoda"] #seccion-configuracion .eg-personalizar { gap: 48px; }
+html[data-eg-densidad="comoda"] #seccion-configuracion .ajuste-seccion-cabecera { min-height: 76px !important; }
+html[data-eg-densidad="comoda"] .app-sidebar .sidebar-scroll a { min-height: 48px; }
+html[data-eg-densidad="comoda"] #seccion-configuracion :is(.btn, .pill-item, .eg-chip) { min-height: 50px; padding-inline: 22px; }
+html[data-eg-densidad="comoda"] #seccion-configuracion .eg-letra { padding-block: 20px; }
+
+/* ---------- Combinar colores ---------- */
+.eg-combo { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+.eg-combo-color { width: 44px; height: 44px; border: 0; border-radius: 10px; color: #fff; font: 700 1rem/1 system-ui; cursor: pointer; }
+.eg-combo-color[aria-pressed="true"] { outline: 3px solid var(--text-primary); outline-offset: 2px; }
+.eg-combo-quitar { margin-top: 12px; border: 0; background: none; color: var(--text-secondary); text-decoration: underline; cursor: pointer; font: inherit; }
+html[data-eg-combo] :is(.eg-tam-switch::before, .pill-group .pill-item.active, .btn-primary) { background: var(--gradient-accent) !important; color: #fff !important; }
+html[data-eg-combo] .eg-tam-switch::before { background: var(--gradient-accent); }
+html[data-eg-combo] #seccion-configuracion .ajuste-seccion:nth-of-type(3n+2) h2::before { background: var(--accent-2); }
+html[data-eg-combo] #seccion-configuracion .ajuste-seccion:nth-of-type(3n) h2::before { background: var(--eg-c3); }
+
+/* ---------- Etiquetas sin contorno ---------- */
+html[data-eg-etiquetas="texto"] :is(.badge, #indicador-sync, #btn-logout) { background: none !important; border-color: transparent !important; box-shadow: none !important; padding-inline: 0 !important; }

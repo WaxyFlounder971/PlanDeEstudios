@@ -74,3 +74,5 @@ Exporta:
 - v3.30.15 · estilo-grafico.js: se quita coloresDeArmonia(); TIPOGRAFIAS con 12 opciones.
 
 - v3.30.16 · TIPOGRAFIAS: 7 letras bien distintas (incluye píxel tipo Minecraft).
+
+- v3.30.19 · estilo-grafico.js: eg_colores (máx. 3) y eg_etiquetas.

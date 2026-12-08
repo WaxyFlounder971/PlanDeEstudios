@@ -102,3 +102,5 @@ Depende de: variables de `design-system.css`. Se referencia desde `index.html`.
 - v3.30.17 · Personalizar centrado; nuevo orden; mosaicos 5 o 3+2; letras 4+4.
 
 - v3.30.18 · cinco tamaños de letra; Monocraft en css/fuentes/.
+
+- v3.30.19 · esquinas globales, densidades, combinar colores, etiquetas sin contorno.
