@@ -906,11 +906,11 @@ html[data-eg-esquinas="redondas"] :is(.glass-panel, .glass-card, textarea, .eg-m
 html[data-estilo-grafico="plano"][data-eg-esquinas] #seccion-configuracion .ajuste-seccion { border-radius: 0 !important; }
 
 /* Diseños siempre 3 arriba y 2 abajo */
-#seccion-configuracion #ajuste-estilo-grafico-mosaicos .eg-mosaico { flex-basis: calc((100% - 2 * 14px) / 3); }
-@container egdis (max-width: 479px) { #seccion-configuracion #ajuste-estilo-grafico-mosaicos .eg-mosaico { flex-basis: calc((100% - 14px) / 2); } }
+#seccion-configuracion #ajuste-estilo-grafico-mosaicos .eg-mosaico { flex-basis: calc((100% - 3 * 14px) / 4); }
+@container egdis (max-width: 679px) { #seccion-configuracion #ajuste-estilo-grafico-mosaicos .eg-mosaico { flex-basis: calc((100% - 14px) / 2); } }
 
 /* Enlaces rápidos sueltos, como el menú (Tarjetas conserva sus paneles) */
-html:not([data-estilo-grafico="tarjetas"]) .enlaces-lateral.glass-panel { background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; }
+/* (las reglas de Enlaces rápidos están al final del archivo) */
 
 /* ---------- Espaciado: «Cómoda» es el diseño normal; «Compacta» aprieta de verdad ---------- */
 html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion .eg-personalizar { gap: 8px; }
@@ -919,15 +919,8 @@ html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #secci
 html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion .ajuste-seccion-cabecera { min-height: 32px !important; padding-block: 2px !important; }
 html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) .app-sidebar :is(.sidebar-scroll a, .sidebar-scroll button) { min-height: 27px !important; padding-block: 2px !important; margin-block: 0 !important; }
 html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) .app-sidebar .sidebar-scroll nav { gap: 0; }
-html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion :is(.btn, .pill-item, .eg-chip) { min-height: 28px !important; padding-block: 2px !important; }
-html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion :is(.eg-modo-switch, .eg-tam-switch) { zoom: .78; }
-html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion #grid-paletas { grid-template-columns: repeat(7, 52px); gap: 6px; }
-html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion #grid-paletas > * { height: 52px; }
-html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) .eg-combo-color { width: 32px; height: 32px; }
 html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion .eg-letras { gap: 2px; }
 html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion .eg-letra { padding-block: 2px; }
-html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion .eg-mosaico .eg-maq { height: 232px; gap: 6px; }
-@media (max-width: 600px) { html:is([data-eg-densidad="compacta"], [data-eg-densidad="muy-compacta"]) #seccion-configuracion #grid-paletas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 html[data-eg-densidad="muy-compacta"][data-eg-densidad] #seccion-configuracion .eg-personalizar { gap: 2px; }
 html[data-eg-densidad="muy-compacta"][data-eg-densidad] #seccion-configuracion .ajuste-subtitulo { display: none; }
@@ -1007,3 +1000,151 @@ html[data-eg-esquinas] #seccion-configuracion .eg-letra { border-radius: 0 !impo
 .ppz-enlace { border: 0; background: none; color: var(--text-secondary); text-decoration: underline; font: inherit; cursor: pointer; margin: 10px 0; }
 
 .ppz-overlay .ppz-panel.glass-card { background: var(--bg-header-solido) !important; backdrop-filter: none !important; }
+
+
+/* =========================================================================
+   v3.30.22 — Paleta sin texto, enlaces rápidos con 3 formas, foto de perfil,
+   compacto sin encoger, Marcador legible, mejor separación
+   ========================================================================= */
+
+/* ---- Paleta de color: cuadros sin texto, con marca de selección ---- */
+#seccion-configuracion #grid-paletas > .palette-swatch,
+.ppz-overlay .ppz-swatch-base {
+  position: relative; display: grid; place-items: center; padding: 0 !important;
+  font-size: 0 !important; line-height: 0; text-shadow: none; border: 0 !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), inset 0 -10px 18px -10px rgba(0,0,0,.35), 0 6px 12px -8px rgba(0,0,0,.6);
+  transition: transform .18s ease, outline-color .18s ease;
+}
+#seccion-configuracion #grid-paletas > .palette-swatch::before,
+.ppz-overlay .ppz-swatch-base::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 90% at 20% 0%, rgba(255,255,255,.32), transparent 55%);
+}
+#seccion-configuracion #grid-paletas > .palette-swatch:hover, .ppz-overlay .ppz-swatch-base:hover { transform: translateY(-2px) scale(1.04); }
+#seccion-configuracion #grid-paletas > .palette-swatch:focus-visible, .ppz-overlay .ppz-swatch-base:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+#seccion-configuracion #grid-paletas > .palette-swatch.selected { outline: 2px solid var(--text-primary); outline-offset: 3px; }
+#seccion-configuracion #grid-paletas > .palette-swatch.selected::after,
+#seccion-configuracion #grid-paletas > .ppz-swatch-nueva::after,
+#seccion-configuracion #grid-paletas > .ppz-swatch-propia:not(.selected)::after {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(0,0,0,.55); color: #fff; font: 800 .8rem/1 system-ui, sans-serif; text-shadow: none;
+}
+#seccion-configuracion #grid-paletas > .palette-swatch.selected::after { content: "✓"; }
+#seccion-configuracion #grid-paletas > .ppz-swatch-nueva::after { content: "+"; font-size: 1.1rem; }
+#seccion-configuracion #grid-paletas > .ppz-swatch-propia:not(.selected)::after { content: "✎"; }
+.ppz-overlay .ppz-swatch-editar-actual::after { content: "✎"; position: relative; z-index: 1; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font: 800 .8rem/1 system-ui; }
+#seccion-configuracion #grid-paletas > .ppz-acciones-paleta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; overflow: visible; margin-top: 6px; }
+#seccion-configuracion .ppz-acciones-paleta .btn { width: auto; }
+.ppz-btn-reiniciar { color: var(--color-danger); }
+
+/* ---- Enlaces rápidos: según el diseño / flotante / sin fondo / barra ---- */
+html:is([data-eg-enlaces="suelto"], [data-eg-enlaces="estilo"]:not([data-estilo-grafico="tarjetas"])) .enlaces-lateral.glass-panel { background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html[data-eg-enlaces="flotante"] .enlaces-lateral.glass-panel { background: var(--bg-card) !important; border: 1px solid var(--border-glass) !important; box-shadow: 0 10px 30px -14px rgba(0,0,0,.6) !important; }
+html[data-eg-enlaces="barra"] body[data-enlaces-lateral="completo"] .columna-derecha {
+  top: 0; height: 100vh; height: 100dvh; gap: 0; margin: 0; width: 270px; align-self: flex-start;
+  background: var(--bg-card); border-left: 1px solid var(--border-glass);
+}
+html[data-eg-enlaces="barra"] body[data-enlaces-lateral="completo"] .enlaces-lateral.glass-panel {
+  background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding: 24px 20px;
+}
+html[data-eg-enlaces="barra"] body[data-enlaces-lateral="completo"] .columna-derecha > .timer-indicador--lateral { margin: 0 14px 14px; width: auto; }
+
+/* ---- Foto de perfil: círculo salvo con esquinas «Rectas»; foto y marco siempre iguales ---- */
+html[data-estilo-grafico] #seccion-configuracion .ajuste-usuario-avatar { border-radius: 50% !important; overflow: hidden; }
+html[data-estilo-grafico] #seccion-configuracion .ajuste-usuario-avatar > img { border-radius: inherit !important; width: 100%; height: 100%; object-fit: cover; }
+html[data-estilo-grafico] #seccion-configuracion .ajuste-usuario-avatar::before, html[data-estilo-grafico] #seccion-configuracion .ajuste-usuario-avatar::after { border-radius: inherit !important; }
+html[data-eg-esquinas="rectas"] :is([class*="avatar"]:not(.eg-maq-avatar), [class*="avatar"]:not(.eg-maq-avatar) > img, [class*="perfil-foto"], [class*="perfil-foto"] > img),
+html[data-eg-esquinas="rectas"] #seccion-configuracion .ajuste-usuario-avatar,
+html[data-eg-esquinas="rectas"] #seccion-configuracion .ajuste-usuario-avatar > img { border-radius: 0 !important; }
+
+/* ---- Marcador: más aire entre letras y palabras para poder leerla ---- */
+html[data-eg-tipo="marcador"] { letter-spacing: .06em; word-spacing: .16em; }
+html[data-eg-tipo="marcador"] :is(h1, h2, h3, p, span, label, a, button, input, textarea, b, small, li, td, th) { letter-spacing: .06em !important; word-spacing: .16em; }
+html[data-eg-tipo="marcador"] body { line-height: 1.6; }
+html[data-eg-tipo="marcador"] :is(p, li, .ajuste-subtitulo, .muted) { line-height: 1.65; }
+
+/* ---- Separación clara entre bloques de Personalizar en todos los diseños ---- */
+html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"]) #seccion-configuracion .eg-personalizar > * + * {
+  padding-top: 22px; border-top: 1px solid color-mix(in srgb, var(--border-glass) 80%, transparent);
+}
+html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-densidad="compacta"] #seccion-configuracion .eg-personalizar > * + * { padding-top: 10px; }
+html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"])[data-eg-densidad="muy-compacta"] #seccion-configuracion .eg-personalizar > * + * { padding-top: 4px; border-top-color: transparent; }
+html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"]):is([data-eg-densidad="amplia"], [data-eg-densidad="muy-amplia"]) #seccion-configuracion .eg-personalizar > * + * { padding-top: 32px; }
+
+
+/* =========================================================================
+   VIDEO — inspirado en las plataformas de video: menú con píldoras suaves,
+   chips (el activo se invierte), fondos tintados sin bordes. Diseño propio.
+   ========================================================================= */
+html[data-estilo-grafico="video"] { --vd-fill: color-mix(in srgb, var(--text-primary) 8%, transparent); --vd-fill-h: color-mix(in srgb, var(--text-primary) 15%, transparent); }
+html[data-estilo-grafico="video"][data-eg-tipo="estilo"] { --font-body: "Roboto", system-ui, sans-serif; --font-display: "Roboto", system-ui, sans-serif; }
+html[data-estilo-grafico="video"], html[data-estilo-grafico="video"] body { background-color: var(--bg-canvas); background-image: none; }
+@media (min-width: 900px) { html[data-estilo-grafico="video"] #app-sidebar { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+html[data-estilo-grafico="video"] .mobile-topbar { background: var(--bg-canvas); border-color: transparent; box-shadow: none; }
+html[data-estilo-grafico="video"] #app-sidebar .btn-nav:not(.oculto) { border-radius: 10px; background: none; border-color: transparent; box-shadow: none; font-weight: 400; }
+html[data-estilo-grafico="video"] #app-sidebar .btn-nav.btn-secondary { color: var(--text-primary); }
+html[data-estilo-grafico="video"] #app-sidebar .btn-nav.btn-secondary:hover { background: var(--vd-fill-h); }
+html[data-estilo-grafico="video"] #app-sidebar .btn-nav.btn-primary { background: var(--vd-fill); color: var(--text-primary); font-weight: 600; }
+html[data-estilo-grafico="video"] #seccion-configuracion .glass-card, html[data-estilo-grafico="video"] #seccion-configuracion .glass-panel { background: var(--vd-fill); border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 14px; }
+html[data-estilo-grafico="video"] #seccion-configuracion .ajuste-seccion-cabecera h2 { font-weight: 600; }
+html[data-estilo-grafico="video"] #seccion-configuracion .pill-group { background: none; padding: 0; gap: 8px; flex-wrap: wrap; }
+html[data-estilo-grafico="video"] #seccion-configuracion .pill-item, html[data-estilo-grafico="video"] #seccion-configuracion .eg-chip { border: 0; border-radius: 8px; background: var(--vd-fill); color: var(--text-primary); font-weight: 500; box-shadow: none; }
+html[data-estilo-grafico="video"] #seccion-configuracion :is(.pill-item, .eg-chip):hover { background: var(--vd-fill-h); }
+html[data-estilo-grafico="video"] #seccion-configuracion :is(.pill-item, .eg-chip).active, html[data-estilo-grafico="video"] #seccion-configuracion .pill-switch-binario .pill-item.active { background: var(--text-primary); color: var(--bg-canvas); }
+html[data-estilo-grafico="video"] #seccion-configuracion .pill-switch-thumb { display: none; }
+html[data-estilo-grafico="video"] #seccion-configuracion .btn { border: 0; border-radius: 18px; background: var(--vd-fill); color: var(--text-primary); box-shadow: none; font-weight: 500; }
+html[data-estilo-grafico="video"] #seccion-configuracion .btn:hover { background: var(--vd-fill-h); }
+html[data-estilo-grafico="video"] #seccion-configuracion .btn-primary { background: var(--text-primary); color: var(--bg-canvas); }
+html[data-estilo-grafico="video"] #seccion-configuracion .btn-danger, html[data-estilo-grafico="video"] #seccion-configuracion .btn-discreto-peligro { color: var(--color-danger); }
+html[data-estilo-grafico="video"] #seccion-configuracion :is(.form-input, .select-custom-boton) { border-radius: 20px; background: var(--bg-canvas); border: 1px solid var(--border-glass); box-shadow: none; }
+html[data-estilo-grafico="video"] #seccion-configuracion :is(.form-input, .select-custom-boton):focus-visible { outline: 0; border-color: var(--accent-1); }
+/* maqueta */
+.eg-maq-video { gap: 8px; background: var(--bg-canvas); }
+.eg-maq-video > .eg-maq-perfil, .eg-maq-video > .eg-maq-fila { padding: 9px 11px; border-radius: 10px; background: color-mix(in srgb, var(--text-primary) 8%, transparent); }
+.eg-maq-video .eg-maq-pills { padding: 0; gap: 5px; background: none; border-radius: 0; }
+.eg-maq-video .eg-maq-pill { height: 16px; border-radius: 5px; }
+.eg-maq-video .eg-maq-pill.activo { background: var(--text-primary); }
+
+/* =========================================================================
+   CHAT — inspirado en los asistentes de IA: mucho aire, sin cajas, textos
+   grandes y ligeros, controles en cápsula y campos rellenos. Diseño propio.
+   ========================================================================= */
+html[data-estilo-grafico="chat"] { --ch-fill: color-mix(in srgb, var(--text-primary) 7%, transparent); --ch-fill-h: color-mix(in srgb, var(--text-primary) 12%, transparent); --ch-linea: color-mix(in srgb, var(--text-primary) 12%, transparent); }
+html[data-estilo-grafico="chat"][data-eg-tipo="estilo"] { --font-body: "DM Sans", system-ui, sans-serif; --font-display: "DM Sans", system-ui, sans-serif; }
+html[data-estilo-grafico="chat"], html[data-estilo-grafico="chat"] body { background-color: var(--bg-canvas); background-image: none; }
+@media (min-width: 900px) { html[data-estilo-grafico="chat"] #app-sidebar { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+html[data-estilo-grafico="chat"] .mobile-topbar { background: var(--bg-canvas); border-color: transparent; box-shadow: none; }
+html[data-estilo-grafico="chat"] #app-sidebar .btn-nav:not(.oculto) { border-radius: 999px; background: none; border-color: transparent; box-shadow: none; font-weight: 400; }
+html[data-estilo-grafico="chat"] #app-sidebar .btn-nav.btn-secondary { color: var(--text-secondary); }
+html[data-estilo-grafico="chat"] #app-sidebar .btn-nav.btn-secondary:hover { background: var(--ch-fill-h); color: var(--text-primary); }
+html[data-estilo-grafico="chat"] #app-sidebar .btn-nav.btn-primary { background: var(--accent-1-20); color: var(--text-primary); font-weight: 600; }
+html[data-estilo-grafico="chat"] #seccion-configuracion { max-width: 780px; margin-inline: auto; }
+html[data-estilo-grafico="chat"] #seccion-configuracion .glass-card, html[data-estilo-grafico="chat"] #seccion-configuracion .glass-panel { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; }
+html[data-estilo-grafico="chat"] #seccion-configuracion .ajuste-usuario-saludo { font-size: 2rem; font-weight: 400; letter-spacing: -.02em; }
+html[data-estilo-grafico="chat"] #seccion-configuracion .ajuste-seccion { border-bottom: 1px solid var(--ch-linea); }
+html[data-estilo-grafico="chat"] #seccion-configuracion .ajuste-seccion-cabecera { padding-block: 20px; }
+html[data-estilo-grafico="chat"] #seccion-configuracion .ajuste-seccion-cabecera h2 { font-size: 1.3rem; font-weight: 500; }
+html[data-estilo-grafico="chat"] #seccion-configuracion .ajuste-seccion-cuerpo { gap: 26px; padding-bottom: 26px; }
+html[data-estilo-grafico="chat"] #seccion-configuracion .pill-group { background: var(--ch-fill); border: 0; border-radius: 999px; padding: 4px; }
+html[data-estilo-grafico="chat"] #seccion-configuracion .pill-item { border: 0; border-radius: 999px; background: none; color: var(--text-secondary); font-weight: 500; padding: 8px 18px; }
+html[data-estilo-grafico="chat"] #seccion-configuracion .pill-item:hover { color: var(--text-primary); }
+html[data-estilo-grafico="chat"] #seccion-configuracion .pill-item.active, html[data-estilo-grafico="chat"] #seccion-configuracion .pill-switch-binario .pill-item.active { background: var(--accent-1); color: var(--on-accent); }
+html[data-estilo-grafico="chat"] #seccion-configuracion .pill-switch-thumb { display: none; }
+html[data-estilo-grafico="chat"] #seccion-configuracion .eg-chip { border: 0; border-radius: 999px; background: var(--ch-fill); }
+html[data-estilo-grafico="chat"] #seccion-configuracion .eg-chip.active { background: var(--accent-1); color: var(--on-accent); }
+html[data-estilo-grafico="chat"] #seccion-configuracion .btn { border-radius: 999px; background: none; border: 1px solid var(--ch-linea); box-shadow: none; font-weight: 500; }
+html[data-estilo-grafico="chat"] #seccion-configuracion .btn:hover { background: var(--ch-fill-h); }
+html[data-estilo-grafico="chat"] #seccion-configuracion .btn-primary { background: var(--accent-1); color: var(--on-accent); border-color: transparent; }
+html[data-estilo-grafico="chat"] #seccion-configuracion .btn-danger, html[data-estilo-grafico="chat"] #seccion-configuracion .btn-discreto-peligro { color: var(--color-danger); }
+html[data-estilo-grafico="chat"] #seccion-configuracion :is(.form-input, .select-custom-boton) { border: 0; border-radius: 24px; padding-inline: 20px; background: var(--ch-fill); box-shadow: none; min-height: 48px; }
+html[data-estilo-grafico="chat"] #seccion-configuracion :is(.form-input, .select-custom-boton):focus-visible { outline: 2px solid var(--accent-1); outline-offset: 0; }
+/* maqueta */
+.eg-maq-chat { gap: 14px; }
+.eg-maq-chat .eg-maq-nombre { height: 11px; width: 56%; opacity: .9; }
+.eg-maq-chat > .eg-maq-fila { padding-bottom: 10px; border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 12%, transparent); }
+.eg-maq-chat .eg-maq-titulo { opacity: .6; }
+.eg-maq-chat .eg-maq-marca { border-radius: 4px; width: 10px; height: 10px; }
+.eg-maq-chat .eg-maq-pills { padding: 3px; gap: 3px; border-radius: 999px; }
+.eg-maq-chat .eg-maq-pill { height: 14px; background: none; }
+.eg-maq-chat .eg-maq-pill.activo { background: var(--accent-1); }

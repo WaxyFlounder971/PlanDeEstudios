@@ -24,6 +24,8 @@ export const ESTILOS_GRAFICOS = [
   { id: "gaceta", nombre: "Gaceta", descripcion: "Editorial y ordenado: bloques sólidos, títulos firmes.", fuente: "Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;500;600" },
   { id: "orbita", nombre: "Órbita", descripcion: "Sin cajas: formas redondas y letra geométrica.", fuente: "Space+Grotesk:wght@400;500;600;700" },
   { id: "bloques", nombre: "Bloques", descripcion: "Bloques de color plano, letra gruesa, esquinas casi rectas.", fuente: "Space+Grotesk:wght@400;500;600;700" },
+  { id: "video", nombre: "Video", descripcion: "Estilo plataforma de video: menú con píldoras, chips y fondos suaves.", fuente: "Roboto:wght@400;500;700" },
+  { id: "chat", nombre: "Chat", descripcion: "Estilo asistente de IA: limpio, amplio, controles en cápsula.", fuente: "DM+Sans:wght@400;500;700" },
 ];
 
 export const DENSIDADES = [
@@ -52,11 +54,12 @@ export const TIPOGRAFIAS = [
 ];
 const MAX_LOOKS_PROPIOS = 6;
 
-const DEFECTOS = { estilo_grafico: "tarjetas", eg_densidad: "comoda", eg_esquinas: "estilo", eg_tipo: "estilo", eg_etiquetas: "badge", eg_colores: [], eg_looks: [] };
+const DEFECTOS = { estilo_grafico: "tarjetas", eg_densidad: "comoda", eg_esquinas: "estilo", eg_tipo: "estilo", eg_etiquetas: "badge", eg_enlaces: "estilo", eg_colores: [], eg_looks: [] };
 // Tonos para combinar: todos admiten texto blanco encima.
 const COMBO = { rojo: "#DC2626", dorado: "#B45309", amarillo: "#A16207", verde: "#15803D", cyan: "#0E7490", azul: "#2563EB", indigo: "#4F46E5", morado: "#7C3AED", rosado: "#DB2777", gris: "#52525B" };
 const MAX_COMBO = 3;
 const ETIQUETAS = [{ id: "badge", nombre: "Con contorno", desc: "Etiquetas dentro de una forma" }, { id: "texto", nombre: "Solo texto", desc: "Sin contorno ni fondo" }];
+const ENLACES = [{ id: "estilo", nombre: "Según el diseño", desc: "Cada diseño trae el suyo" }, { id: "flotante", nombre: "Flotante", desc: "Panel separado de los bordes" }, { id: "suelto", nombre: "Sin fondo", desc: "Solo los enlaces, sin caja" }, { id: "barra", nombre: "Barra", desc: "Columna completa pegada al borde" }];
 const IDS = ESTILOS_GRAFICOS.map((e) => e.id);
 const fuentesCargadas = new Set();
 
@@ -71,6 +74,7 @@ function leer(datos) {
     esquinas: porId(ESQUINAS, c.eg_esquinas, DEFECTOS.eg_esquinas),
     tipo: porId(TIPOGRAFIAS, c.eg_tipo, DEFECTOS.eg_tipo),
     etiquetas: porId(ETIQUETAS, c.eg_etiquetas, "badge"),
+    enlaces: porId(ENLACES, c.eg_enlaces, "estilo"),
     colores: [], // la combinación vive ahora en «Crear mi paleta»
     looks: (Array.isArray(c.eg_looks) ? c.eg_looks : []).filter((l) => l && typeof l.id === "string" && typeof l.nombre === "string").slice(0, MAX_LOOKS_PROPIOS),
   };
@@ -102,6 +106,7 @@ function pintar(v) {
     ? r.style.setProperty(n, pila)
     : r.style.removeProperty(n));
   r.dataset.egEtiquetas = v.etiquetas;
+  r.dataset.egEnlaces = v.enlaces;
   const [c1, c2 = c1, c3 = c2] = v.colores.map((x) => COMBO[x]);
   r.toggleAttribute("data-eg-combo", !!c1);
   const vars = c1 ? { "--accent-1": c1, "--accent-2": c2, "--eg-c3": c3, "--on-accent": "#ffffff",
@@ -171,16 +176,17 @@ function construirOpciones(cont, v, abierto) {
       <button type="button" class="eg-look-borrar" data-eg-look-borrar="${l.id}" aria-label="Borrar «${l.nombre}»" title="Borrar">✕</button>
     </span>`).join("");
   const guardar = v.looks.length < MAX_LOOKS_PROPIOS ? `
-    <div class="eg-guardar-look"><input type="text" class="form-input" id="eg-look-nombre" maxlength="24" placeholder="Ponle un nombre" aria-label="Nombre de tu combinación">
+    <div class="eg-guardar-look"><input type="text" class="form-input" id="eg-look-nombre" name="eg-look-nombre-sin-autorrelleno" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" maxlength="24" placeholder="Ponle un nombre" aria-label="Nombre de tu combinación">
       <button type="button" class="btn btn-secondary" data-eg-look-guardar>Guardar lo de arriba</button></div>` : `<p class="muted ajuste-subtitulo">Ya tienes ${MAX_LOOKS_PROPIOS}. Borra una para guardar otra.</p>`;
   cont.innerHTML = `
     <details class="eg-avanzado"${abierto ? " open" : ""}>
-      <summary><span>Más ajustes</span><small>Espaciado, esquinas y combinaciones guardadas</small></summary>
+      <summary><span>Más ajustes</span><small>Espaciado, esquinas, enlaces y combinaciones guardadas</small></summary>
       <div class="eg-avanzado-cuerpo">
         <div class="eg-ajustes-col">
         ${grupo("Espaciado", "Cuánto aire hay entre las cosas.", ((i) => `<input type="range" class="eg-slider" min="0" max="4" step="1" value="${i}" aria-label="Espaciado" aria-valuetext="${DENSIDADES[i].nombre}">
           <div class="eg-slider-puntos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><output class="eg-slider-nombre">${DENSIDADES[i].nombre}</output>`)(DENSIDADES.findIndex((d) => d.id === v.densidad)))}
         ${grupo("Esquinas", "Qué tan redondeados son botones y bloques.", chips("esquinas", ESQUINAS, v.esquinas))}
+        ${grupo("Enlaces rápidos", "Cómo se ve el panel de la derecha.", chips("enlaces", ENLACES, v.enlaces))}
         ${grupo("Etiquetas", "Estados como «Todo sincronizado» y el botón «Salir».", chips("etiquetas", ETIQUETAS, v.etiquetas))}
         </div>
         <div class="eg-guardadas">
@@ -191,8 +197,8 @@ function construirOpciones(cont, v, abierto) {
     </details>`;
 }
 
-const CAMPOS_LOOK = ["estilo", "densidad", "esquinas", "tipo", "etiquetas", "colores"];
-const CLAVE_CFG = { estilo: "estilo_grafico", densidad: "eg_densidad", esquinas: "eg_esquinas", tipo: "eg_tipo", etiquetas: "eg_etiquetas", colores: "eg_colores" };
+const CAMPOS_LOOK = ["estilo", "densidad", "esquinas", "tipo", "etiquetas", "enlaces", "colores"];
+const CLAVE_CFG = { estilo: "estilo_grafico", densidad: "eg_densidad", esquinas: "eg_esquinas", tipo: "eg_tipo", etiquetas: "eg_etiquetas", enlaces: "eg_enlaces", colores: "eg_colores" };
 // Un look completo → claves de configuración (lo que no define, vuelve a su valor por defecto).
 function cfgDeLook(l) {
   const base = DEFECTOS;
@@ -201,7 +207,7 @@ function cfgDeLook(l) {
   return out;
 }
 function lookCoincide(l, v) {
-  return ["estilo", "densidad"].every((k) => l[k] === v[k]) && (l.esquinas ?? "estilo") === v.esquinas && (l.tipo ?? "estilo") === v.tipo && (l.etiquetas ?? "badge") === v.etiquetas && String(l.colores ?? []) === String(v.colores);
+  return ["estilo", "densidad"].every((k) => l[k] === v[k]) && (l.esquinas ?? "estilo") === v.esquinas && (l.tipo ?? "estilo") === v.tipo && (l.etiquetas ?? "badge") === v.etiquetas && (l.enlaces ?? "estilo") === v.enlaces && String(l.colores ?? []) === String(v.colores);
 }
 
 export function inicializarEstiloGraficoAjustes() {
@@ -256,6 +262,7 @@ export function inicializarEstiloGraficoAjustes() {
     if (!b) return;
     if (b.dataset.egDensidad) guardar({ eg_densidad: b.dataset.egDensidad });
     else if (b.dataset.egEsquinas) guardar({ eg_esquinas: b.dataset.egEsquinas });
+    else if (b.dataset.egEnlaces) guardar({ eg_enlaces: b.dataset.egEnlaces });
     else if (b.dataset.egEtiquetas) guardar({ eg_etiquetas: b.dataset.egEtiquetas });
     else if (b.dataset.egTipo) guardar({ eg_tipo: b.dataset.egTipo });
     else if (b.dataset.egLook) {

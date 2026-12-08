@@ -1641,7 +1641,11 @@ function renderizarAjustes() {
       : `linear-gradient(135deg, ${COLORES_PREVIEW_PALETA[paleta].join(", ")})`;
     sw.style.color = TEXTO_PREVIEW_PALETA[paleta] || "#ffffff";
     sw.setAttribute("data-palette-preview", paleta);
-    sw.textContent = paleta;
+    sw.setAttribute("role", "button");
+    sw.setAttribute("tabindex", "0");
+    sw.setAttribute("title", paleta.charAt(0).toUpperCase() + paleta.slice(1));
+    sw.setAttribute("aria-label", "Paleta " + paleta);
+    sw.setAttribute("aria-pressed", String(paleta === estado.datos.configuracion.paleta));
     sw.addEventListener("click", () => {
       estado.datos.configuracion.paleta = paleta;
       aplicarPaleta(paleta, obtenerModoTemaLocal());
@@ -1650,6 +1654,7 @@ function renderizarAjustes() {
       marcarCambioPendiente();
       renderizarAjustes();
     });
+    sw.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); sw.click(); } });
     grid.appendChild(sw);
   });
 
@@ -1664,7 +1669,12 @@ function renderizarAjustes() {
   swPersonalizada.style.background = personalizada
     ? `linear-gradient(135deg, ${personalizada.colores.accent1}, ${personalizada.colores.accent2})`
     : "linear-gradient(135deg, #ef4444, #f59e0b, #22c55e, #06b6d4, #6366f1, #d946ef)";
-  swPersonalizada.textContent = personalizada ? "personalizada" : "+ Crear mi paleta";
+  swPersonalizada.classList.add(personalizada ? "ppz-swatch-propia" : "ppz-swatch-nueva");
+  swPersonalizada.setAttribute("role", "button");
+  swPersonalizada.setAttribute("tabindex", "0");
+  swPersonalizada.setAttribute("title", personalizada ? "Mi paleta" : "Crear mi paleta");
+  swPersonalizada.setAttribute("aria-label", personalizada ? "Mi paleta personalizada" : "Crear mi paleta");
+  swPersonalizada.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); swPersonalizada.click(); } });
   swPersonalizada.addEventListener("click", () => {
     if (personalizada) {
       // Ya existe una guardada: un clic la activa directamente, igual que
@@ -1692,7 +1702,36 @@ function renderizarAjustes() {
     btnEditar.addEventListener("click", () => {
       iniciarFlujoPaletaPersonalizada({ alGuardar: renderizarAjustes });
     });
-    grid.appendChild(btnEditar);
+    const acciones = document.createElement("div");
+    acciones.className = "ppz-acciones-paleta";
+    acciones.appendChild(btnEditar);
+
+    // Reiniciar: borra la paleta personalizada guardada. Si estaba en uso, vuelve a la paleta por defecto.
+    const btnReiniciar = document.createElement("button");
+    btnReiniciar.type = "button";
+    btnReiniciar.className = "btn btn-secondary ppz-btn-editar ppz-btn-reiniciar";
+    btnReiniciar.textContent = "Reiniciar mi paleta";
+    btnReiniciar.addEventListener("click", () => {
+      if (btnReiniciar.dataset.confirmar !== "1") {
+        btnReiniciar.dataset.confirmar = "1";
+        btnReiniciar.textContent = "¿Seguro? Toca otra vez para borrarla";
+        setTimeout(() => { if (btnReiniciar.isConnected) { delete btnReiniciar.dataset.confirmar; btnReiniciar.textContent = "Reiniciar mi paleta"; } }, 4000);
+        return;
+      }
+      const cfg = estado.datos.configuracion;
+      cfg.paleta_personalizada = null;
+      try { localStorage.removeItem("tema_paleta_personalizada_colores"); } catch (_) {}
+      if (cfg.paleta === "personalizada") {
+        cfg.paleta = "azul";
+        aplicarPaleta("azul", obtenerModoTemaLocal());
+        aplicarLogoApp();
+      }
+      sellarTimestamp(cfg);
+      marcarCambioPendiente();
+      renderizarAjustes();
+    });
+    acciones.appendChild(btnReiniciar);
+    grid.appendChild(acciones);
   }
 
   // Modo de calidad visual: los nombres históricos del checkbox se

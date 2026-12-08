@@ -413,7 +413,8 @@ function crearSwatchBase(paleta, onClick) {
   sw.style.background = paleta === "azucarado"
     ? FONDO_PREVIEW_AZUCARADO
     : `linear-gradient(135deg, ${COLORES_PREVIEW_PALETA[paleta].join(", ")})`;
-  sw.textContent = paleta;
+  sw.title = paleta.charAt(0).toUpperCase() + paleta.slice(1);
+  sw.setAttribute("aria-label", "Paleta " + paleta);
   sw.addEventListener("click", () => onClick(paleta));
   return sw;
 }
@@ -432,7 +433,8 @@ function crearSwatchEditarActual(paletaPersonalizada, onClick) {
   sw.style.background = colores.degradado && colores.degradado.activo
     ? `linear-gradient(135deg, ${colores.accent1}, ${colores.degradado.color})`
     : `linear-gradient(135deg, ${colores.accent1}, ${colores.accent2})`;
-  sw.textContent = "✏️ Editar actual";
+  sw.title = "Editar mi paleta actual";
+  sw.setAttribute("aria-label", "Editar mi paleta actual");
   sw.addEventListener("click", () => onClick());
   return sw;
 }

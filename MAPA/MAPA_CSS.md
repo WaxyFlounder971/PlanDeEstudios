@@ -108,3 +108,5 @@ Depende de: variables de `design-system.css`. Se referencia desde `index.html`.
 - v3.30.20 · compacta más densa, curvas coherentes, títulos, letras sin tarjeta, guardadas aparte.
 
 - v3.30.21 · slider de espaciado, sync centrado, estilos .ppz-rapido.
+- v3.30.22 · `estilos-graficos.css` (final del archivo): cuadros de paleta sin texto con ✓, Enlaces rápidos según `data-eg-enlaces`, foto de perfil circular salvo esquinas «rectas», Marcador con más espaciado, separadores entre bloques de Personalizar; «Compacta» ya no encoge controles (sin zoom ni alturas fijas).
+- v3.30.23 · `estilos-graficos.css`: diseños VIDEO y CHAT (al final); los mosaicos pasan a 4 + 3.

@@ -80,3 +80,5 @@ Exporta:
 - v3.30.20 · pintar() ya no borra los colores de «Mi paleta»; letra Marcador.
 
 - v3.30.21 · paleta-personalizada.js: crearModoRapido(), contraste(); abre directo el editor.
+- v3.30.22 · `estilo-grafico.js`: nuevo ajuste `eg_enlaces` (estilo | flotante | suelto | barra) → `data-eg-enlaces` en <html>; el campo de nombre de «Mis combinaciones» ya no se autorrellena. `config-ajustes.js`: cuadros de paleta sin texto (title/aria-label) y botón «Reiniciar mi paleta» (borra `paleta_personalizada`; si estaba activa vuelve a «azul»).
+- v3.30.23 · `estilo-grafico.js`: dos diseños nuevos, `video` y `chat` (7 en total).
