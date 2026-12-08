@@ -98,3 +98,7 @@ Propósito: estilos gráficos alternativos («Órbita», «Gaceta» = Contempora
 Depende de: variables de `design-system.css`. Se referencia desde `index.html`.
 
 - v3.30.15 · estilos-graficos.css: .eg-fila-doble, .eg-tam-switch, .eg-letras; se quitan Vida/Armonía.
+
+- v3.30.17 · Personalizar centrado; nuevo orden; mosaicos 5 o 3+2; letras 4+4.
+
+- v3.30.18 · cinco tamaños de letra; Monocraft en css/fuentes/.

@@ -827,3 +827,71 @@ html[data-rendimiento="reducido"][data-estilo-grafico] #seccion-configuracion .a
 }
 /* La luna se distingue también sobre el fondo claro del interruptor */
 .eg-modo-switch:not(:has(.eg-modo-btn:nth-child(3).active)):not(:has(.eg-modo-btn:nth-child(2).active)) .eg-modo-btn:nth-child(3) .eg-ico { filter: brightness(.45) saturate(1.6); opacity: .9; }
+
+/* =========================================================================
+   PERSONALIZAR centrado y equilibrado (todos los diseños)
+   ========================================================================= */
+#seccion-configuracion .eg-personalizar > * { text-align: center; }
+#seccion-configuracion .eg-personalizar .form-label { display: block; text-align: center; margin: 0 0 10px; }
+#seccion-configuracion .eg-personalizar .ajuste-subtitulo { text-align: center; margin-inline: auto; }
+#seccion-configuracion .eg-personalizar .pill-group { justify-content: center; margin-inline: auto; }
+
+#seccion-configuracion #grid-paletas { grid-template-columns: repeat(7, 68px); justify-content: center; margin-inline: auto; }
+#seccion-configuracion #grid-paletas ~ .btn { align-self: center; margin-inline: auto; }
+
+/* Dos mitades iguales, cada una centrada */
+#seccion-configuracion .eg-personalizar .eg-fila-doble { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; align-items: start; }
+#seccion-configuracion .eg-fila-doble > div { display: flex; flex-direction: column; align-items: center; text-align: center; }
+#seccion-configuracion .eg-fila-ajustes .row-between { justify-content: center; gap: 14px; }
+
+/* Letras: 4 + 4, o 2 por fila en pantallas angostas */
+#seccion-configuracion #ajuste-eg-letra .eg-bloque { align-items: stretch; }
+#seccion-configuracion .eg-letras { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: min(100%, 620px); margin: 0 auto; }
+#seccion-configuracion .eg-letra { align-items: center; text-align: center; padding: 14px 8px; }
+
+/* Diseños: 5 en fila; si quedan delgados, 3 arriba y 2 abajo centrados */
+#ajuste-estilo-grafico { container: egdis / inline-size; }
+#seccion-configuracion #ajuste-estilo-grafico-mosaicos { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 14px; overflow: visible; }
+#seccion-configuracion #ajuste-estilo-grafico-mosaicos .eg-mosaico { flex: 0 0 calc((100% - 4 * 14px) / 5); min-width: 0; text-align: center; }
+#seccion-configuracion .eg-mosaico .eg-maq { height: 248px; padding: 14px; gap: 10px; justify-content: center; }
+#seccion-configuracion .eg-personalizar { gap: 34px; }
+#seccion-configuracion .eg-mosaico-texto { align-items: center; text-align: center; }
+#seccion-configuracion .eg-mosaico-desc { display: block; font-size: .85rem; }
+#seccion-configuracion .eg-mosaico-nombre { font-size: 1.05rem; justify-content: center; }
+@container egdis (max-width: 859px) {
+  #seccion-configuracion #ajuste-estilo-grafico-mosaicos .eg-mosaico { flex-basis: calc((100% - 2 * 14px) / 3); }
+}
+@container egdis (max-width: 479px) {
+  #seccion-configuracion #ajuste-estilo-grafico-mosaicos .eg-mosaico { flex-basis: calc((100% - 14px) / 2); }
+}
+#seccion-configuracion .eg-avanzado > summary { justify-content: center; padding-inline: 40px; }
+#seccion-configuracion .eg-avanzado .eg-bloque, #seccion-configuracion .eg-avanzado-cuerpo { align-items: center; }
+#seccion-configuracion .eg-avanzado .eg-chips, #seccion-configuracion .eg-guardar-look { justify-content: center; }
+
+/* El resto de Configuración vuelve a centrar créditos y botones de ancho completo */
+html[data-estilo-grafico] #seccion-configuracion :is(.tarjeta-creditos, .creditos-bloque, .creditos-feedback-texto) { text-align: center; }
+html[data-estilo-grafico] #seccion-configuracion .creditos-beta-lista { align-items: center; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .btn-block:not(.btn-primary) { align-self: center; justify-content: center; }
+
+@media (max-width: 600px) {
+  #seccion-configuracion #grid-paletas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #seccion-configuracion .eg-letras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Calidad y Menú lateral: controles a la misma altura aunque un texto ocupe dos líneas */
+#seccion-configuracion .eg-personalizar .eg-fila-ajustes { align-items: stretch; }
+#seccion-configuracion .eg-fila-ajustes > div > :last-child { margin-top: auto; }
+
+/* Letra estilo Minecraft: Monocraft (licencia en fuentes/Monocraft-LICENSE.txt), sin ligaduras */
+@font-face { font-family: "Monocraft"; src: url("fuentes/monocraft.woff2") format("woff2"); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: "Monocraft"; src: url("fuentes/monocraft-bold.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+html[data-eg-tipo="minecraft"] * { font-variant-ligatures: none; }
+
+/* Cinco tamaños de letra */
+.eg-tam-switch { grid-template-columns: repeat(5, 1fr); width: min(320px, 100%); }
+.eg-tam-switch::before { width: calc((100% - 10px) / 5); }
+.eg-tam-switch:has(> :nth-child(4).active)::before { transform: translateX(300%); }
+.eg-tam-switch:has(> :nth-child(5).active)::before { transform: translateX(400%); }
+.aa-pequeno { font-size: 12px; } .aa-mediano { font-size: 15px; } .aa-grande { font-size: 18px; } .aa-muy-grande { font-size: 22px; } .aa-enorme { font-size: 26px; }
+/* La muestra «Original» no hereda la letra elegida; los nombres de la paleta no crecen para no partirse */
+#seccion-configuracion .eg-letra[data-eg-tipo="estilo"] b { font-family: "Inter", system-ui, sans-serif !important; }
+#seccion-configuracion #grid-paletas > * { font-size: 10px !important; letter-spacing: -.02em; }

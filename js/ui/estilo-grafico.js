@@ -41,9 +41,10 @@ export const TIPOGRAFIAS = [
   { id: "estilo", nombre: "Original" },
   { id: "roboto", nombre: "Roboto", pila: "'Roboto', system-ui, sans-serif", fuente: "Roboto:wght@400;500;700" },
   { id: "times", nombre: "Times", pila: "'Times New Roman', 'Tinos', serif", fuente: "Tinos:wght@400;700" },
-  { id: "minecraft", nombre: "Minecraft", pila: "'Pixelify Sans', monospace", fuente: "Pixelify+Sans:wght@400;500;600;700" },
+  { id: "minecraft", nombre: "Minecraft", pila: "'Monocraft', monospace" },
   { id: "comic", nombre: "Cómic", pila: "'Comic Neue', 'Comic Sans MS', cursive", fuente: "Comic+Neue:wght@400;700" },
   { id: "maquina", nombre: "Máquina", pila: "'Courier Prime', 'Courier New', monospace", fuente: "Courier+Prime:wght@400;700" },
+  { id: "fancy", nombre: "Fancy", pila: "'Dancing Script', cursive", fuente: "Dancing+Script:wght@400;500;600;700" },
   { id: "mano", nombre: "A mano", pila: "'Patrick Hand', cursive", fuente: "Patrick+Hand" },
 ];
 const MAX_LOOKS_PROPIOS = 6;
@@ -133,8 +134,10 @@ function construirOpciones(cont, v, abierto) {
       <button type="button" class="eg-letra${t.id === v.tipo ? " active" : ""}" role="radio" aria-checked="${t.id === v.tipo}" data-eg-tipo="${t.id}">
         <b aria-hidden="true"${t.pila ? ` style="font-family:${t.pila}"` : ""}>Aa</b><span>${t.nombre}</span>
       </button>`).join("")}</div></div>`;
-  // «Tarjetas» solo admite cambiar la letra.
-  if (v.estilo === "tarjetas") { cont.innerHTML = letras; return; }
+  const zonaLetra = document.getElementById("ajuste-eg-letra");
+  if (zonaLetra) zonaLetra.innerHTML = letras;
+  // «Tarjetas» no tiene más ajustes.
+  if (v.estilo === "tarjetas") { cont.innerHTML = ""; return; }
   const grupo = (titulo, ayuda, cuerpo) => `<div class="eg-bloque"><span class="form-label">${titulo}</span><p class="muted ajuste-subtitulo">${ayuda}</p>${cuerpo}</div>`;
   const propios = v.looks.map((l) => `
     <span class="eg-look">
@@ -144,7 +147,7 @@ function construirOpciones(cont, v, abierto) {
   const guardar = v.looks.length < MAX_LOOKS_PROPIOS ? `
     <div class="eg-guardar-look"><input type="text" class="form-input" id="eg-look-nombre" maxlength="24" placeholder="Ponle un nombre" aria-label="Nombre de tu combinación">
       <button type="button" class="btn btn-secondary" data-eg-look-guardar>Guardar lo de arriba</button></div>` : `<p class="muted ajuste-subtitulo">Ya tienes ${MAX_LOOKS_PROPIOS}. Borra una para guardar otra.</p>`;
-  cont.innerHTML = `${letras}
+  cont.innerHTML = `
     <details class="eg-avanzado"${abierto ? " open" : ""}>
       <summary><span>Más ajustes</span><small>Espaciado, esquinas y combinaciones guardadas</small></summary>
       <div class="eg-avanzado-cuerpo">
@@ -196,6 +199,12 @@ export function inicializarEstiloGraficoAjustes() {
     const btn = ev.target.closest("[data-estilo-grafico]");
     if (!btn) return;
     guardar({ estilo_grafico: btn.dataset.estiloGrafico });
+    refrescar();
+  });
+  document.getElementById("ajuste-eg-letra")?.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-eg-tipo]");
+    if (!b) return;
+    guardar({ eg_tipo: b.dataset.egTipo });
     refrescar();
   });
   if (!opc) return;

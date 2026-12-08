@@ -1416,7 +1416,7 @@ function iniciarAnchoSidebarAutomatico() {
 }
 
 function aplicarTamanoTexto(datos) {
-  const valores = ["pequeno", "mediano", "grande"];
+  const valores = ["pequeno", "mediano", "grande", "muy-grande", "enorme"];
   const elegido = datos?.configuracion?.tamano_texto;
   document.documentElement.dataset.textSize = valores.includes(elegido) ? elegido : "mediano";
 }

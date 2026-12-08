@@ -45,7 +45,7 @@ import {
 function inicializarTamanoTextoAjustes() {
   const cont = document.getElementById("ajuste-tamano-texto");
   if (!cont || !estado.datos?.configuracion) return;
-  const valores = ["pequeno", "mediano", "grande"];
+  const valores = ["pequeno", "mediano", "grande", "muy-grande", "enorme"];
   const actual = valores.includes(estado.datos.configuracion.tamano_texto) ? estado.datos.configuracion.tamano_texto : "mediano";
   document.documentElement.dataset.textSize = actual;
   cont.querySelectorAll("[data-tamano-texto]").forEach((btn) => {
