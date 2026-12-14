@@ -1674,6 +1674,7 @@ function renderizarAjustes() {
   swPersonalizada.setAttribute("tabindex", "0");
   swPersonalizada.setAttribute("title", personalizada ? "Mi paleta" : "Crear mi paleta");
   swPersonalizada.setAttribute("aria-label", personalizada ? "Mi paleta personalizada" : "Crear mi paleta");
+  swPersonalizada.setAttribute("aria-pressed", String(estado.datos.configuracion.paleta === "personalizada"));
   swPersonalizada.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); swPersonalizada.click(); } });
   swPersonalizada.addEventListener("click", () => {
     if (personalizada) {

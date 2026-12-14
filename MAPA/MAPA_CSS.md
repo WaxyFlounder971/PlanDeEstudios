@@ -110,3 +110,8 @@ Depende de: variables de `design-system.css`. Se referencia desde `index.html`.
 - v3.30.21 · slider de espaciado, sync centrado, estilos .ppz-rapido.
 - v3.30.22 · `estilos-graficos.css` (final del archivo): cuadros de paleta sin texto con ✓, Enlaces rápidos según `data-eg-enlaces`, foto de perfil circular salvo esquinas «rectas», Marcador con más espaciado, separadores entre bloques de Personalizar; «Compacta» ya no encoge controles (sin zoom ni alturas fijas).
 - v3.30.23 · `estilos-graficos.css`: diseños VIDEO y CHAT (al final); los mosaicos pasan a 4 + 3.
+- v3.30.24 · `estilos-graficos.css`: esquinas unificadas con `--eg-r` (controles) y `--eg-rb` (cajas); diseño VIDEO rehecho; ancho del contenido por `data-eg-ancho`.
+- v3.30.25 · auditoría: paleta en celular (flex centrado), textos de opciones sin recortar, explicaciones con más contraste en modo claro; `index.html` sube `estilos-graficos.css?v=8`.
+- v3.30.26 · ronda 2: la medida de esquinas llega a toda la app (no solo Configuración); Tarjetas = cápsula/22px; editor de paleta alineado; interruptor activo visible en Video y Chat. `estilos-graficos.css?v=9`.
+- v3.30.27 · ronda final: subtítulos con contraste ≥4.5:1 en todas las paletas, opción activa de Chat legible con cualquier paleta, Barra también en columna angosta, áreas táctiles de 34 px en celular. `estilos-graficos.css?v=10`.
+- v3.30.29 · revisión a fondo: cada diseño dibuja a su manera los interruptores de Apariencia y Tamaño de letra y las fichas de Letra (al final del archivo); icono del menú activo legible en modo claro; se quitó el CSS muerto de «Combinar colores». `estilos-graficos.css?v=11`.

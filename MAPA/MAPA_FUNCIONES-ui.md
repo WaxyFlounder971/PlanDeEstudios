@@ -82,3 +82,5 @@ Exporta:
 - v3.30.21 · paleta-personalizada.js: crearModoRapido(), contraste(); abre directo el editor.
 - v3.30.22 · `estilo-grafico.js`: nuevo ajuste `eg_enlaces` (estilo | flotante | suelto | barra) → `data-eg-enlaces` en <html>; el campo de nombre de «Mis combinaciones» ya no se autorrellena. `config-ajustes.js`: cuadros de paleta sin texto (title/aria-label) y botón «Reiniciar mi paleta» (borra `paleta_personalizada`; si estaba activa vuelve a «azul»).
 - v3.30.23 · `estilo-grafico.js`: dos diseños nuevos, `video` y `chat` (7 en total).
+- v3.30.24 · `estilo-grafico.js`: ajuste `eg_ancho` (normal | amplio | completo) → `data-eg-ancho`.
+- v3.30.28 · `config-ajustes.js`: el cuadro «Mi paleta» también informa `aria-pressed`.

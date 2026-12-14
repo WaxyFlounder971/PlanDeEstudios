@@ -822,8 +822,9 @@ html[data-rendimiento="reducido"][data-estilo-grafico] #seccion-configuracion .a
 
 /* Celular: cuatro cuadros por fila para que los nombres de la paleta quepan completos */
 @media (max-width: 600px) {
-  #seccion-configuracion #grid-paletas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  #seccion-configuracion #grid-paletas > * { width: 100% !important; max-width: none; height: 58px !important; font-size: .68rem !important; padding-inline: 2px; }
+  #seccion-configuracion #grid-paletas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  #seccion-configuracion #grid-paletas > .palette-swatch { flex: none; width: 56px !important; height: 56px !important; max-width: none; }
+  #seccion-configuracion #grid-paletas > .ppz-acciones-paleta { flex: 0 0 100%; width: 100% !important; height: auto !important; }
 }
 /* La luna se distingue también sobre el fondo claro del interruptor */
 .eg-modo-switch:not(:has(.eg-modo-btn:nth-child(3).active)):not(:has(.eg-modo-btn:nth-child(2).active)) .eg-modo-btn:nth-child(3) .eg-ico { filter: brightness(.45) saturate(1.6); opacity: .9; }
@@ -900,10 +901,6 @@ html[data-eg-tipo="minecraft"] * { font-variant-ligatures: none; }
    ESQUINAS: la elección manda en toda la app (la foto de perfil sigue redonda)
    ========================================================================= */
 html[data-eg-esquinas="rectas"] *:not([class*="avatar"], [class*="perfil-foto"], [class*="perfil-foto"] *, [class*="spinner"], .eg-maq *), html[data-eg-esquinas="rectas"] *:not([class*="avatar"], [class*="perfil-foto"], [class*="perfil-foto"] *, [class*="spinner"], .eg-maq *)::before, html[data-eg-esquinas="rectas"] *:not([class*="avatar"], [class*="perfil-foto"], [class*="perfil-foto"] *, [class*="spinner"], .eg-maq *)::after { border-radius: 0 !important; }
-html[data-eg-esquinas="suaves"] :is(button, .btn, input, select, .badge, .pill-group, .pill-item, .select-custom-boton, .eg-modo-switch, .eg-tam-switch, .eg-chip, .app-sidebar a, #grid-paletas > *, .switch, .switch *), html[data-eg-esquinas="suaves"] :is(button, .btn, input, select, .badge, .pill-group, .pill-item, .select-custom-boton, .eg-modo-switch, .eg-tam-switch, .eg-chip, .app-sidebar a, #grid-paletas > *, .switch, .switch *)::before, html[data-eg-esquinas="suaves"] :is(.glass-panel, .glass-card, textarea, .eg-mosaico, .eg-maq, .eg-letra, .ajuste-seccion, .fila-nav), html[data-eg-esquinas="suaves"] .eg-modo-thumb { border-radius: 8px !important; }
-html[data-eg-esquinas="redondas"] :is(button, .btn, input, select, .badge, .pill-group, .pill-item, .select-custom-boton, .eg-modo-switch, .eg-tam-switch, .eg-chip, .app-sidebar a, #grid-paletas > *, .switch, .switch *), html[data-eg-esquinas="redondas"] :is(button, .btn, input, select, .badge, .pill-group, .pill-item, .select-custom-boton, .eg-modo-switch, .eg-tam-switch, .eg-chip, .app-sidebar a, #grid-paletas > *, .switch, .switch *)::before, html[data-eg-esquinas="redondas"] .eg-modo-thumb { border-radius: 999px !important; }
-html[data-eg-esquinas="redondas"] :is(.glass-panel, .glass-card, textarea, .eg-mosaico, .eg-maq, .eg-letra, .ajuste-seccion, .fila-nav) { border-radius: 22px !important; }
-html[data-estilo-grafico="plano"][data-eg-esquinas] #seccion-configuracion .ajuste-seccion { border-radius: 0 !important; }
 
 /* Diseños siempre 3 arriba y 2 abajo */
 #seccion-configuracion #ajuste-estilo-grafico-mosaicos .eg-mosaico { flex-basis: calc((100% - 3 * 14px) / 4); }
@@ -933,16 +930,6 @@ html[data-eg-densidad="muy-amplia"] #seccion-configuracion .eg-personalizar { ga
 html[data-eg-densidad="muy-amplia"] #seccion-configuracion .ajuste-seccion-cabecera { min-height: 74px !important; }
 html[data-eg-densidad="muy-amplia"] .app-sidebar .sidebar-scroll a { min-height: 48px; }
 
-/* ---------- Combinar colores ---------- */
-.eg-combo { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
-.eg-combo-color { width: 44px; height: 44px; border: 0; border-radius: 10px; color: #fff; font: 700 1rem/1 system-ui; cursor: pointer; }
-.eg-combo-color[aria-pressed="true"] { outline: 3px solid var(--text-primary); outline-offset: 2px; }
-.eg-combo-quitar { margin-top: 12px; border: 0; background: none; color: var(--text-secondary); text-decoration: underline; cursor: pointer; font: inherit; }
-html[data-eg-combo] :is(.eg-tam-switch::before, .pill-group .pill-item.active, .btn-primary) { background: var(--gradient-accent) !important; color: #fff !important; }
-html[data-eg-combo] .eg-tam-switch::before { background: var(--gradient-accent); }
-html[data-eg-combo] #seccion-configuracion .ajuste-seccion:nth-of-type(3n+2) h2::before { background: var(--accent-2); }
-html[data-eg-combo] #seccion-configuracion .ajuste-seccion:nth-of-type(3n) h2::before { background: var(--eg-c3); }
-
 /* ---------- Etiquetas sin contorno ---------- */
 html[data-eg-etiquetas="texto"] :is(.badge, #indicador-sync, #btn-logout) { background: none !important; border-color: transparent !important; box-shadow: none !important; padding-inline: 0 !important; }
 
@@ -950,8 +937,6 @@ html[data-eg-etiquetas="texto"] :is(.badge, #indicador-sync, #btn-logout) { back
 html :is(button, a, .btn, .pill-item, .badge) { background-origin: border-box !important; }
 
 /* «Redondas»: las cajas usan la misma curva que un botón, no óvalos */
-html[data-eg-esquinas="redondas"] #seccion-configuracion :is(.eg-mosaico, .eg-maq, #grid-paletas > *) { border-radius: 22px !important; }
-html[data-eg-esquinas] #seccion-configuracion .eg-letra { border-radius: 0 !important; }
 
 /* Títulos claramente distintos del texto explicativo */
 #seccion-configuracion .form-label { font-size: 1.12rem; font-weight: 800; color: var(--text-primary); opacity: 1; letter-spacing: 0; text-transform: none; }
@@ -1074,36 +1059,52 @@ html[data-estilo-grafico]:not([data-estilo-grafico="tarjetas"]):is([data-eg-dens
 
 
 /* =========================================================================
-   VIDEO — inspirado en las plataformas de video: menú con píldoras suaves,
-   chips (el activo se invierte), fondos tintados sin bordes. Diseño propio.
+   VIDEO — inspirado en las plataformas de video: fondo liso, menú de filas con
+   la activa rellena, chips (el activo se invierte), separadores finos y filas
+   que se tintan al pasar el cursor, como las tarjetas de video. Diseño propio.
    ========================================================================= */
-html[data-estilo-grafico="video"] { --vd-fill: color-mix(in srgb, var(--text-primary) 8%, transparent); --vd-fill-h: color-mix(in srgb, var(--text-primary) 15%, transparent); }
+html[data-estilo-grafico="video"] { --vd-fill: color-mix(in srgb, var(--text-primary) 9%, transparent); --vd-fill-h: color-mix(in srgb, var(--text-primary) 15%, transparent); --vd-linea: color-mix(in srgb, var(--text-primary) 14%, transparent); }
 html[data-estilo-grafico="video"][data-eg-tipo="estilo"] { --font-body: "Roboto", system-ui, sans-serif; --font-display: "Roboto", system-ui, sans-serif; }
 html[data-estilo-grafico="video"], html[data-estilo-grafico="video"] body { background-color: var(--bg-canvas); background-image: none; }
 @media (min-width: 900px) { html[data-estilo-grafico="video"] #app-sidebar { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; } }
-html[data-estilo-grafico="video"] .mobile-topbar { background: var(--bg-canvas); border-color: transparent; box-shadow: none; }
-html[data-estilo-grafico="video"] #app-sidebar .btn-nav:not(.oculto) { border-radius: 10px; background: none; border-color: transparent; box-shadow: none; font-weight: 400; }
+html[data-estilo-grafico="video"] .mobile-topbar { background: var(--bg-canvas); border-color: var(--vd-linea); box-shadow: none; }
+html[data-estilo-grafico="video"] #app-sidebar .btn-nav:not(.oculto) { background: none; border-color: transparent; box-shadow: none; font-size: .92rem; font-weight: 400; }
 html[data-estilo-grafico="video"] #app-sidebar .btn-nav.btn-secondary { color: var(--text-primary); }
 html[data-estilo-grafico="video"] #app-sidebar .btn-nav.btn-secondary:hover { background: var(--vd-fill-h); }
 html[data-estilo-grafico="video"] #app-sidebar .btn-nav.btn-primary { background: var(--vd-fill); color: var(--text-primary); font-weight: 600; }
-html[data-estilo-grafico="video"] #seccion-configuracion .glass-card, html[data-estilo-grafico="video"] #seccion-configuracion .glass-panel { background: var(--vd-fill); border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 14px; }
-html[data-estilo-grafico="video"] #seccion-configuracion .ajuste-seccion-cabecera h2 { font-weight: 600; }
+html[data-estilo-grafico="video"] #seccion-configuracion { font-size: .95rem; gap: 0; }
+html[data-estilo-grafico="video"] #seccion-configuracion .glass-card, html[data-estilo-grafico="video"] #seccion-configuracion .glass-panel { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-estilo-grafico="video"] #seccion-configuracion .ajuste-usuario { padding: 8px 12px 20px; gap: 14px; }
+html[data-estilo-grafico="video"] #seccion-configuracion .ajuste-usuario-saludo { font-size: 1.3rem; font-weight: 500; }
+html[data-estilo-grafico="video"] #seccion-configuracion .ajuste-usuario-correo { color: var(--text-muted); font-size: .85rem; }
+html[data-estilo-grafico="video"] #seccion-configuracion .ajuste-seccion { border-top: 1px solid var(--vd-linea); }
+html[data-estilo-grafico="video"] #seccion-configuracion .ajuste-seccion-cabecera { padding: 14px 12px; }
+html[data-estilo-grafico="video"] #seccion-configuracion .ajuste-seccion-cabecera:hover { background: var(--vd-fill); }
+html[data-estilo-grafico="video"] #seccion-configuracion .ajuste-seccion-cabecera h2 { font-size: 1.1rem; font-weight: 500; }
+html[data-estilo-grafico="video"] #seccion-configuracion .ajuste-seccion-cuerpo { gap: 26px; padding: 6px 12px 26px; }
+html[data-estilo-grafico="video"] #seccion-configuracion .form-label { font-size: 1rem; font-weight: 500; }
+html[data-estilo-grafico="video"] #seccion-configuracion .ajuste-subtitulo { font-size: .85rem; color: var(--text-muted); }
 html[data-estilo-grafico="video"] #seccion-configuracion .pill-group { background: none; padding: 0; gap: 8px; flex-wrap: wrap; }
-html[data-estilo-grafico="video"] #seccion-configuracion .pill-item, html[data-estilo-grafico="video"] #seccion-configuracion .eg-chip { border: 0; border-radius: 8px; background: var(--vd-fill); color: var(--text-primary); font-weight: 500; box-shadow: none; }
+html[data-estilo-grafico="video"] #seccion-configuracion :is(.pill-item, .eg-chip) { border: 0; background: var(--vd-fill); color: var(--text-primary); font-weight: 500; font-size: .9rem; box-shadow: none; }
 html[data-estilo-grafico="video"] #seccion-configuracion :is(.pill-item, .eg-chip):hover { background: var(--vd-fill-h); }
 html[data-estilo-grafico="video"] #seccion-configuracion :is(.pill-item, .eg-chip).active, html[data-estilo-grafico="video"] #seccion-configuracion .pill-switch-binario .pill-item.active { background: var(--text-primary); color: var(--bg-canvas); }
 html[data-estilo-grafico="video"] #seccion-configuracion .pill-switch-thumb { display: none; }
-html[data-estilo-grafico="video"] #seccion-configuracion .btn { border: 0; border-radius: 18px; background: var(--vd-fill); color: var(--text-primary); box-shadow: none; font-weight: 500; }
+html[data-estilo-grafico="video"] #seccion-configuracion .btn { border: 0; background: var(--vd-fill); color: var(--text-primary); box-shadow: none; font-weight: 500; }
 html[data-estilo-grafico="video"] #seccion-configuracion .btn:hover { background: var(--vd-fill-h); }
 html[data-estilo-grafico="video"] #seccion-configuracion .btn-primary { background: var(--text-primary); color: var(--bg-canvas); }
-html[data-estilo-grafico="video"] #seccion-configuracion .btn-danger, html[data-estilo-grafico="video"] #seccion-configuracion .btn-discreto-peligro { color: var(--color-danger); }
-html[data-estilo-grafico="video"] #seccion-configuracion :is(.form-input, .select-custom-boton) { border-radius: 20px; background: var(--bg-canvas); border: 1px solid var(--border-glass); box-shadow: none; }
+html[data-estilo-grafico="video"] #seccion-configuracion :is(.btn-danger, .btn-discreto-peligro) { color: var(--color-danger); }
+html[data-estilo-grafico="video"] #seccion-configuracion :is(.form-input, .select-custom-boton) { background: var(--bg-canvas); border: 1px solid var(--vd-linea); padding-inline: 16px; box-shadow: none; }
 html[data-estilo-grafico="video"] #seccion-configuracion :is(.form-input, .select-custom-boton):focus-visible { outline: 0; border-color: var(--accent-1); }
+html[data-estilo-grafico="video"] #seccion-configuracion .eg-mosaico { background: none; border: 0; }
+html[data-estilo-grafico="video"] #seccion-configuracion .eg-mosaico:hover { background: var(--vd-fill); }
+html[data-estilo-grafico="video"] #seccion-configuracion .eg-mosaico.active { background: var(--vd-fill-h); }
+html[data-estilo-grafico="video"] #seccion-configuracion :is(.fila-nav-orden, .fila-nav):hover { background: var(--vd-fill); }
 /* maqueta */
-.eg-maq-video { gap: 8px; background: var(--bg-canvas); }
-.eg-maq-video > .eg-maq-perfil, .eg-maq-video > .eg-maq-fila { padding: 9px 11px; border-radius: 10px; background: color-mix(in srgb, var(--text-primary) 8%, transparent); }
+.eg-maq-video { gap: 9px; background: var(--bg-canvas); }
+.eg-maq-video > .eg-maq-fila { padding-top: 9px; border-top: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); }
+.eg-maq-video > .eg-maq-fila.eg-maq-abierta { background: color-mix(in srgb, var(--text-primary) 9%, transparent); border-top: 0; padding: 8px 9px; border-radius: 8px; }
 .eg-maq-video .eg-maq-pills { padding: 0; gap: 5px; background: none; border-radius: 0; }
-.eg-maq-video .eg-maq-pill { height: 16px; border-radius: 5px; }
+.eg-maq-video .eg-maq-pill { height: 16px; border-radius: 6px; }
 .eg-maq-video .eg-maq-pill.activo { background: var(--text-primary); }
 
 /* =========================================================================
@@ -1148,3 +1149,204 @@ html[data-estilo-grafico="chat"] #seccion-configuracion :is(.form-input, .select
 .eg-maq-chat .eg-maq-pills { padding: 3px; gap: 3px; border-radius: 999px; }
 .eg-maq-chat .eg-maq-pill { height: 14px; background: none; }
 .eg-maq-chat .eg-maq-pill.activo { background: var(--accent-1); }
+
+
+/* =========================================================================
+   v3.30.24 — UNA sola medida de esquinas para todo.
+   --eg-r: esquina de los controles (botones, etiquetas, chips, cuadros de color,
+           interruptores del menú). 999px = cápsula (los cuadrados se vuelven círculos).
+   --eg-rb: esquina de las cajas (paneles, tarjetas, diseños): la misma, con tope de 22px.
+   Cada diseño trae la suya; «Rectas», «Suaves» y «Redondas» la cambian para todo a la vez.
+   ========================================================================= */
+html { --eg-r: 999px; } /* Tarjetas: cápsulas y cajas de 22px, igual que el resto de la app de siempre */
+html[data-estilo-grafico="plano"], html[data-estilo-grafico="bloques"] { --eg-r: 4px; }
+html[data-estilo-grafico="gaceta"] { --eg-r: 8px; }
+html[data-estilo-grafico="video"] { --eg-r: 8px; }
+html[data-estilo-grafico="orbita"], html[data-estilo-grafico="chat"] { --eg-r: 999px; }
+html[data-eg-esquinas="rectas"] { --eg-r: 0px; }
+html[data-eg-esquinas="suaves"] { --eg-r: 10px; }
+html[data-eg-esquinas="redondas"] { --eg-r: 999px; }
+html { --eg-rb: min(var(--eg-r), 22px); }
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) button:not(.ajuste-seccion-cabecera):not(.eg-mosaico):not(.eg-letra):not(.btn-topbar-icono):not([class*="avatar"]):not(.eg-look-borrar),
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .btn,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) select,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .badge,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .pill-group,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .pill-item,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .select-custom-boton,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .eg-modo-switch,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .eg-tam-switch,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .eg-chip,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .btn-nav,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .app-sidebar a,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) #indicador-sync,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) #btn-logout,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) #grid-paletas > :not(.ppz-acciones-paleta),
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion button:not(.ajuste-seccion-cabecera):not(.eg-mosaico):not(.eg-letra):not(.btn-topbar-icono):not([class*="avatar"]):not(.eg-look-borrar),
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .btn,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion select,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .badge,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .pill-group,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .pill-item,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .select-custom-boton,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .eg-modo-switch,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .eg-tam-switch,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .eg-chip,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .btn-nav,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .app-sidebar a,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion #indicador-sync,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion #btn-logout,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion #grid-paletas > :not(.ppz-acciones-paleta),
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar button:not(.ajuste-seccion-cabecera):not(.eg-mosaico):not(.eg-letra):not(.btn-topbar-icono):not([class*="avatar"]):not(.eg-look-borrar),
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .btn,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar select,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .badge,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .pill-group,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .pill-item,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .select-custom-boton,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .eg-modo-switch,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .eg-tam-switch,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .eg-chip,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .btn-nav,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .app-sidebar a,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar #indicador-sync,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar #btn-logout,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar #grid-paletas > :not(.ppz-acciones-paleta) { border-radius: var(--eg-r) !important; }
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .eg-modo-thumb,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .pill-switch-thumb,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .eg-modo-switch::before,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .eg-tam-switch::before,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .eg-modo-thumb,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .pill-switch-thumb,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .eg-modo-switch::before,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .eg-tam-switch::before,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .eg-modo-thumb,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .pill-switch-thumb,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .eg-modo-switch::before,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .eg-tam-switch::before { border-radius: var(--eg-r) !important; }
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .glass-panel,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .glass-card,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) textarea,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .eg-mosaico,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .eg-maq,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .ajuste-seccion,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .ajuste-seccion-cabecera,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .fila-nav,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .fila-nav-orden,
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .ajuste-icono-vista,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .glass-panel,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .glass-card,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion textarea,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .eg-mosaico,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .eg-maq,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .ajuste-seccion,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .ajuste-seccion-cabecera,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .fila-nav,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .fila-nav-orden,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .ajuste-icono-vista,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .glass-panel,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .glass-card,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar textarea,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .eg-mosaico,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .eg-maq,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .ajuste-seccion,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .ajuste-seccion-cabecera,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .fila-nav,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .fila-nav-orden,
+html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .ajuste-icono-vista { border-radius: var(--eg-rb) !important; }
+html[data-eg-esquinas="rectas"] #seccion-configuracion .eg-letra { border-radius: 0 !important; }
+
+/* ---- Ancho del contenido en computador ---- */
+html[data-eg-ancho="amplio"] .app-contenido > :not(.modal-overlay), html[data-eg-ancho="amplio"] #seccion-configuracion { max-width: 1240px !important; }
+html[data-eg-ancho="completo"] .app-contenido > :not(.modal-overlay), html[data-eg-ancho="completo"] #seccion-configuracion { max-width: none !important; }
+
+
+/* ---- v3.30.24 (auditoría): contraste, textos que no se cortan ---- */
+/* El gris «apagado» del modo claro quedaba en 3.5:1; las explicaciones usan una mezcla más legible */
+html #seccion-configuracion :is(.ajuste-subtitulo, .muted, .form-hint, .eg-mosaico-desc) { color: color-mix(in srgb, var(--text-secondary) 70%, var(--text-muted)); }
+html[data-estilo-grafico="chat"] #seccion-configuracion .pill-item:not(.active) { color: var(--text-secondary); }
+/* Las opciones largas («Personalizados», «Cargador simple») ya no se recortan */
+#seccion-configuracion .pill-item { overflow: visible; text-overflow: clip; }
+@media (max-width: 600px) { #seccion-configuracion .pill-group .pill-item { padding-inline: 8px; } }
+
+/* Cajas propias de cada pantalla: siguen la misma medida de esquina */
+html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) :is(.app-encabezado, .agenda-item, .resumen-estudio-materia) { border-radius: var(--eg-rb) !important; }
+
+/* El editor de paleta sigue la misma medida de esquina que el resto */
+html .ppz-overlay :is(.ppz-tono, .ppz-swatch-base) { border-radius: var(--eg-r) !important; }
+html .ppz-overlay .ppz-panel { border-radius: var(--eg-rb) !important; }
+
+/* Interruptores de dos opciones (Calidad, Menú lateral…): la opción activa siempre lleva fondo propio.
+   Antes la daba una barra deslizante que Video y Chat ocultan, y quedaba texto claro sobre fondo claro. */
+html[data-estilo-grafico="video"] #seccion-configuracion .pill-item.active { background: var(--text-primary) !important; color: var(--bg-canvas) !important; }
+html[data-estilo-grafico="chat"] #seccion-configuracion .pill-item.active { background: var(--accent-1) !important; color: var(--on-accent) !important; }
+
+/* ---- v3.30.26 (última ronda) ---- */
+/* Subtítulos: el mismo gris secundario de la app; la mezcla anterior no alcanzaba 4.5:1 en algunas paletas */
+html[data-estilo-grafico][data-eg-esquinas] #seccion-configuracion :is(.ajuste-subtitulo, .muted, .form-hint, .eg-mosaico-desc) { color: var(--text-secondary) !important; opacity: 1; }
+/* Chat: la opción activa usa un tinte del color de la paleta con texto normal (se lee con cualquier paleta, también amarillo, verde o blanco) */
+html[data-estilo-grafico="chat"] #seccion-configuracion :is(.pill-item, .eg-chip).active {
+  background: color-mix(in srgb, var(--accent-1) 30%, var(--bg-canvas)) !important; color: var(--text-primary) !important;
+  box-shadow: inset 0 0 0 1.5px var(--accent-1) !important;
+}
+/* Barra de enlaces: también cuando el panel se contrae a columna angosta */
+html[data-eg-enlaces="barra"] body[data-enlaces-lateral="riel"] .columna-derecha { top: 0; height: 100vh; height: 100dvh; margin: 0; width: 68px; align-self: flex-start; background: var(--bg-card); border-left: 1px solid var(--border-glass); }
+html[data-eg-enlaces="barra"] body[data-enlaces-lateral="riel"] .enlaces-lateral.glass-panel { background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding-block: 20px; }
+/* Celular: áreas táctiles de al menos 34 px en las opciones */
+@media (max-width: 600px) { #seccion-configuracion .pill-group .pill-item { min-height: 34px; } }
+
+/* ===== v3.30.29 — cada diseño dibuja a su manera los controles de Personalizar ===== */
+/* plano: interruptores Apariencia y Tamaño de letra */
+html[data-estilo-grafico="plano"] #seccion-configuracion .eg-modo-switch, html[data-estilo-grafico="plano"] #seccion-configuracion .eg-modo-switch:has(.eg-modo-btn.active), html[data-estilo-grafico="plano"] #seccion-configuracion .eg-tam-switch { background: none !important; box-shadow: inset 0 -1px 0 var(--border-glass) !important; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .eg-modo-switch::after { display: none; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .eg-modo-switch::before, html[data-estilo-grafico="plano"] #seccion-configuracion .eg-modo-switch:has(.eg-modo-btn.active)::before, html[data-estilo-grafico="plano"] #seccion-configuracion .eg-tam-switch::before { top: auto; height: 3px; bottom: 2px; background: var(--accent-1) !important; box-shadow: none !important; border-radius: 0 !important; }
+html[data-estilo-grafico="plano"] #seccion-configuracion .eg-tam-btn.active { color: var(--text-primary); }
+/* gaceta: interruptores Apariencia y Tamaño de letra */
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .eg-modo-switch, html[data-estilo-grafico="gaceta"] #seccion-configuracion .eg-modo-switch:has(.eg-modo-btn.active), html[data-estilo-grafico="gaceta"] #seccion-configuracion .eg-tam-switch { background: var(--bg-card) !important; box-shadow: inset 0 0 0 2px var(--text-primary) !important; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .eg-modo-switch::after { display: none; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .eg-modo-switch::before, html[data-estilo-grafico="gaceta"] #seccion-configuracion .eg-modo-switch:has(.eg-modo-btn.active)::before, html[data-estilo-grafico="gaceta"] #seccion-configuracion .eg-tam-switch::before { background: var(--text-primary) !important; box-shadow: none !important; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .eg-tam-btn.active { color: var(--bg-canvas); }
+/* bloques: interruptores Apariencia y Tamaño de letra */
+html[data-estilo-grafico="bloques"] #seccion-configuracion .eg-modo-switch, html[data-estilo-grafico="bloques"] #seccion-configuracion .eg-modo-switch:has(.eg-modo-btn.active), html[data-estilo-grafico="bloques"] #seccion-configuracion .eg-tam-switch { background: color-mix(in srgb, var(--text-primary) 12%, transparent) !important; box-shadow: none !important; }
+html[data-estilo-grafico="bloques"] #seccion-configuracion .eg-modo-switch::after { display: none; }
+html[data-estilo-grafico="bloques"] #seccion-configuracion .eg-modo-switch::before, html[data-estilo-grafico="bloques"] #seccion-configuracion .eg-modo-switch:has(.eg-modo-btn.active)::before, html[data-estilo-grafico="bloques"] #seccion-configuracion .eg-tam-switch::before { background: var(--text-primary) !important; box-shadow: none !important; }
+html[data-estilo-grafico="bloques"] #seccion-configuracion .eg-tam-btn.active { color: var(--bg-canvas); }
+/* orbita: interruptores Apariencia y Tamaño de letra */
+html[data-estilo-grafico="orbita"] #seccion-configuracion .eg-modo-switch, html[data-estilo-grafico="orbita"] #seccion-configuracion .eg-modo-switch:has(.eg-modo-btn.active), html[data-estilo-grafico="orbita"] #seccion-configuracion .eg-tam-switch { background: none !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 28%, transparent) !important; }
+html[data-estilo-grafico="orbita"] #seccion-configuracion .eg-modo-switch::after { display: none; }
+html[data-estilo-grafico="orbita"] #seccion-configuracion .eg-modo-switch::before, html[data-estilo-grafico="orbita"] #seccion-configuracion .eg-modo-switch:has(.eg-modo-btn.active)::before, html[data-estilo-grafico="orbita"] #seccion-configuracion .eg-tam-switch::before { background: color-mix(in srgb, var(--accent-1) 28%, transparent) !important; box-shadow: inset 0 0 0 1.5px var(--accent-1) !important; }
+html[data-estilo-grafico="orbita"] #seccion-configuracion .eg-tam-btn.active { color: var(--text-primary); }
+/* video: interruptores Apariencia y Tamaño de letra */
+html[data-estilo-grafico="video"] #seccion-configuracion .eg-modo-switch, html[data-estilo-grafico="video"] #seccion-configuracion .eg-modo-switch:has(.eg-modo-btn.active), html[data-estilo-grafico="video"] #seccion-configuracion .eg-tam-switch { background: var(--vd-fill) !important; box-shadow: none !important; }
+html[data-estilo-grafico="video"] #seccion-configuracion .eg-modo-switch::after { display: none; }
+html[data-estilo-grafico="video"] #seccion-configuracion .eg-modo-switch::before, html[data-estilo-grafico="video"] #seccion-configuracion .eg-modo-switch:has(.eg-modo-btn.active)::before, html[data-estilo-grafico="video"] #seccion-configuracion .eg-tam-switch::before { background: var(--text-primary) !important; box-shadow: none !important; }
+html[data-estilo-grafico="video"] #seccion-configuracion .eg-tam-btn.active { color: var(--bg-canvas); }
+/* chat: interruptores Apariencia y Tamaño de letra */
+html[data-estilo-grafico="chat"] #seccion-configuracion .eg-modo-switch, html[data-estilo-grafico="chat"] #seccion-configuracion .eg-modo-switch:has(.eg-modo-btn.active), html[data-estilo-grafico="chat"] #seccion-configuracion .eg-tam-switch { background: var(--ch-fill) !important; box-shadow: none !important; }
+html[data-estilo-grafico="chat"] #seccion-configuracion .eg-modo-switch::after { display: none; }
+html[data-estilo-grafico="chat"] #seccion-configuracion .eg-modo-switch::before, html[data-estilo-grafico="chat"] #seccion-configuracion .eg-modo-switch:has(.eg-modo-btn.active)::before, html[data-estilo-grafico="chat"] #seccion-configuracion .eg-tam-switch::before { background: color-mix(in srgb, var(--accent-1) 30%, var(--bg-canvas)) !important; box-shadow: inset 0 0 0 1.5px var(--accent-1) !important; }
+html[data-estilo-grafico="chat"] #seccion-configuracion .eg-tam-btn.active { color: var(--text-primary); }
+/* Letras: cada diseño marca la elegida a su manera (Tarjetas, Plano y Órbita usan la línea de siempre) */
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .eg-letra { border: 1.5px solid var(--border-glass) !important; background: var(--bg-card) !important; border-radius: var(--eg-rb) !important; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .eg-letra:hover { border: 1.5px solid var(--border-glass) !important; filter: brightness(1.08) !important; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .eg-letra.active { background: var(--text-primary) !important; color: var(--bg-canvas) !important; box-shadow: none !important; }
+html[data-estilo-grafico="gaceta"] #seccion-configuracion .eg-letra.active :is(b, span) { color: inherit !important; }
+html[data-estilo-grafico="bloques"] #seccion-configuracion .eg-letra { border: 0 !important; background: color-mix(in srgb, var(--text-primary) 10%, transparent) !important; border-radius: var(--eg-rb) !important; }
+html[data-estilo-grafico="bloques"] #seccion-configuracion .eg-letra:hover { border: 0 !important; filter: brightness(1.08) !important; }
+html[data-estilo-grafico="bloques"] #seccion-configuracion .eg-letra.active { background: var(--text-primary) !important; color: var(--bg-canvas) !important; box-shadow: none !important; }
+html[data-estilo-grafico="bloques"] #seccion-configuracion .eg-letra.active :is(b, span) { color: inherit !important; }
+html[data-estilo-grafico="video"] #seccion-configuracion .eg-letra { border: 0 !important; background: var(--vd-fill) !important; border-radius: var(--eg-rb) !important; }
+html[data-estilo-grafico="video"] #seccion-configuracion .eg-letra:hover { border: 0 !important; filter: brightness(1.08) !important; }
+html[data-estilo-grafico="video"] #seccion-configuracion .eg-letra.active { background: var(--text-primary) !important; color: var(--bg-canvas) !important; box-shadow: none !important; }
+html[data-estilo-grafico="video"] #seccion-configuracion .eg-letra.active :is(b, span) { color: inherit !important; }
+html[data-estilo-grafico="chat"] #seccion-configuracion .eg-letra { border: 1px solid var(--ch-linea) !important; background: none !important; border-radius: var(--eg-rb) !important; }
+html[data-estilo-grafico="chat"] #seccion-configuracion .eg-letra:hover { border: 1px solid var(--ch-linea) !important; filter: brightness(1.08) !important; }
+html[data-estilo-grafico="chat"] #seccion-configuracion .eg-letra.active { background: color-mix(in srgb, var(--accent-1) 28%, var(--bg-canvas)) !important; box-shadow: inset 0 0 0 1.5px var(--accent-1) !important; }
+html[data-estilo-grafico="chat"] #seccion-configuracion .eg-letra.active :is(b, span) { color: inherit !important; }
+
+/* Menú lateral: en los diseños donde la sección activa NO va rellena de color, su icono usa el color del texto
+   (antes quedaba blanco sobre fondo claro y desaparecía en modo claro). */
+html:is([data-estilo-grafico="plano"], [data-estilo-grafico="gaceta"], [data-estilo-grafico="video"], [data-estilo-grafico="chat"]) #app-sidebar .btn-nav.btn-primary { --nav-c1: var(--text-primary); --nav-c2: var(--text-primary); }
