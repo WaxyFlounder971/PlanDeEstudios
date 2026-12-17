@@ -351,6 +351,7 @@ function construirCuadriculaConteos(eventos) {
     tarjeta.style.cssText = `flex:1 1 calc(33.333% - 10px); max-width:calc(33.333% - 7px); min-width:92px; box-sizing:border-box; padding:12px 8px; display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; border-top:3px solid ${color};`;
     const numero = document.createElement("span");
     numero.style.cssText = `font-size:1.5rem; font-weight:700; line-height:1.1; color:${color};`;
+    numero.style.setProperty("--tipo-color", color); // enganche para css/disenos-base.css (cifra con contraste suficiente en modo claro)
     numero.textContent = String(cantidad);
     const nombre = document.createElement("span");
     nombre.className = "muted";

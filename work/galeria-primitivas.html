@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es" data-mode="dark" data-palette="azul" data-estilo-grafico="tarjetas" data-eg-esquinas="estilo" data-eg-densidad="comoda" data-eg-tipo="estilo" data-text-size="mediano">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galería de primitivas (Sprint 2 · Fase 0)</title>
+<!-- Herramienta de desarrollo: NO forma parte de la app. Abrir con el servidor local: /work/galeria-primitivas.html?d=plano&m=light&p=verde -->
+<link rel="stylesheet" href="../css/design-system.css">
+<link rel="stylesheet" href="../css/estilos-graficos.css">
+<link rel="stylesheet" href="../css/disenos-base.css">
+<style>
+  body { padding: 20px; background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-body); }
+  .gal { display: grid; gap: var(--eg-sec); max-width: 760px; margin: 0 auto; }
+  .gal h4 { margin: 0 0 6px; font: 600 .72rem/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); }
+  .fila { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--eg-gap); }
+</style>
+</head>
+<body>
+<div class="gal">
+  <div>
+    <h4>Encabezado de sección · estadística</h4>
+    <div class="dp-sf">
+      <h3 class="dp-hd">Resumen de la semana</h3>
+      <div class="fila" style="margin-top:12px"><span class="dp-st">12,5 h</span><span class="dp-ch">Esta semana</span><span class="dp-ch on">Meta cumplida</span></div>
+    </div>
+  </div>
+  <div>
+    <h4>Filas de lista (superficie anidada)</h4>
+    <div class="dp-sf" style="display:grid;gap:var(--eg-gap)">
+      <div class="dp-rw">Cálculo II — Parcial 2 · jueves 10:00</div>
+      <div class="dp-rw">Macroeconomía — Entrega del ensayo</div>
+    </div>
+  </div>
+  <div class="dos">
+    <div><h4>Segmentado / pestañas</h4>
+      <div class="dp-tb"><button class="on">Semana</button><button>Mes</button><button>Todo</button></div></div>
+    <div><h4>Progreso</h4>
+      <div class="dp-br"><i style="width:64%"></i></div><div class="dp-br" style="margin-top:10px"><i style="width:22%"></i></div></div>
+  </div>
+  <div class="dos">
+    <div><h4>Campo</h4><input class="dp-fd" placeholder="Buscar materia…" aria-label="Buscar"></div>
+    <div><h4>Botones</h4><div class="fila"><button class="dp-b dp-b--p">Guardar</button><button class="dp-b">Cancelar</button><button class="dp-b dp-b--d">Omitir</button></div></div>
+  </div>
+  <div class="dos">
+    <div><h4>Estado vacío</h4><div class="dp-em">Aún no hay tareas</div></div>
+    <div><h4>Ventana</h4><div class="dp-md"><strong>Eliminar nota</strong><p style="margin:6px 0 0;color:var(--text-secondary)">Esta acción no se puede deshacer.</p></div></div>
+  </div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search), h = document.documentElement.dataset;
+  if (q.get('d')) h.estiloGrafico = q.get('d'); if (q.get('m')) h.mode = q.get('m'); if (q.get('p')) h.palette = q.get('p');
+  if (q.get('e')) h.egEsquinas = q.get('e'); if (q.get('n')) h.egDensidad = q.get('n');
+</script>
+</body>
+</html>

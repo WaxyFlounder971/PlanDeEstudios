@@ -61,3 +61,5 @@
 - **Relectura de entidad viva:** antes de mutar algo que vino de un closure (ej. abierto en un modal), se vuelve a buscar por id en `estado.datos` — un sondeo remoto puede haber reemplazado el objeto mientras tanto.
 
 **Archivos documentados en este bloque: 5/5** (agenda.js, agenda-utils.js, agenda-clases.js, agenda-modal.js, agenda-calendario.js) — ninguno quedó afuera.
+- v3.30.31 · `agenda.js` · `aplicarColorEtiquetaBadgeAgenda` también deja el color en la variable CSS `--badge-color` (solo estilo; sin cambio de comportamiento).
+- v3.30.32 · Sprint 2 · Fase 2 · sin cambios de JavaScript (solo CSS; los enganches `--badge-color`, `--tipo-agenda-color` y `--tag-agenda-color` se usan desde `disenos-base.css`).

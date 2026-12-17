@@ -1167,96 +1167,8 @@ html[data-eg-esquinas="rectas"] { --eg-r: 0px; }
 html[data-eg-esquinas="suaves"] { --eg-r: 10px; }
 html[data-eg-esquinas="redondas"] { --eg-r: 999px; }
 html { --eg-rb: min(var(--eg-r), 22px); }
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) button:not(.ajuste-seccion-cabecera):not(.eg-mosaico):not(.eg-letra):not(.btn-topbar-icono):not([class*="avatar"]):not(.eg-look-borrar),
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .btn,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]),
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) select,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .badge,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .pill-group,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .pill-item,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .select-custom-boton,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .eg-modo-switch,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .eg-tam-switch,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .eg-chip,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .btn-nav,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .app-sidebar a,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) #indicador-sync,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) #btn-logout,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) #grid-paletas > :not(.ppz-acciones-paleta),
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion button:not(.ajuste-seccion-cabecera):not(.eg-mosaico):not(.eg-letra):not(.btn-topbar-icono):not([class*="avatar"]):not(.eg-look-borrar),
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .btn,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]),
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion select,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .badge,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .pill-group,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .pill-item,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .select-custom-boton,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .eg-modo-switch,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .eg-tam-switch,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .eg-chip,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .btn-nav,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .app-sidebar a,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion #indicador-sync,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion #btn-logout,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion #grid-paletas > :not(.ppz-acciones-paleta),
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar button:not(.ajuste-seccion-cabecera):not(.eg-mosaico):not(.eg-letra):not(.btn-topbar-icono):not([class*="avatar"]):not(.eg-look-borrar),
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .btn,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]),
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar select,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .badge,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .pill-group,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .pill-item,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .select-custom-boton,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .eg-modo-switch,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .eg-tam-switch,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .eg-chip,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .btn-nav,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .app-sidebar a,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar #indicador-sync,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar #btn-logout,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar #grid-paletas > :not(.ppz-acciones-paleta) { border-radius: var(--eg-r) !important; }
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .eg-modo-thumb,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .pill-switch-thumb,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .eg-modo-switch::before,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .eg-tam-switch::before,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .eg-modo-thumb,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .pill-switch-thumb,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .eg-modo-switch::before,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .eg-tam-switch::before,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .eg-modo-thumb,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .pill-switch-thumb,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .eg-modo-switch::before,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .eg-tam-switch::before { border-radius: var(--eg-r) !important; }
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .glass-panel,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .glass-card,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) textarea,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .eg-mosaico,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .eg-maq,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .ajuste-seccion,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .ajuste-seccion-cabecera,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .fila-nav,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .fila-nav-orden,
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) .ajuste-icono-vista,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .glass-panel,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .glass-card,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion textarea,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .eg-mosaico,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .eg-maq,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .ajuste-seccion,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .ajuste-seccion-cabecera,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .fila-nav,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .fila-nav-orden,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] #seccion-configuracion .ajuste-icono-vista,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .glass-panel,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .glass-card,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar textarea,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .eg-mosaico,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .eg-maq,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .ajuste-seccion,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .ajuste-seccion-cabecera,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .fila-nav,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .fila-nav-orden,
-html[data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"] .app-sidebar .ajuste-icono-vista { border-radius: var(--eg-rb) !important; }
+/* v3.30.30 (Sprint 2 · Fase 0): las listas de selectores de controles, piezas deslizantes y cajas pasaron a css/disenos-base.css
+   (sección 2 «RADIOS»), como UNA regla compacta que vale para toda la app y para Tarjetas. */
 html[data-eg-esquinas="rectas"] #seccion-configuracion .eg-letra { border-radius: 0 !important; }
 
 /* ---- Ancho del contenido en computador ---- */
@@ -1272,8 +1184,7 @@ html[data-estilo-grafico="chat"] #seccion-configuracion .pill-item:not(.active) 
 #seccion-configuracion .pill-item { overflow: visible; text-overflow: clip; }
 @media (max-width: 600px) { #seccion-configuracion .pill-group .pill-item { padding-inline: 8px; } }
 
-/* Cajas propias de cada pantalla: siguen la misma medida de esquina */
-html:not([data-estilo-grafico="tarjetas"][data-eg-esquinas="estilo"]) :is(.app-encabezado, .agenda-item, .resumen-estudio-materia) { border-radius: var(--eg-rb) !important; }
+/* Cajas propias de cada pantalla: ahora en css/disenos-secciones.css */
 
 /* El editor de paleta sigue la misma medida de esquina que el resto */
 html .ppz-overlay :is(.ppz-tono, .ppz-swatch-base) { border-radius: var(--eg-r) !important; }

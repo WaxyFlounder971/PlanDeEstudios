@@ -84,3 +84,6 @@ Exporta:
 - v3.30.23 · `estilo-grafico.js`: dos diseños nuevos, `video` y `chat` (7 en total).
 - v3.30.24 · `estilo-grafico.js`: ajuste `eg_ancho` (normal | amplio | completo) → `data-eg-ancho`.
 - v3.30.28 · `config-ajustes.js`: el cuadro «Mi paleta» también informa `aria-pressed`.
+- v3.30.30 · Sprint 2 · Fase 0 · sin cambios de JavaScript (solo CSS y archivos de trabajo).
+- v3.30.31 · Sprint 2 · Fase 1 · `resumen.js`: la cifra de cada tarjeta de conteo deja su color en `--tipo-color` (solo estilo). `agenda.js`: ver MAPA_FUNCIONES-agenda.md.
+- v3.30.32 · Sprint 2 · Fase 2 · sin cambios de JavaScript (solo CSS).

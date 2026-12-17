@@ -1012,6 +1012,7 @@ function aplicarColorEtiquetaBadgeAgenda(elemento, color) {
   if (!elemento || !/^#[0-9a-f]{6}$/i.test(color || "")) return;
   elemento.style.borderColor = color;
   elemento.style.color = color;
+  elemento.style.setProperty("--badge-color", color); // enganche para css/disenos-base.css (texto con contraste ≥ 4,5:1)
   elemento.style.background = `color-mix(in srgb, ${color} 15%, transparent)`;
 }
 

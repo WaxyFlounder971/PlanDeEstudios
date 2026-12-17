@@ -1450,3 +1450,4 @@ Exporta `procesarCompartidos()`, `compartirNotaFuera(texto, titulo)` y `capturar
 
 
 
+- v3.30.31 · `js/resumen/resumen.js`: tarjetas de conteo con variable CSS `--tipo-color` (solo estilo, Sprint 2 · Fase 1).

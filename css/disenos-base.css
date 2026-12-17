@@ -1,0 +1,314 @@
+/* =========================================================================
+   DISEÑOS — BASE (Sprint 2 · Fase 0)
+   -------------------------------------------------------------------------
+   Se carga DESPUÉS de estilos-graficos.css y ANTES de disenos-secciones.css.
+   Define lo común a TODA la app y a los 7 diseños:
+
+   1. ESCALAS (variables en <html>): esquinas, alturas, iconos, tipografía y
+      espaciado derivado de la densidad (data-eg-densidad).
+   2. RADIOS: una sola regla para controles (--eg-r), cajas (--eg-rb),
+      cajas dentro de cajas (--eg-ri), avatares y piezas «pegadas».
+   3. ÁREA TÁCTIL: --eg-touch (30 px en computador, 34 px en celular).
+   4. PRIMITIVAS por diseño (variables --dp-*) y sus clases .dp-*:
+      superficie, encabezado, fila, chip, segmentado, estadística, barra,
+      estado vacío, ventana, campo y botón (principal / secundario / discreto).
+
+   Cómo se usa en cada pantalla (disenos-secciones.css):
+   «cada componente de la pantalla toma sus valores de una primitiva», es
+   decir, background: var(--dp-rw-bg) y no un color escrito a mano.
+   Tarjetas conserva su identidad: sus --dp-* valen lo mismo que el aspecto
+   de siempre; solo cambian las incoherencias de esquinas y tamaños.
+
+   Reglas: sin listas gigantes repetidas; !important solo en los radios
+   (para vencer reglas heredadas de design-system.css); sin animaciones.
+   ========================================================================= */
+
+/* ===== 1. ESCALAS ======================================================= */
+html {
+  /* Esquinas. --eg-r y --eg-rb las define estilos-graficos.css por diseño/esquinas. */
+  --eg-ri: max(0px, calc(var(--eg-rb) - 8px));    /* caja dentro de caja: radio exterior − 8 px (en Tarjetas 22 → 14). Con el relleno completo (24) saldría 0 y las filas perderían su forma. */
+  --eg-ra: 50%;                                    /* avatar: círculo (cuadrado con esquinas «Rectas») */
+  /* Alturas de control (escritorio). El celular sube a --eg-touch. */
+  --eg-h-1: 32px; --eg-h-2: 40px; --eg-h-3: 48px;
+  --eg-touch: 30px;
+  /* Iconos: solo estos cuatro tamaños */
+  --eg-ico-1: 16px; --eg-ico-2: 20px; --eg-ico-3: 24px; --eg-ico-4: 32px;
+  /* Tipografía: pasos fijos (se multiplican por el tamaño de letra elegido, que ya escala el html) */
+  --eg-fs-1: .78rem; --eg-fs-2: .875rem; --eg-fs-3: 1rem; --eg-fs-4: 1.25rem; --eg-fs-5: 1.6rem;
+  /* Espaciado: --eg-k es el multiplicador de la densidad (Normal = 1 = lo de siempre).
+     Las pantallas escriben calc(Npx * var(--eg-k)) para que Tarjetas no cambie en Normal. */
+  --eg-k: 1;
+  --eg-pad-box: calc(24px * var(--eg-k));   /* relleno de una caja */
+  --eg-pad-row: calc(8px * var(--eg-k));    /* relleno vertical de una fila (el horizontal suma 3 px) */
+  --eg-gap: calc(14px * var(--eg-k));       /* separación entre elementos de una caja */
+  --eg-sec: calc(14px * var(--eg-k));       /* separación entre cajas */
+}
+@media (max-width: 600px) { html { --eg-touch: 34px; --eg-pad-box: calc(18px * var(--eg-k)); } }
+html[data-eg-esquinas="rectas"] { --eg-ra: 0; }
+/* Densidad: cinco pasos */
+html[data-eg-densidad="muy-compacta"] { --eg-k: .5; }
+html[data-eg-densidad="compacta"]     { --eg-k: .75; }
+html[data-eg-densidad="amplia"]       { --eg-k: 1.3; }
+html[data-eg-densidad="muy-amplia"]   { --eg-k: 1.6; }
+
+/* ===== 2. RADIOS ========================================================
+   Controles → --eg-r (el navegador los limita solos a la mitad de su alto).
+   Cajas de primer nivel → --eg-rb. Cajas dentro de cajas → --eg-ri
+   (la variable --_rin la pone cada caja a sus hijos y se hereda hacia abajo).
+   Una pieza «pegada» a su caja (pie, cuerpo, barra) hereda el radio o es 0. */
+
+/* 2.1 Controles */
+html :is(button, .btn, .badge, .pill-group, .nt-seg, .nt-vista, .pill-item, .select-custom-boton, .eg-modo-switch, .eg-tam-switch, .eg-chip, .btn-nav, .btn-icono-fantasma, select, .app-sidebar a, .dp-ch, .dp-tb, .dp-tb > *, .dp-fd, .dp-b, input:not([type="range"], [type="checkbox"], [type="radio"], [type="color"], [type="file"], [type="hidden"])):not(.ajuste-seccion-cabecera, .eg-mosaico, .eg-letra, .btn-topbar-icono, [class*="avatar"], .eg-look-borrar, .dp-caja, .resumen-meta-mini, .agenda-estudio-hoy-card, .te-pestana-final-materias, .agenda-cal-celda) { border-radius: var(--eg-r) !important; }
+/* (los cuatro últimos son botones con forma de caja o de celda: su esquina la da la regla de cajas de disenos-secciones.css) */
+html :is(#indicador-sync, #btn-logout) { border-radius: var(--eg-r) !important; }
+html #grid-paletas > :not(.ppz-acciones-paleta) { border-radius: var(--eg-r) !important; }
+/* Control dentro de un segmentado: radio exterior − relleno (4 px) */
+html :is(.pill-group, .dp-tb, .nt-seg, .nt-vista) > :is(.pill-item, button):not(.eg-mosaico, .btn-topbar-icono) { border-radius: max(0px, calc(var(--eg-r) - 4px)) !important; }
+/* Piezas deslizantes de los interruptores */
+html :is(.eg-modo-thumb, .pill-switch-thumb, .eg-modo-switch::before, .eg-tam-switch::before) { border-radius: max(0px, calc(var(--eg-r) - 4px)) !important; }
+
+/* 2.2 Cajas (las de cada pantalla se suman en disenos-secciones.css con la misma pareja de reglas) */
+html :is(.glass-card, .glass-panel, .app-encabezado, textarea, .eg-mosaico, .eg-maq, .ajuste-seccion, .fila-nav, .fila-nav-orden, .ajuste-icono-vista, .modal-card, .dp-sf, .dp-rw, .dp-em, .dp-md) { border-radius: var(--_rin, var(--eg-rb)) !important; }
+html :is(.glass-card, .glass-panel, .app-encabezado, textarea, .eg-mosaico, .eg-maq, .ajuste-seccion, .fila-nav, .fila-nav-orden, .ajuste-icono-vista, .modal-card, .dp-sf, .dp-rw, .dp-em, .dp-md) > * { --_rin: var(--eg-ri); }
+/* Ventanas y hojas flotantes: siempre cajas de primer nivel */
+html :is(.modal-card, .dp-md) { --_rin: var(--eg-rb); }
+/* La cabecera de un desplegable va pegada a su caja: misma esquina */
+html .ajuste-seccion-cabecera { border-radius: inherit !important; }
+
+/* 2.3 Avatares, fotos de perfil: círculo (cuadrado en «Rectas») */
+html :is([class*="avatar"]:not(.eg-maq-avatar), [class*="avatar"]:not(.eg-maq-avatar) > img, [class*="perfil-foto"], [class*="perfil-foto"] > img) { border-radius: var(--eg-ra) !important; }
+
+/* 2.4 Piezas pegadas a su caja: sin esquina propia (a propósito) */
+html :is(.materia-cuerpo, .nota-card-foot, .horario-barra-expandir, .te-pestanas-finales-materias, .horario-col-dia) { border-radius: 0 !important; }
+
+/* ===== 3. ÁREA TÁCTIL ====================================================
+   Elementos visualmente chicos que se tocan: la zona sensible crece con un
+   pseudo-elemento invisible, sin mover nada. Cada pantalla suma los suyos. */
+.eg-toque, html :is(.agenda-filtro-estado-btn, button.badge, .btn-discreto, .btn-icono-fantasma, .disponible-cifra, .flecha-plan, .nota-icon-action, .notas-color, .nota-expand) { position: relative; }
+.eg-toque::after, html :is(.agenda-filtro-estado-btn, button.badge, .btn-discreto, .btn-icono-fantasma, .disponible-cifra, .flecha-plan, .nota-icon-action, .notas-color, .nota-expand)::after { content: ""; position: absolute; inset: -8px; }
+/* (la lista de arriba son los botones que medían menos de 30 px de alto en Tarjetas; la cabecera de los desplegables de Configuración queda para la Fase 12) */
+
+/* Botones .btn chicos (los que llevan relleno reducido en línea): al menos el tamaño táctil; los normales ya lo superan */
+html .btn { min-height: var(--eg-touch); }
+/* Ventanas: las columnas de una fila con campos pueden encogerse (fecha y hora no se salen con letra enorme en celular) */
+html .modal-card .row > [style*="flex:1"], html .modal-card .row > [style*="flex: 1"] { min-width: 0; }
+html .modal-card :is(input[type="date"], input[type="time"], input[type="datetime-local"]) { min-width: 0; max-width: 100%; }
+/* Opciones de los selectores segmentados en celular: toque de al menos 34 px en toda la app */
+@media (max-width: 600px) { html .pill-group .pill-item { min-height: var(--eg-touch); } }
+
+/* ===== 3b. ETIQUETAS DE TIPO (contraste) ==================================
+   El texto de la etiqueta usa el color del evento tal cual (3,9:1 sobre el fondo). agenda.js ahora
+   deja ese color en --badge-color; el texto se mezcla con el color de texto del tema (≥ 4,5:1 en claro y oscuro). */
+html .agenda-badge-tipo[style*="--badge-color"] { color: color-mix(in srgb, var(--badge-color) 40%, var(--text-primary)) !important; }
+
+/* Chips de filtro de Agenda: agenda.js ya deja el color en --tipo-agenda-color; el texto se acerca al del tema (≥ 4,5:1) */
+html .agenda-filtro-estado-btn.active[style*="--tipo-agenda-color"] { color: color-mix(in srgb, var(--tipo-agenda-color) 45%, var(--text-primary)) !important; }
+html .agenda-filtro-estado-trigger.active { color: color-mix(in srgb, var(--accent-2) 45%, var(--text-primary)); }
+/* Opciones inactivas del segmentado: usaban --text-muted (3,1:1 en modo claro) */
+html .pill-group .pill-item:not(.active) { color: color-mix(in srgb, var(--text-muted) 25%, var(--text-secondary)); }
+/* Botón discreto (p. ej. selector de ciclo): color de acento mezclado con el texto del tema (≥ 4,5:1 con paleta negra) */
+html .btn-discreto:not(.btn-discreto-peligro) { color: color-mix(in srgb, var(--accent-2) 55%, var(--text-primary)); }
+/* Pestañas de tipo en «Agregar a Agenda»: agenda-modal.js deja el color en --tag-agenda-color */
+html .agenda-select-tipos-fila .pill-item.active[style*="--tag-agenda-color"] { color: color-mix(in srgb, var(--tag-agenda-color) 45%, var(--text-primary)) !important; }
+/* Cifras de colores de Resumen (conteo por tipo): mismo criterio, el color del tipo se acerca al texto del tema */
+html .resumen-conteo-tarjeta [style*="--tipo-color"] { color: color-mix(in srgb, var(--tipo-color) 55%, var(--text-primary)) !important; }
+/* Texto atenuado (.muted): --text-muted mide 3,1–4,6:1 según paleta y modo; se acerca a --text-secondary hasta pasar 4,5:1 */
+html :is(.muted, .form-label) { color: color-mix(in srgb, var(--text-muted) 25%, var(--text-secondary)); }
+html[data-mode="light"] :is(.muted, .form-label) { color: color-mix(in srgb, var(--text-muted) 15%, var(--text-secondary)); }
+
+/* ===== 5. COMPONENTES COMUNES (todos los diseños menos Tarjetas) =========
+   Segmentado, botones, campo, etiqueta y ventana toman sus valores de las primitivas en toda la app
+   (pantallas y ventanas). Configuración tiene reglas propias más específicas y no se toca aquí.
+   Tarjetas no entra: conserva el aspecto de design-system.css. */
+html { --_b-bw: 1px; }
+html[data-estilo-grafico="plano"], html[data-estilo-grafico="gaceta"] { --_b-fill: 0%; --_b-line: 70%; }
+html:is([data-estilo-grafico="orbita"], [data-estilo-grafico="video"], [data-estilo-grafico="chat"]) { --_b-fill: 15%; --_b-line: 0%; --_b-bw: 0px; }
+html[data-estilo-grafico="bloques"] { --_b-fill: 26%; --_b-line: 0%; --_b-bw: 0px; }
+
+/* 5.1 Segmentado (.pill-group): pista, opción activa y pieza deslizante */
+html:not([data-estilo-grafico="tarjetas"]) :is(.app-contenido, .modal-overlay) .pill-group { background: var(--dp-tb-bg); border: var(--dp-tb-bd); }
+html:not([data-estilo-grafico="tarjetas"]) :is(.app-contenido, .modal-overlay) .pill-group .pill-item { color: var(--dp-tb-fg); }
+html:not([data-estilo-grafico="tarjetas"]) :is(.app-contenido, .modal-overlay) .pill-group .pill-item.active { background: var(--dp-tb-on-bg); color: var(--dp-tb-on-fg); box-shadow: none; }
+html:not([data-estilo-grafico="tarjetas"]) :is(.app-contenido, .modal-overlay) .pill-switch-binario .pill-item.active { background: none; }
+html:not([data-estilo-grafico="tarjetas"]) :is(.app-contenido, .modal-overlay) .pill-switch-thumb { background: var(--dp-tb-on-bg); box-shadow: none; }
+
+/* 5.2 Botones: principal, secundario, discreto */
+html:not([data-estilo-grafico="tarjetas"]) :is(.app-contenido, .modal-overlay) .btn-primary { background: var(--dp-bp-bg); color: var(--dp-bp-fg); border: var(--dp-bp-bd); box-shadow: var(--dp-bp-sh); }
+html:not([data-estilo-grafico="tarjetas"]) :is(.app-contenido, .modal-overlay) .btn-primary:hover { box-shadow: var(--dp-bp-sh); filter: brightness(.9); }
+html:not([data-estilo-grafico="tarjetas"]) :is(.app-contenido, .modal-overlay) .btn-secondary { background: var(--dp-bs-bg); color: var(--dp-bs-fg); border: var(--dp-bs-bd); }
+html:not([data-estilo-grafico="tarjetas"]) :is(.app-contenido, .modal-overlay) .btn-secondary:hover { background: var(--dp-f2); }
+html:not([data-estilo-grafico="tarjetas"]) :is(.app-contenido, .modal-overlay) .btn-discreto:not(.btn-discreto-peligro) { color: var(--dp-bd-fg); }
+html:not([data-estilo-grafico="tarjetas"]) :is(.app-contenido, .modal-overlay) .btn-discreto:hover { background: var(--dp-f1); color: var(--text-primary); }
+
+/* 5.3 Campo de texto: fondo y borde por diseño; foco visible con anillo (no solo color de borde) */
+html:not([data-estilo-grafico="tarjetas"]) :is(.app-contenido, .modal-overlay) :is(.form-input, .form-select, .form-textarea) { background: var(--dp-fd-bg); border: var(--dp-fd-bd); }
+html:not([data-estilo-grafico="tarjetas"]) :is(.app-contenido, .modal-overlay) :is(.form-input, .form-select, .form-textarea):focus { border-color: var(--dp-fd-bd-f); box-shadow: none; outline: 2px solid var(--dp-ring); outline-offset: 1px; }
+
+/* 5.4 Etiqueta (.badge): conserva su color de significado; cambia relleno y borde */
+html:not([data-estilo-grafico="tarjetas"]) :is(.app-contenido, .modal-overlay) .badge { background: color-mix(in srgb, currentColor var(--_b-fill), transparent); border: var(--_b-bw) solid color-mix(in srgb, currentColor var(--_b-line), transparent); }
+html[data-estilo-grafico="bloques"] :is(.app-contenido, .modal-overlay) .badge { font-weight: 700; }
+
+/* 5.5 Ventana (.modal-card) */
+html:not([data-estilo-grafico="tarjetas"]) .modal-overlay { background: var(--dp-md-scrim); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html:not([data-estilo-grafico="tarjetas"]) .modal-overlay .modal-card { background: var(--dp-md-bg); border: var(--dp-md-bd); box-shadow: var(--dp-md-sh); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html:not([data-estilo-grafico="tarjetas"]) .modal-overlay .modal-card :is(h1, h2, h3) { font-family: var(--dp-hd-fam); font-weight: var(--dp-hd-fw); letter-spacing: var(--dp-hd-ls); }
+html:not([data-estilo-grafico="tarjetas"]) .modal-overlay .modal-card .glass-panel { background: var(--dp-rw-bg); border: var(--dp-rw-bd); box-shadow: none; }
+
+/* ===== 4. PRIMITIVAS ====================================================
+   Tokens neutros (se mezclan con el texto y el color de la paleta, así
+   respetan los 13 colores, el color propio y los 3 modos). */
+html {
+  --dp-f1: color-mix(in srgb, var(--text-primary) 7%, transparent);    /* relleno suave */
+  --dp-f2: color-mix(in srgb, var(--text-primary) 13%, transparent);   /* relleno al pasar el cursor */
+  --dp-ln: color-mix(in srgb, var(--text-primary) 14%, transparent);   /* línea fina */
+  --dp-tint: color-mix(in srgb, var(--accent-1) 30%, var(--bg-canvas)); /* estado activo teñido (legible con cualquier paleta) */
+  --dp-ring: var(--text-primary);
+
+  /* TARJETAS — el aspecto de siempre */
+  --dp-sf-bg: var(--bg-card);       --dp-sf-bd: 1px solid var(--border-glass); --dp-sf-sh: var(--shadow-glass); --dp-sf-bl: blur(16px);
+  --dp-hd-fam: var(--font-display); --dp-hd-esc: 1; --dp-sf-px: var(--eg-pad-box); --dp-sf-py: var(--eg-pad-box); --dp-sec-ln: 0 solid transparent; --dp-hd-fs: var(--eg-fs-4); --dp-hd-fw: 700; --dp-hd-ls: 0; --dp-hd-bd: 0 solid transparent;
+  --dp-rw-bg: var(--bg-panel);      --dp-rw-bg-h: color-mix(in srgb, var(--accent-1) 6%, var(--bg-panel)); --dp-rw-bd: 1px solid var(--border-glass);
+  --dp-ch-bg: var(--accent-1-10);   --dp-ch-fg: var(--text-primary); --dp-ch-bd: 1px solid var(--accent-1-20);
+  --dp-ch-on-bg: var(--gradient-accent); --dp-ch-on-fg: var(--on-accent); --dp-ch-on-bd: 1px solid transparent;
+  --dp-tb-bg: var(--bg-panel);      --dp-tb-bd: 1px solid var(--border-glass); --dp-tb-fg: var(--text-secondary);
+  --dp-tb-on-bg: var(--gradient-accent); --dp-tb-on-fg: var(--on-accent);
+  --dp-st-fam: var(--font-display); --dp-st-fs: var(--eg-fs-5); --dp-st-fw: 700;
+  --dp-br-h: 8px;                   --dp-br-bg: var(--dp-f2); --dp-br-fill: var(--gradient-accent);
+  --dp-em-bg: transparent;          --dp-em-bd: 1.5px dashed var(--border-glass-fuerte, var(--border-glass));
+  --dp-md-bg: color-mix(in srgb, var(--bg-header-solido) 97%, transparent); --dp-md-bd: 1px solid var(--border-glass); --dp-md-sh: var(--shadow-glass); --dp-md-scrim: rgba(0,0,0,.72);
+  --dp-fd-bg: rgba(0,0,0,.22);      --dp-fd-bd: 1px solid var(--border-glass); --dp-fd-bd-f: var(--accent-1);
+  --dp-bp-bg: var(--gradient-accent); --dp-bp-fg: var(--on-accent); --dp-bp-bd: 0 solid transparent; --dp-bp-sh: var(--shadow-float);
+  --dp-bs-bg: var(--dp-f1);         --dp-bs-fg: var(--text-primary); --dp-bs-bd: 1px solid var(--border-glass);
+  --dp-bd-fg: var(--text-secondary);
+}
+/* PLANO — sin cajas ni rellenos: líneas finas, color plano, el activo se invierte */
+html[data-estilo-grafico="plano"] {
+  --dp-cell-ln: var(--pl-linea); --dp-ln: var(--pl-linea); --dp-sf-px: 0px; --dp-sf-py: calc(16px * var(--eg-k)); --dp-sec-ln: 1px solid var(--pl-linea);
+  --dp-sf-bg: transparent;  --dp-sf-bd: 0 solid transparent; --dp-sf-sh: none; --dp-sf-bl: none;
+  --dp-hd-fam: var(--font-body); --dp-hd-fs: var(--eg-fs-4); --dp-hd-fw: 700; --dp-hd-bd: 1px solid var(--dp-ln);
+  --dp-rw-bg: transparent;  --dp-rw-bg-h: var(--dp-f1); --dp-rw-bd: 0 solid transparent;
+  --dp-ch-bg: transparent;  --dp-ch-fg: var(--text-primary); --dp-ch-bd: 1px solid var(--dp-ln);
+  --dp-ch-on-bg: var(--text-primary); --dp-ch-on-fg: var(--bg-canvas); --dp-ch-on-bd: 1px solid var(--text-primary);
+  --dp-tb-bg: transparent;  --dp-tb-bd: 1px solid var(--dp-ln); --dp-tb-on-bg: var(--text-primary); --dp-tb-on-fg: var(--bg-canvas);
+  --dp-st-fam: var(--font-body); --dp-st-fs: var(--eg-fs-5); --dp-st-fw: 700;
+  --dp-br-h: 4px;           --dp-br-fill: var(--text-primary);
+  --dp-em-bd: 1px dashed var(--dp-ln);
+  --dp-md-bg: var(--bg-canvas); --dp-md-bd: 1px solid var(--text-primary); --dp-md-sh: none;
+  --dp-fd-bg: transparent;  --dp-fd-bd: 1px solid var(--dp-ln);
+  --dp-bp-bg: var(--text-primary); --dp-bp-fg: var(--bg-canvas); --dp-bp-sh: none;
+  --dp-bs-bg: transparent;  --dp-bs-bd: 1px solid var(--text-primary);
+}
+/* GACETA — editorial: bloques sólidos con borde fino, títulos firmes, el activo se invierte */
+html[data-estilo-grafico="gaceta"] {
+  --dp-cell-ln: var(--ed-border); --dp-ln: var(--ed-border);
+  --dp-sf-bg: var(--ed-surface); --dp-sf-bd: 1px solid var(--ed-border); --dp-sf-sh: var(--ed-sombra); --dp-sf-bl: none;
+  --dp-hd-fam: var(--ed-fuente-titulo); --dp-hd-fs: var(--eg-fs-4); --dp-hd-fw: 700; --dp-hd-ls: -.01em; --dp-hd-bd: 3px solid var(--accent-1);
+  --dp-rw-bg: var(--ed-surface-alt); --dp-rw-bg-h: var(--ed-soft); --dp-rw-bd: 0 solid transparent;
+  --dp-ch-bg: transparent;  --dp-ch-bd: 1px solid var(--text-primary);
+  --dp-ch-on-bg: var(--text-primary); --dp-ch-on-fg: var(--bg-canvas); --dp-ch-on-bd: 1px solid var(--text-primary);
+  --dp-tb-bg: transparent;  --dp-tb-bd: 1px solid var(--text-primary); --dp-tb-on-bg: var(--text-primary); --dp-tb-on-fg: var(--bg-canvas);
+  --dp-st-fam: var(--ed-fuente-titulo);
+  --dp-br-h: 6px;           --dp-br-fill: var(--accent-1);
+  --dp-em-bd: 1px dashed var(--text-secondary);
+  --dp-md-bg: var(--bg-canvas); --dp-md-bd: 1px solid var(--text-primary); --dp-md-sh: 6px 6px 0 var(--dp-ln);
+  --dp-fd-bg: var(--bg-canvas); --dp-fd-bd: 1px solid var(--text-primary);
+  --dp-bp-bg: var(--text-primary); --dp-bp-fg: var(--bg-canvas); --dp-bp-sh: none;
+  --dp-bs-bg: transparent;  --dp-bs-bd: 1px solid var(--text-primary);
+}
+/* ÓRBITA — sin cajas: títulos grandes, controles en cápsula, el activo se invierte */
+html[data-estilo-grafico="orbita"] {
+  --dp-sf-px: 0px; --dp-sf-py: calc(14px * var(--eg-k)); --dp-hd-esc: 1.45;
+  --dp-sf-bg: transparent;  --dp-sf-bd: 0 solid transparent; --dp-sf-sh: none; --dp-sf-bl: none;
+  --dp-hd-fam: var(--eg-fuente); --dp-hd-fs: var(--eg-fs-5); --dp-hd-fw: 700; --dp-hd-ls: -.025em;
+  --dp-rw-bg: color-mix(in srgb, var(--accent-1) 9%, transparent); --dp-rw-bg-h: color-mix(in srgb, var(--accent-1) 16%, transparent); --dp-rw-bd: 0 solid transparent;
+  --dp-ch-bg: color-mix(in srgb, var(--accent-1) 12%, transparent); --dp-ch-bd: 0 solid transparent;
+  --dp-ch-on-bg: var(--text-primary); --dp-ch-on-fg: var(--bg-canvas); --dp-ch-on-bd: 0 solid transparent;
+  --dp-tb-bg: color-mix(in srgb, var(--accent-1) 12%, transparent); --dp-tb-bd: 0 solid transparent; --dp-tb-on-bg: var(--text-primary); --dp-tb-on-fg: var(--bg-canvas);
+  --dp-st-fam: var(--eg-fuente); --dp-st-fs: 2rem;
+  --dp-br-h: 10px;          --dp-br-bg: color-mix(in srgb, var(--accent-1) 18%, transparent); --dp-br-fill: var(--accent-1);
+  --dp-em-bd: 0 solid transparent; --dp-em-bg: color-mix(in srgb, var(--accent-1) 8%, transparent);
+  --dp-md-bg: var(--bg-canvas); --dp-md-bd: 0 solid transparent; --dp-md-sh: 0 24px 60px -20px rgba(0,0,0,.55);
+  --dp-fd-bg: color-mix(in srgb, var(--accent-1) 9%, transparent); --dp-fd-bd: 0 solid transparent;
+  --dp-bp-bg: var(--text-primary); --dp-bp-fg: var(--bg-canvas); --dp-bp-sh: none;
+  --dp-bs-bg: color-mix(in srgb, var(--accent-1) 14%, transparent); --dp-bs-bd: 0 solid transparent;
+}
+/* BLOQUES — bloques de color plano, letra gruesa, esquinas casi rectas */
+html[data-estilo-grafico="bloques"] {
+  --dp-cell-bg: color-mix(in srgb, var(--accent-1) 20%, var(--bg-canvas));
+  --dp-sf-bg: color-mix(in srgb, var(--accent-1) 12%, var(--bg-canvas)); --dp-sf-bd: 0 solid transparent; --dp-sf-sh: none; --dp-sf-bl: none;
+  --dp-hd-fam: var(--eg-fuente); --dp-hd-fw: 800; --dp-hd-ls: -.02em; --dp-hd-esc: 1.15; --dp-sf-px: calc(22px * var(--eg-k)); --dp-sf-py: calc(18px * var(--eg-k)); --dp-hd-bd: 4px solid var(--accent-1);
+  --dp-rw-bg: color-mix(in srgb, var(--accent-1) 8%, var(--bg-canvas)); --dp-rw-bg-h: color-mix(in srgb, var(--accent-1) 18%, var(--bg-canvas)); --dp-rw-bd: 0 solid transparent;
+  --dp-ch-bg: var(--dp-f2); --dp-ch-bd: 0 solid transparent;
+  --dp-ch-on-bg: var(--text-primary); --dp-ch-on-fg: var(--bg-canvas); --dp-ch-on-bd: 0 solid transparent;
+  --dp-tb-bg: var(--dp-f2); --dp-tb-bd: 0 solid transparent; --dp-tb-on-bg: var(--text-primary); --dp-tb-on-fg: var(--bg-canvas);
+  --dp-st-fam: var(--eg-fuente); --dp-st-fw: 800;
+  --dp-br-h: 12px;          --dp-br-bg: var(--dp-f2); --dp-br-fill: var(--accent-1);
+  --dp-em-bg: var(--dp-f1); --dp-em-bd: 0 solid transparent;
+  --dp-md-bg: color-mix(in srgb, var(--accent-1) 12%, var(--bg-canvas)); --dp-md-bd: 0 solid transparent; --dp-md-sh: 0 0 0 4px var(--accent-1);
+  --dp-fd-bg: var(--bg-canvas); --dp-fd-bd: 2px solid var(--text-primary);
+  --dp-bp-bg: var(--text-primary); --dp-bp-fg: var(--bg-canvas); --dp-bp-sh: none;
+  --dp-bs-bg: var(--dp-f2); --dp-bs-bd: 0 solid transparent;
+}
+/* VIDEO — plataforma de video: fondo liso, filas con relleno suave, chips, separadores finos */
+html[data-estilo-grafico="video"] {
+  --dp-f1: var(--vd-fill); --dp-f2: var(--vd-fill-h); --dp-ln: var(--vd-linea);
+  --dp-sf-px: 0px; --dp-sf-py: calc(16px * var(--eg-k)); --dp-sec-ln: 1px solid var(--vd-linea);
+  --dp-sf-bg: transparent;  --dp-sf-bd: 0 solid transparent; --dp-sf-sh: none; --dp-sf-bl: none;
+  --dp-hd-fam: var(--font-display); --dp-hd-fs: 1.1rem; --dp-hd-fw: 500; --dp-hd-bd: 1px solid var(--dp-ln);
+  --dp-rw-bg: var(--dp-f1); --dp-rw-bg-h: var(--dp-f2); --dp-rw-bd: 0 solid transparent;
+  --dp-ch-bg: var(--dp-f1); --dp-ch-bd: 0 solid transparent;
+  --dp-ch-on-bg: var(--text-primary); --dp-ch-on-fg: var(--bg-canvas); --dp-ch-on-bd: 0 solid transparent;
+  --dp-tb-bg: transparent;  --dp-tb-bd: 0 solid transparent; --dp-tb-on-bg: var(--text-primary); --dp-tb-on-fg: var(--bg-canvas);
+  --dp-st-fam: var(--font-display); --dp-st-fw: 500;
+  --dp-br-h: 4px;           --dp-br-fill: var(--accent-1);
+  --dp-em-bg: var(--dp-f1); --dp-em-bd: 0 solid transparent;
+  --dp-md-bg: var(--bg-canvas); --dp-md-bd: 1px solid var(--vd-linea); --dp-md-sh: 0 16px 48px rgba(0,0,0,.5);
+  --dp-fd-bg: var(--bg-canvas); --dp-fd-bd: 1px solid var(--dp-ln);
+  --dp-bp-bg: var(--text-primary); --dp-bp-fg: var(--bg-canvas); --dp-bp-sh: none;
+  --dp-bs-bg: var(--dp-f1); --dp-bs-bd: 0 solid transparent;
+}
+/* CHAT — asistente de IA: limpio, amplio, cápsulas, activo teñido con anillo */
+html[data-estilo-grafico="chat"] {
+  --dp-f1: var(--ch-fill); --dp-f2: var(--ch-fill-h); --dp-ln: var(--ch-linea);
+  --dp-sf-px: 0px; --dp-sf-py: calc(20px * var(--eg-k)); --dp-sec-ln: 0 solid transparent;
+  --dp-sf-bg: transparent;  --dp-sf-bd: 0 solid transparent; --dp-sf-sh: none; --dp-sf-bl: none;
+  --dp-hd-fam: var(--font-display); --dp-hd-fs: var(--eg-fs-5); --dp-hd-fw: 500; --dp-hd-ls: -.02em; --dp-hd-esc: 1.1; --dp-hd-bd: 1px solid var(--dp-ln);
+  --dp-rw-bg: var(--dp-f1); --dp-rw-bg-h: var(--dp-f2); --dp-rw-bd: 0 solid transparent;
+  --dp-ch-bg: var(--dp-f1); --dp-ch-bd: 0 solid transparent;
+  --dp-ch-on-bg: var(--dp-tint); --dp-ch-on-fg: var(--text-primary); --dp-ch-on-bd: 1.5px solid var(--accent-1);
+  --dp-tb-bg: var(--dp-f1); --dp-tb-bd: 0 solid transparent; --dp-tb-on-bg: var(--dp-tint); --dp-tb-on-fg: var(--text-primary);
+  --dp-st-fam: var(--font-display); --dp-st-fw: 500;
+  --dp-br-h: 8px;           --dp-br-fill: var(--accent-1);
+  --dp-em-bg: var(--dp-f1); --dp-em-bd: 0 solid transparent;
+  --dp-md-bg: var(--bg-canvas); --dp-md-bd: 1px solid var(--dp-ln); --dp-md-sh: 0 20px 60px -20px rgba(0,0,0,.5);
+  --dp-fd-bg: var(--dp-f1); --dp-fd-bd: 0 solid transparent;
+  --dp-bp-bg: var(--accent-1); --dp-bp-fg: var(--on-accent); --dp-bp-sh: none;
+  --dp-bs-bg: transparent;  --dp-bs-bd: 1px solid var(--dp-ln);
+}
+/* El activo de Chat ya no depende de --on-accent (amarillo/verde/cyan/blanco no se leían): botón principal con texto de la paleta solo si contrasta */
+html[data-estilo-grafico="chat"] { --dp-bp-bg: var(--text-primary); --dp-bp-fg: var(--bg-canvas); }
+
+/* ----- Clases de primitiva (la pantalla las usa por clase o copia sus valores) ----- */
+.dp-sf { background: var(--dp-sf-bg); border: var(--dp-sf-bd); box-shadow: var(--dp-sf-sh); -webkit-backdrop-filter: var(--dp-sf-bl); backdrop-filter: var(--dp-sf-bl); padding: var(--eg-pad-box); }
+.dp-hd { font-family: var(--dp-hd-fam); font-size: var(--dp-hd-fs); font-weight: var(--dp-hd-fw); letter-spacing: var(--dp-hd-ls); color: var(--text-primary); border-bottom: var(--dp-hd-bd); padding-bottom: 6px; margin: 0; }
+.dp-rw { background: var(--dp-rw-bg); border: var(--dp-rw-bd); padding: var(--eg-pad-row) calc(var(--eg-pad-row) + 2px); color: var(--text-primary); }
+.dp-rw:hover { background: var(--dp-rw-bg-h); }
+.dp-ch { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 2px 12px; font: 600 var(--eg-fs-1)/1.2 var(--font-body); background: var(--dp-ch-bg); color: var(--dp-ch-fg, var(--text-primary)); border: var(--dp-ch-bd); }
+.dp-ch.on { background: var(--dp-ch-on-bg); color: var(--dp-ch-on-fg); border: var(--dp-ch-on-bd); }
+.dp-tb { display: inline-flex; gap: 2px; padding: 4px; background: var(--dp-tb-bg); border: var(--dp-tb-bd); }
+.dp-tb > * { min-height: var(--eg-h-1); padding: 0 14px; border: 0; background: none; color: var(--dp-tb-fg, var(--text-primary)); font: 600 var(--eg-fs-2)/1 var(--font-body); cursor: pointer; }
+.dp-tb > .on { background: var(--dp-tb-on-bg); color: var(--dp-tb-on-fg); }
+.dp-st { font-family: var(--dp-st-fam); font-size: var(--dp-st-fs); font-weight: var(--dp-st-fw); line-height: 1.1; color: var(--text-primary); }
+.dp-br { display: block; height: var(--dp-br-h); background: var(--dp-br-bg); border-radius: var(--eg-r); overflow: hidden; }
+.dp-br > i { display: block; height: 100%; background: var(--dp-br-fill); border-radius: inherit; }
+.dp-em { padding: var(--eg-pad-box); text-align: center; color: var(--text-secondary); background: var(--dp-em-bg); border: var(--dp-em-bd); }
+.dp-md { background: var(--dp-md-bg); border: var(--dp-md-bd); box-shadow: var(--dp-md-sh); padding: var(--eg-pad-box); color: var(--text-primary); }
+.dp-fd { width: 100%; min-height: var(--eg-h-2); padding: 0 16px; background: var(--dp-fd-bg); border: var(--dp-fd-bd); color: var(--text-primary); font: inherit; }
+.dp-fd:focus-visible { outline: 2px solid var(--dp-ring); outline-offset: 1px; }
+.dp-b { min-height: var(--eg-h-2); padding: 0 20px; font: 600 var(--eg-fs-2)/1 var(--font-body); cursor: pointer; background: var(--dp-bs-bg); color: var(--dp-bs-fg, var(--text-primary)); border: var(--dp-bs-bd); }
+.dp-b--p { background: var(--dp-bp-bg); color: var(--dp-bp-fg); border: var(--dp-bp-bd, 0); box-shadow: var(--dp-bp-sh, none); }
+.dp-b--d { background: none; border: 0; color: var(--dp-bd-fg, var(--text-secondary)); }
+.dp-b:focus-visible, .dp-tb > :focus-visible { outline: 2px solid var(--dp-ring); outline-offset: 2px; }
+
+/* Movimiento: el modo de rendimiento reducido y prefers-reduced-motion no llevan transiciones nuevas */
+@media (prefers-reduced-motion: reduce) { .dp-sf, .dp-rw, .dp-ch, .dp-tb > *, .dp-b { transition: none !important; } }

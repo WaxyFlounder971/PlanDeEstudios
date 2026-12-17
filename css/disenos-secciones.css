@@ -1,0 +1,166 @@
+/* =========================================================================
+   DISEÑOS — POR PANTALLA (Sprint 2)
+   -------------------------------------------------------------------------
+   Se carga DESPUÉS de disenos-base.css. Cada pantalla tiene su bloque con
+   banner «PANTALLA: X». Un bloque hace dos cosas:
+     a) dice qué cajas y qué controles propios tiene la pantalla (para que
+        sigan la escala de esquinas de disenos-base.css);
+     b) toma los valores de las primitivas (--dp-*) para los 7 diseños.
+   Tarjetas no escribe aquí su aspecto (ya viene de design-system.css): solo
+   las correcciones de coherencia.
+
+   Aviso sobre estilos que se inyectan desde JS: agenda.js, comunidad.js,
+   notas*.js, tiempo-estudio*.js, plan-importacion.js, semestres-wrapped.js,
+   onboarding.js, analitica.js y folder-intro.js crean <style> en tiempo de
+   ejecución, DESPUÉS de este archivo. Para ganarles hay que subir la
+   especificidad (prefijo «html ») o, en los radios, usar !important.
+   ========================================================================= */
+
+/* ===== COMÚN: encabezado de pantalla (.app-encabezado) — Fase 1 =====
+   Lo usan Resumen, Agenda, Horario, Tiempo, Comunidad, Finanzas y Notas. Tarjetas no cambia
+   (caja con borde); los demás diseños toman la superficie y el título de las primitivas. */
+html:not([data-estilo-grafico="tarjetas"]) .app-encabezado {
+  background: var(--dp-sf-bg); border: var(--dp-sf-bd); box-shadow: var(--dp-sf-sh);
+  -webkit-backdrop-filter: var(--dp-sf-bl); backdrop-filter: var(--dp-sf-bl);
+}
+/* Sin caja (Plano, Órbita, Video, Chat): el encabezado se apoya en el fondo; Plano, Video y Chat lo cierran con una línea */
+html:is([data-estilo-grafico="plano"], [data-estilo-grafico="orbita"], [data-estilo-grafico="video"], [data-estilo-grafico="chat"]) .app-encabezado { padding-inline: 0; border-radius: 0 !important; }
+html:is([data-estilo-grafico="plano"], [data-estilo-grafico="video"], [data-estilo-grafico="chat"], [data-estilo-grafico="bloques"]) .app-encabezado { border-bottom: var(--dp-hd-bd); }
+html:not([data-estilo-grafico="tarjetas"]) :is(.app-encabezado, #seccion-resumen :is(.resumen-bloque, .resumen-estudio-hoy-tarjeta)) .texto-encabezado-seccion {
+  font-family: var(--dp-hd-fam); font-weight: var(--dp-hd-fw); letter-spacing: var(--dp-hd-ls);
+  font-size: calc(var(--enc-fs-titulo, 1.21875rem) * var(--dp-hd-esc, 1));
+}
+
+html :is(.agenda-item, .resumen-estudio-materia) { border-radius: var(--_rin, var(--eg-rb)) !important; }
+html :is(.agenda-item, .resumen-estudio-materia) > * { --_rin: var(--eg-ri); }
+html button:is(.resumen-meta-mini) { border-radius: var(--_rin, var(--eg-rb)) !important; }
+
+/* ===== PANTALLA: Resumen =====
+   Piezas: tarjeta de la semana (es un .app-encabezado) · «Estudio de hoy» · bloques de listas
+   (.resumen-bloque) con títulos, fechas y filas .agenda-item · barras de progreso · etiquetas. */
+/* Espaciado: responde a la densidad; con Normal (k = 1) Tarjetas queda exactamente como antes */
+html #seccion-resumen { gap: var(--eg-sec); }
+html #seccion-resumen .resumen-bloque { padding: var(--eg-pad-box); gap: calc(10px * var(--eg-k)); }
+html #seccion-resumen .resumen-bloque > .stack { gap: var(--eg-gap); }
+html #seccion-resumen .resumen-estudio-hoy-tarjeta { padding: calc(14px * var(--eg-k)) calc(18px * var(--eg-k)) !important; gap: calc(10px * var(--eg-k)) !important; }
+html #seccion-resumen .resumen-estudio-hoy-detalle { gap: calc(5px * var(--eg-k)); }
+html #seccion-resumen .agenda-item { padding: calc(7px * var(--eg-k)) calc(10px * var(--eg-k)); }
+html #seccion-resumen .resumen-estudio-materia { padding: calc(9px * var(--eg-k)) calc(12px * var(--eg-k)); }
+html #seccion-resumen .resumen-item-con-fecha { gap: calc(4px * var(--eg-k)); }
+
+/* Superficie de los bloques (primitiva «superficie») */
+html:not([data-estilo-grafico="tarjetas"]) #seccion-resumen :is(.resumen-bloque, .resumen-estudio-hoy-tarjeta) {
+  background: var(--dp-sf-bg); border: var(--dp-sf-bd); border-top: var(--dp-sec-ln, var(--dp-sf-bd)); box-shadow: var(--dp-sf-sh);
+  -webkit-backdrop-filter: var(--dp-sf-bl); backdrop-filter: var(--dp-sf-bl);
+  padding-inline: var(--dp-sf-px) !important; padding-block: var(--dp-sf-py) !important;
+}
+html:not([data-estilo-grafico="tarjetas"]) #seccion-resumen .resumen-estudio-hoy-tarjeta { border-left: var(--dp-sf-bd); }
+/* Marca antes del título: cuadrito (Plano, Bloques) o punto (Órbita); barra a la izquierda en Gaceta */
+html:is([data-estilo-grafico="plano"], [data-estilo-grafico="orbita"], [data-estilo-grafico="bloques"]) #seccion-resumen :is(.resumen-bloque, .resumen-estudio-hoy-tarjeta) h2::before {
+  content: ""; display: inline-block; width: .42em; height: .42em; margin-right: .5em; vertical-align: .08em;
+  background: var(--accent-1); border-radius: var(--eg-marca-radio, 0);
+}
+html[data-estilo-grafico="gaceta"] #seccion-resumen :is(.resumen-bloque, .resumen-estudio-hoy-tarjeta) h2 { border-left: 3px solid var(--accent-1); padding-left: 10px; }
+/* Sin caja visible (Plano, Órbita, Video, Chat): las filas son la caja de primer nivel → radio de caja, no interior */
+html:is([data-estilo-grafico="plano"], [data-estilo-grafico="orbita"], [data-estilo-grafico="video"], [data-estilo-grafico="chat"]) #seccion-resumen :is(.resumen-bloque, .resumen-estudio-hoy-tarjeta) > * { --_rin: initial; }
+/* Filas (primitiva «fila»): conservan la franja de color del tipo / materia */
+html:not([data-estilo-grafico="tarjetas"]) #seccion-resumen :is(.agenda-item, .resumen-estudio-materia) {
+  background: var(--dp-rw-bg); border-block: var(--dp-rw-bd); border-right: var(--dp-rw-bd);
+}
+html:not([data-estilo-grafico="tarjetas"]) #seccion-resumen .agenda-item:hover { background: var(--dp-rw-bg-h); }
+/* Barras de progreso (primitiva «barra»): altura, pista y extremos por diseño. El relleno de cada materia conserva su color. */
+html:not([data-estilo-grafico="tarjetas"]) #seccion-resumen :is(.resumen-semana-barra, .resumen-estudio-hoy-tarjeta > div:nth-child(2)) {
+  height: var(--dp-br-h) !important; background: var(--dp-br-bg) !important; border-radius: var(--eg-r) !important;
+}
+html:not([data-estilo-grafico="tarjetas"]) #seccion-resumen .resumen-semana-barra-fill { background: var(--dp-br-fill) !important; border-radius: inherit !important; }
+html:not([data-estilo-grafico="tarjetas"]) #seccion-resumen .resumen-estudio-hoy-tarjeta > div:nth-child(2) > div { background: var(--dp-br-fill) !important; border-radius: inherit !important; }
+html:not([data-estilo-grafico="tarjetas"]) #seccion-resumen .resumen-estudio-materia-barra { height: calc(var(--dp-br-h) * .6) !important; border-radius: var(--eg-r) !important; }
+html:not([data-estilo-grafico="tarjetas"]) #seccion-resumen .resumen-estudio-materia-barra span { border-radius: inherit; }
+/* Etiquetas: ahora son un componente común (disenos-base.css, sección 5.4) */
+/* Órbita: la pantalla es una hoja sobre el fondo teñido (como Configuración) */
+html[data-estilo-grafico="orbita"] :is(#seccion-resumen, #seccion-agenda) { background: var(--bg-canvas); border-radius: calc(var(--eg-rb) * 1.45); padding: 28px 32px 20px; }
+@media (max-width: 600px) { html[data-estilo-grafico="orbita"] :is(#seccion-resumen, #seccion-agenda) { padding: 18px 16px 12px; } }
+
+/* ===== PANTALLA: Agenda =====
+   Piezas: encabezado (común) · selector de vista (Lista / Calendario / Cronograma) · búsqueda · filtros ·
+   tarjetas por día con filas .agenda-item · calendario (mensual y semanal) · cronograma por materia · ventanas. */
+html :is(.agenda-item, .horario-bloque-tarjeta) { border-radius: var(--_rin, var(--eg-rb)) !important; }
+/* Botones con forma de caja o de celda */
+html button:is(.agenda-estudio-hoy-card) { border-radius: var(--_rin, var(--eg-rb)) !important; }
+html button:is(.agenda-cal-celda) { border-radius: var(--eg-ri) !important; }       /* celda de rejilla: radio interior en todos los diseños */
+html .agenda-cal-nombre-evento { border-radius: var(--eg-r) !important; }          /* etiqueta con el nombre del evento dentro de la celda */
+/* Barra inferior de vistas en pantalla angosta (body.agenda-angosta): es navegación con iconos de color, no un segmentado. Se deja como está;
+   solo se protege de los componentes comunes y se corrige su contraste en modo claro. */
+html body.agenda-angosta #pills-agenda-vista { border: 0; }
+html body.agenda-angosta #pills-agenda-vista .pill-item.active { background: none; box-shadow: none; }
+html body.agenda-angosta #pills-agenda-vista .pill-item:not(.active) { color: color-mix(in srgb, var(--text-muted) 25%, var(--text-secondary)); }
+html[data-mode="light"] body.agenda-angosta #pills-agenda-vista .pill-item[data-vista="lista"]      { --tab-c: #8a5f00; }
+html[data-mode="light"] body.agenda-angosta #pills-agenda-vista .pill-item[data-vista="calendario"] { --tab-c: #17754c; }
+html[data-mode="light"] body.agenda-angosta #pills-agenda-vista .pill-item[data-vista="materia"]    { --tab-c: #0b7389; }
+/* Espaciado: responde a la densidad; con Normal (k = 1) Tarjetas queda como antes */
+html #seccion-agenda, html #seccion-agenda .nav-vista-pane { gap: var(--eg-sec); }
+html #seccion-agenda .nav-vista-pane :is(.glass-card, section.glass-panel) { padding: calc(14px * var(--eg-k)); gap: calc(14px * var(--eg-k)); }
+html #seccion-agenda .agenda-item { padding: calc(7px * var(--eg-k)) calc(10px * var(--eg-k)); }
+html #seccion-agenda .agenda-estudio-hoy-card { padding: calc(10px * var(--eg-k)) calc(12px * var(--eg-k)); }
+html #seccion-agenda .agenda-filtro-estados { gap: calc(7px * var(--eg-k)); }
+html #seccion-agenda .agenda-colapso-pasados { min-height: var(--eg-touch); }
+/* Superficie de las tarjetas por día y por semana */
+html:not([data-estilo-grafico="tarjetas"]) #seccion-agenda :is(.glass-card, section.glass-panel) {
+  background: var(--dp-sf-bg); border: var(--dp-sf-bd); border-top: var(--dp-sec-ln, var(--dp-sf-bd)); box-shadow: var(--dp-sf-sh);
+  -webkit-backdrop-filter: var(--dp-sf-bl); backdrop-filter: var(--dp-sf-bl);
+}
+html:is([data-estilo-grafico="plano"], [data-estilo-grafico="orbita"], [data-estilo-grafico="video"], [data-estilo-grafico="chat"]) #seccion-agenda .nav-vista-pane :is(.glass-card, section.glass-panel) { padding-inline: 0; }
+html:is([data-estilo-grafico="plano"], [data-estilo-grafico="orbita"], [data-estilo-grafico="video"], [data-estilo-grafico="chat"]) #seccion-agenda :is(.glass-card, section.glass-panel) > * { --_rin: initial; }
+/* Título del día */
+html:not([data-estilo-grafico="tarjetas"]) #seccion-agenda .nav-vista-pane > .glass-card > .row-between > .row > span:first-child {
+  font-family: var(--dp-hd-fam); letter-spacing: var(--dp-hd-ls); font-size: calc(1rem * var(--dp-hd-esc, 1));
+}
+html:is([data-estilo-grafico="plano"], [data-estilo-grafico="orbita"], [data-estilo-grafico="bloques"]) #seccion-agenda .nav-vista-pane > .glass-card > .row-between > .row > span:first-child::before {
+  content: ""; display: inline-block; width: .42em; height: .42em; margin-right: .5em; vertical-align: .08em; background: var(--accent-1); border-radius: var(--eg-marca-radio, 0);
+}
+html[data-estilo-grafico="gaceta"] #seccion-agenda .nav-vista-pane > .glass-card > .row-between > .row > span:first-child { border-left: 3px solid var(--accent-1); padding-left: 8px; }
+/* Filas y botón «estudio de hoy» */
+html:not([data-estilo-grafico="tarjetas"]) #seccion-agenda :is(.agenda-item, .agenda-estudio-hoy-card, .agenda-colapso-pasados) {
+  background: var(--dp-rw-bg); border-block: var(--dp-rw-bd); border-right: var(--dp-rw-bd);
+}
+html:not([data-estilo-grafico="tarjetas"]) #seccion-agenda :is(.agenda-item, .agenda-estudio-hoy-card, .agenda-colapso-pasados):hover { background: var(--dp-rw-bg-h); }
+html:not([data-estilo-grafico="tarjetas"]) #seccion-agenda .agenda-colapso-pasados { border-left: var(--dp-rw-bd); color: var(--text-secondary); }
+/* Filtros (chips): conservan su color; el activo toma relleno y borde del diseño */
+html:not([data-estilo-grafico="tarjetas"]) #seccion-agenda .agenda-filtro-estado-btn.active { background: color-mix(in srgb, currentColor var(--_b-fill), transparent); border-color: color-mix(in srgb, currentColor var(--_b-line), transparent); border-width: var(--_b-bw); }
+html:not([data-estilo-grafico="tarjetas"]) #seccion-agenda .agenda-filtro-estado-popover { background: var(--dp-md-bg); border: var(--dp-md-bd); box-shadow: var(--dp-md-sh); }
+/* Calendario: celdas como baldosas del diseño (hoy y seleccionada conservan su borde de acento) */
+html:not([data-estilo-grafico="tarjetas"]) #seccion-agenda .agenda-cal-celda:not(.agenda-cal-celda-seleccionada) { background: var(--dp-cell-bg, var(--dp-rw-bg)); }
+html:not([data-estilo-grafico="tarjetas"]) #seccion-agenda .agenda-cal-celda:not(.agenda-cal-celda-hoy):not(.agenda-cal-celda-seleccionada) { border-color: var(--dp-cell-ln, transparent); }
+html:not([data-estilo-grafico="tarjetas"]) #seccion-agenda .agenda-cal-celda:hover { background: var(--dp-rw-bg-h); }
+html:not([data-estilo-grafico="tarjetas"]) #seccion-agenda .agenda-cal-nombre-evento { background: var(--dp-f1); }
+/* Cronograma: la materia elegida es una fila */
+html:not([data-estilo-grafico="tarjetas"]) #seccion-agenda .materia-card { background: var(--dp-rw-bg); border-block: var(--dp-rw-bd); border-right: var(--dp-rw-bd); box-shadow: none; }
+
+/* ===== PANTALLA: Horario ===== */
+html :is(.horario-bloque-tarjeta) { border-radius: var(--_rin, var(--eg-rb)) !important; }
+html :is(.horario-bloque-tarjeta) > * { --_rin: var(--eg-ri); }
+
+/* ===== PANTALLA: Notas rápidas ===== */
+/* Los selectores segmentados .nt-seg y .nt-vista ya siguen la escala de controles (disenos-base.css, sección 2.1). */
+
+/* ===== PANTALLA: Tiempo de estudio ===== */
+/* Las pestañas de «Finales» son botones con forma de caja */
+html button:is(.te-pestana-final-materias) { border-radius: var(--_rin, var(--eg-rb)) !important; }
+
+/* ===== PANTALLA: Semestres ===== */
+
+/* ===== PANTALLA: Plan de Estudios ===== */
+html :is(.materia-card) { border-radius: var(--_rin, var(--eg-rb)) !important; }
+html :is(.materia-card) > * { --_rin: var(--eg-ri); }
+
+/* ===== PANTALLA: Comunidad ===== */
+
+/* ===== PANTALLA: Finanzas ===== */
+
+/* ===== PANTALLA: Asistente ===== */
+
+/* ===== PANTALLAS SECUNDARIAS: respaldo · notificaciones · liberar espacio · notas de aprobación ===== */
+
+/* ===== GLOBALES: onboarding · diálogos · avisos · menú móvil ===== */
+
+/* ===== CONFIGURACIÓN: ajustes generales · navegación · logo ===== */
