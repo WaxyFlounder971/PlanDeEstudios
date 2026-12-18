@@ -183,6 +183,7 @@ html {
 }
 /* PLANO — sin cajas ni rellenos: líneas finas, color plano, el activo se invierte */
 html[data-estilo-grafico="plano"] {
+  --dp-blk-sh: none; --dp-blk-bd: 1px solid rgba(255,255,255,.2); --dp-hdr-bg: var(--bg-canvas);
   --dp-cell-ln: var(--pl-linea); --dp-ln: var(--pl-linea); --dp-sf-px: 0px; --dp-sf-py: calc(16px * var(--eg-k)); --dp-sec-ln: 1px solid var(--pl-linea);
   --dp-sf-bg: transparent;  --dp-sf-bd: 0 solid transparent; --dp-sf-sh: none; --dp-sf-bl: none;
   --dp-hd-fam: var(--font-body); --dp-hd-fs: var(--eg-fs-4); --dp-hd-fw: 700; --dp-hd-bd: 1px solid var(--dp-ln);
@@ -200,6 +201,7 @@ html[data-estilo-grafico="plano"] {
 }
 /* GACETA — editorial: bloques sólidos con borde fino, títulos firmes, el activo se invierte */
 html[data-estilo-grafico="gaceta"] {
+  --dp-blk-sh: 2px 2px 0 rgba(0,0,0,.4); --dp-blk-bd: 1px solid rgba(0,0,0,.45); --dp-hdr-bg: var(--ed-surface);
   --dp-cell-ln: var(--ed-border); --dp-ln: var(--ed-border);
   --dp-sf-bg: var(--ed-surface); --dp-sf-bd: 1px solid var(--ed-border); --dp-sf-sh: var(--ed-sombra); --dp-sf-bl: none;
   --dp-hd-fam: var(--ed-fuente-titulo); --dp-hd-fs: var(--eg-fs-4); --dp-hd-fw: 700; --dp-hd-ls: -.01em; --dp-hd-bd: 3px solid var(--accent-1);
@@ -217,6 +219,7 @@ html[data-estilo-grafico="gaceta"] {
 }
 /* ÓRBITA — sin cajas: títulos grandes, controles en cápsula, el activo se invierte */
 html[data-estilo-grafico="orbita"] {
+  --dp-blk-sh: 0 8px 18px -6px rgba(0,0,0,.5); --dp-blk-bd: 0 solid transparent; --dp-hdr-bg: var(--bg-canvas);
   --dp-sf-px: 0px; --dp-sf-py: calc(14px * var(--eg-k)); --dp-hd-esc: 1.45;
   --dp-sf-bg: transparent;  --dp-sf-bd: 0 solid transparent; --dp-sf-sh: none; --dp-sf-bl: none;
   --dp-hd-fam: var(--eg-fuente); --dp-hd-fs: var(--eg-fs-5); --dp-hd-fw: 700; --dp-hd-ls: -.025em;
@@ -234,6 +237,7 @@ html[data-estilo-grafico="orbita"] {
 }
 /* BLOQUES — bloques de color plano, letra gruesa, esquinas casi rectas */
 html[data-estilo-grafico="bloques"] {
+  --dp-blk-sh: none; --dp-blk-bd: 0 solid transparent; --dp-hdr-bg: color-mix(in srgb, var(--accent-1) 12%, var(--bg-canvas));
   --dp-cell-bg: color-mix(in srgb, var(--accent-1) 20%, var(--bg-canvas));
   --dp-sf-bg: color-mix(in srgb, var(--accent-1) 12%, var(--bg-canvas)); --dp-sf-bd: 0 solid transparent; --dp-sf-sh: none; --dp-sf-bl: none;
   --dp-hd-fam: var(--eg-fuente); --dp-hd-fw: 800; --dp-hd-ls: -.02em; --dp-hd-esc: 1.15; --dp-sf-px: calc(22px * var(--eg-k)); --dp-sf-py: calc(18px * var(--eg-k)); --dp-hd-bd: 4px solid var(--accent-1);
@@ -251,6 +255,7 @@ html[data-estilo-grafico="bloques"] {
 }
 /* VIDEO — plataforma de video: fondo liso, filas con relleno suave, chips, separadores finos */
 html[data-estilo-grafico="video"] {
+  --dp-blk-sh: none; --dp-blk-bd: 0 solid transparent; --dp-hdr-bg: var(--bg-canvas);
   --dp-f1: var(--vd-fill); --dp-f2: var(--vd-fill-h); --dp-ln: var(--vd-linea);
   --dp-sf-px: 0px; --dp-sf-py: calc(16px * var(--eg-k)); --dp-sec-ln: 1px solid var(--vd-linea);
   --dp-sf-bg: transparent;  --dp-sf-bd: 0 solid transparent; --dp-sf-sh: none; --dp-sf-bl: none;
@@ -269,6 +274,7 @@ html[data-estilo-grafico="video"] {
 }
 /* CHAT — asistente de IA: limpio, amplio, cápsulas, activo teñido con anillo */
 html[data-estilo-grafico="chat"] {
+  --dp-blk-sh: 0 1px 3px rgba(0,0,0,.35); --dp-blk-bd: 0 solid transparent; --dp-hdr-bg: var(--bg-canvas);
   --dp-f1: var(--ch-fill); --dp-f2: var(--ch-fill-h); --dp-ln: var(--ch-linea);
   --dp-sf-px: 0px; --dp-sf-py: calc(20px * var(--eg-k)); --dp-sec-ln: 0 solid transparent;
   --dp-sf-bg: transparent;  --dp-sf-bd: 0 solid transparent; --dp-sf-sh: none; --dp-sf-bl: none;

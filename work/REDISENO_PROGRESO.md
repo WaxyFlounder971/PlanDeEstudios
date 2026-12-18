@@ -1,12 +1,12 @@
 # Progreso del rediseño
-Versión actual: **v3.30.32** (base de partida v3.30.29, rama dev2)
+Versión actual: **v3.30.33** (base de partida v3.30.29, rama dev2)
 
 | Fase | Estado | Versión | Notas |
 |---|---|---|---|
 | 0 Fundación | **hecha** | v3.30.30 | Tokens, escala de radios única, primitivas, scripts de barrido, archivos de trabajo. Tarjetas 274 → 0 desviaciones de radio. |
 | 1 Resumen + encabezados | **hecha** | v3.30.31 | Encabezado común (`.app-encabezado`, todas las pantallas) y Resumen completos en los 7 diseños. Contraste de Resumen: 0 hallazgos en 3 modos × 13 paletas × 7 diseños. |
 | 2 Agenda | **hecha** | v3.30.32 | Lista, Calendario (mensual/semanal), Cronograma, filtros y ventana en los 7 diseños + componentes comunes (segmentado, botones, campo, etiqueta, ventana). |
-| 3 Horario | pendiente | | |
+| 3 Horario | **hecha** | v3.30.33 | Cuadrícula, bloques de materia, franjas fijas, tarjeta de información, panel de Amigos y ventana de agregar en los 7 diseños. |
 | 4 Notas rápidas | pendiente | | |
 | 5 Tiempo de estudio (A y B) | pendiente | | |
 | 6 Semestres | pendiente | | |
@@ -17,7 +17,7 @@ Versión actual: **v3.30.32** (base de partida v3.30.29, rama dev2)
 | 11 Secundarias y globales | pendiente | | |
 | 12 Resto de Configuración + barrido final | pendiente | | Incluye retirar lo que quede duplicado y la cabecera de desplegables (24 px). |
 
-**Fase en curso:** ninguna — falta empezar la Fase 3 (Horario).
+**Fase en curso:** ninguna — falta empezar la Fase 4 (Notas rápidas).
 
 ## Qué dejó la Fase 0 (léelo antes de empezar cualquier fase)
 - `css/disenos-base.css` (se carga después de `estilos-graficos.css`):
@@ -87,3 +87,15 @@ Fuentes de Google (Roboto, DM Sans, Marcador, Fancy, Archivo, Space Grotesk): en
 **Cambios visibles en Tarjetas (Fase 2).** Celdas del calendario 8 → 14 px; etiqueta con el nombre del evento en la celda: 4 px → cápsula; campos de la ventana en cápsula y área de notas 14 px; rótulos de formulario, chips de filtro, «Estado», «II Ciclo…» y pestaña activa de tipo un poco más claros; botones chicos (p. ej. «Adjuntar») 25 → 30 px de alto. Medición a 1440 px: lista ≈ 5.200 px distintos, calendario ≈ 1.700–1.900, ventana ≈ 14.800 (de 1,3 millones).
 **Verificado.** Esquinas: 0 desviaciones en 7 diseños × 3–4 esquinas para Lista, Mensual, Semanal, Cronograma y ventana. Desbordes/cortes: 0 con 4 anchos (390–1920), 3 densidades, 4 esquinas; con 8 tipografías + letra «enorme» en lista, mensual y ventana (390 y 1440). Contraste: 0 hallazgos en la lista con 3 modos × 13 paletas × 7 diseños; mensual, semanal, cronograma y ventana en oscuro/claro a 390 y 1440; barra inferior en celular con 9 paletas × 3 modos × 4 diseños. Táctil: 0 elementos bajo 30/34 px. Pruebas `tests/`: 23 de 24 (igual que antes). Configuración (`battery.py`): 0.
 **No verificado.** Datos reales con muchas materias/eventos; el menú rápido y la selección múltiple de eventos; el modo semanal con eventos largos que se solapan; el cronograma de materias con adjuntos reales; fuentes de Google. El contraste del cronograma y del semanal se midió solo en 7 diseños × 2 modos × 2 anchos (no en las 13 paletas).
+
+---
+## Fase 3 — Horario (v3.30.33)
+**Qué hay.** Bloque «PANTALLA: Horario» en `disenos-secciones.css`: superficie del panel por diseño (sin caja en Plano/Órbita/Video/Chat), franjas fijas (días y barra de expandir) del mismo fondo que el panel (`--dp-hdr-bg`), tipografía del diseño en rótulos y nombres, sombra y borde de los bloques por diseño (`--dp-blk-sh`, `--dp-blk-bd`; el relleno es el color de la materia y no se toca), botón destacado y atajos del panel de Amigos como botón principal/secundario, hoja de Órbita. Las ventanas (información, agregar, Amigos) salen del componente común «ventana».
+**Decisiones.**
+- **Contraste de los bloques (cambia también Tarjetas):** el texto era siempre blanco (2,1–4,5:1 según el color). `coloresBloque()` en `horario.js` y en la vista pública usa texto casi negro con los colores claros (ámbar, celeste, turquesa, rosa) y, si ninguno llega a 4,5:1 (índigo, violeta), oscurece el fondo un 7–14 %. Es el único cambio de JS (solo estilo).
+- Los bloques son caja de primer nivel cuando el panel no se ve (Plano, Órbita, Video, Chat): `> * { --_rin: initial }` en el panel.
+- Interruptor de Amigos (42×24): zona táctil con `::before` (su `::after` es la pieza deslizante).
+- La sonda de contraste de `barrido.py` fallaba si algún ancestro tenía degradado (no veía los bloques): ahora para en el primer fondo opaco y omite emojis. Con la sonda corregida se repitió Resumen y Agenda: siguen en 0.
+**Cambios visibles en Tarjetas (Fase 3).** Bloques: esquina 8 → 14 px; texto oscuro sobre turquesa, ámbar, celeste y rosa; índigo/violeta un poco más oscuros; panel 16 → 22 px; «Entrar a clase» sigue el color del texto. Medición a 1440 px: cuadrícula ≈ 15.000 px distintos, información ≈ 1.750, Amigos ≈ 900 (de 1,3 millones).
+**Verificado.** Esquinas: 0 desviaciones (7 diseños × 3–4 esquinas) en cuadrícula, panel de Amigos e información; a 390 px también. Táctil 0. Contraste: 0 hallazgos en cuadrícula con 3 modos × 13 paletas × 7 diseños; Amigos/información/agregar en 3 modos (o claro/oscuro) a 390 y 1440 px. Desbordes y cortes: 0 con 8 tipografías + letra «enorme» (390 y 1440), 2 densidades extremas × 3 esquinas × 390/768/1920 px, y con Minecraft/Marcador/Comic + «enorme» en las tres ventanas. `tests/` 23 de 24 (igual).
+**No verificado.** Modo pantalla completa (⛶), exportar/descargar el horario como imagen, la vista pública de amigos (`amigos.html`) con sesión cerrada, el cambio rápido de bloque flotante, las fuentes de Google y datos reales (bloques solapados, muchas materias). El contraste de las ventanas se midió en claro/oscuro, no en las 13 paletas.

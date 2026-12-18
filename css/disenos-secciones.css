@@ -78,8 +78,8 @@ html:not([data-estilo-grafico="tarjetas"]) #seccion-resumen .resumen-estudio-mat
 html:not([data-estilo-grafico="tarjetas"]) #seccion-resumen .resumen-estudio-materia-barra span { border-radius: inherit; }
 /* Etiquetas: ahora son un componente común (disenos-base.css, sección 5.4) */
 /* Órbita: la pantalla es una hoja sobre el fondo teñido (como Configuración) */
-html[data-estilo-grafico="orbita"] :is(#seccion-resumen, #seccion-agenda) { background: var(--bg-canvas); border-radius: calc(var(--eg-rb) * 1.45); padding: 28px 32px 20px; }
-@media (max-width: 600px) { html[data-estilo-grafico="orbita"] :is(#seccion-resumen, #seccion-agenda) { padding: 18px 16px 12px; } }
+html[data-estilo-grafico="orbita"] :is(#seccion-resumen, #seccion-agenda, #seccion-horario) { background: var(--bg-canvas); border-radius: calc(var(--eg-rb) * 1.45); padding: 28px 32px 20px; }
+@media (max-width: 600px) { html[data-estilo-grafico="orbita"] :is(#seccion-resumen, #seccion-agenda, #seccion-horario) { padding: 18px 16px 12px; } }
 
 /* ===== PANTALLA: Agenda =====
    Piezas: encabezado (común) · selector de vista (Lista / Calendario / Cronograma) · búsqueda · filtros ·
@@ -136,9 +136,40 @@ html:not([data-estilo-grafico="tarjetas"]) #seccion-agenda .agenda-cal-nombre-ev
 /* Cronograma: la materia elegida es una fila */
 html:not([data-estilo-grafico="tarjetas"]) #seccion-agenda .materia-card { background: var(--dp-rw-bg); border-block: var(--dp-rw-bd); border-right: var(--dp-rw-bd); box-shadow: none; }
 
-/* ===== PANTALLA: Horario ===== */
+/* ===== PANTALLA: Horario =====
+   Piezas: encabezado (común) · fila de días · panel con la cuadrícula (columna de horas, columnas por día,
+   bloques de materia, línea de la hora actual) · barra de expandir · tarjeta de información · panel de Amigos.
+   El color de cada bloque es dato de la materia: no se toca; cambian forma, sombra, borde y tipografía. */
 html :is(.horario-bloque-tarjeta) { border-radius: var(--_rin, var(--eg-rb)) !important; }
 html :is(.horario-bloque-tarjeta) > * { --_rin: var(--eg-ri); }
+/* Sin caja visible (Plano, Órbita, Video, Chat): los bloques son cajas de primer nivel → radio de caja */
+html:is([data-estilo-grafico="plano"], [data-estilo-grafico="orbita"], [data-estilo-grafico="video"], [data-estilo-grafico="chat"]) #seccion-horario > section.glass-panel > * { --_rin: initial; }
+/* Superficie del panel de la cuadrícula */
+html:not([data-estilo-grafico="tarjetas"]) #seccion-horario > section.glass-panel {
+  background: var(--dp-sf-bg); border: var(--dp-sf-bd); border-top: var(--dp-sec-ln, var(--dp-sf-bd)); box-shadow: var(--dp-sf-sh);
+  -webkit-backdrop-filter: var(--dp-sf-bl); backdrop-filter: var(--dp-sf-bl);
+}
+html:is([data-estilo-grafico="plano"], [data-estilo-grafico="orbita"], [data-estilo-grafico="video"], [data-estilo-grafico="chat"]) #seccion-horario > section.glass-panel { border-radius: 0 !important; }
+/* Franjas fijas de la cuadrícula (días arriba, barra de expandir abajo): del mismo fondo que el panel */
+html:not([data-estilo-grafico="tarjetas"]) #seccion-horario div[style*="sticky"] { background: var(--dp-hdr-bg) !important; }
+html:not([data-estilo-grafico="tarjetas"]) #seccion-horario .horario-barra-expandir { background: var(--dp-hdr-bg); }
+/* Rótulos de los días y nombre de la materia con la tipografía del diseño */
+html:not([data-estilo-grafico="tarjetas"]) #seccion-horario :is(.horario-dia-actual-glow, .horario-bloque-nombre) { font-family: var(--dp-hd-fam); letter-spacing: var(--dp-hd-ls); }
+/* Bloques de materia: sombra y borde por diseño (el relleno es el color de la materia) */
+html:not([data-estilo-grafico="tarjetas"]) #seccion-horario .horario-bloque-tarjeta { box-shadow: var(--dp-blk-sh) !important; border: var(--dp-blk-bd) !important; }
+/* Panel «Horario entre Amigos» (clases fm2-): botón destacado y atajos como botones principal y secundario del diseño */
+html:not([data-estilo-grafico="tarjetas"]) #modal-panel-amigos .fm2-conjunto { background: var(--dp-bp-bg); color: var(--dp-bp-fg); border: var(--dp-bp-bd); box-shadow: var(--dp-bp-sh); }
+html:not([data-estilo-grafico="tarjetas"]) #modal-panel-amigos .fm2-conjunto :is(.fm2-conjunto-sub, .fm2-conjunto-flecha) { color: inherit; opacity: .85; }
+html:not([data-estilo-grafico="tarjetas"]) #modal-panel-amigos .fm2-conjunto-icono { background: color-mix(in srgb, currentColor 18%, transparent); color: inherit; }
+html:not([data-estilo-grafico="tarjetas"]) #modal-panel-amigos .fm2-accion { background: var(--dp-bs-bg); color: var(--dp-bs-fg); border: var(--dp-bs-bd); }
+html:not([data-estilo-grafico="tarjetas"]) #modal-panel-amigos .fm2-accion svg { color: inherit; }
+html #modal-panel-amigos .fm2-lista-encabezado { color: color-mix(in srgb, var(--text-muted) 25%, var(--text-secondary)); }
+html[data-mode="light"] #modal-panel-amigos .fm2-lista-encabezado { color: color-mix(in srgb, var(--text-muted) 15%, var(--text-secondary)); }
+html :is(.fm2-card) { border-radius: var(--_rin, var(--eg-rb)) !important; }
+/* Interruptor de amigos (42×24): zona táctil de 36 px con ::before (su ::after es la pieza deslizante) */
+html .fm2-switch::before { content: ""; position: absolute; inset: -6px -4px; }
+/* «Entrar a clase» sigue el color del texto del bloque (blanco u oscuro) */
+html .horario-bloque-tarjeta .horario-btn-entrar-clase { color: inherit; background: color-mix(in srgb, currentColor 22%, transparent); }
 
 /* ===== PANTALLA: Notas rápidas ===== */
 /* Los selectores segmentados .nt-seg y .nt-vista ya siguen la escala de controles (disenos-base.css, sección 2.1). */

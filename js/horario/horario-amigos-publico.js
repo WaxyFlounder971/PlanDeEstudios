@@ -34,6 +34,22 @@ const PX_POR_MIN = 0.84; // mismo valor que PX_POR_MIN_EXPANDIDO en horario.js
 
 const KEY_LOCALSTORAGE_PENDIENTE = "horario_amigo_pendiente";
 
+// Colores de un bloque de materia: el de la materia y texto blanco como siempre. Si el blanco queda bajo 4,5:1 se usa texto casi negro
+// (ámbar, celeste, turquesa, rosa…); si ninguno llega (índigo, violeta) se oscurece un poco el fondo. Solo estilo.
+function coloresBloque(color) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(color || "").trim());
+  if (!m) return { fondo: color, texto: "#fff" };
+  const rgb = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16));
+  const lum = (c) => { const v = c.map((x) => x / 255).map((x) => (x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4))); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const conBlanco = (c) => 1.05 / (lum(c) + 0.05);
+  const conOscuro = (c) => (lum(c) + 0.05) / 0.056;
+  if (conBlanco(rgb) >= 4.5) return { fondo: color, texto: "#fff" };
+  if (conOscuro(rgb) >= 4.5) return { fondo: color, texto: "#0b1220" };
+  let c = rgb;
+  for (let i = 0; i < 8 && conBlanco(c) < 4.5; i++) c = c.map((x) => Math.round(x * 0.93));
+  return { fondo: `rgb(${c.join(",")})`, texto: "#fff" };
+}
+
 function comoLista(valor) {
   return Array.isArray(valor) ? valor : valor && typeof valor === "object" ? [valor] : [];
 }
@@ -287,7 +303,7 @@ function construirColumnaDia(dia, bloquesDia, pxPorMin, altoGrid, minInicioRango
     tarjeta.className = "horario-bloque-tarjeta";
     const esSinClase = b.modalidad === "sin_clase";
     tarjeta.style.cssText = `position:absolute; top:${top}px; left:calc(${leftPct}% + ${b.lane > 0 ? GAP_ENTRE_LANES : 0}px); width:calc(${anchoLanePct}% - ${GAP_ENTRE_LANES}px); height:${alto}px; z-index:${10 + b.lane};
-      background:${b.color}; color:#fff; border-radius:8px; padding:3px 6px; overflow:hidden;
+      background:${coloresBloque(b.color).fondo}; color:${coloresBloque(b.color).texto}; border-radius:8px; padding:3px 6px; overflow:hidden;
       box-shadow:0 2px 6px rgba(0,0,0,0.25); border:1px solid rgba(255,255,255,0.25);
       ${esSinClase ? "opacity:0.45;" : ""}`;
     const emojiModalidad = obtenerEmojiModalidad(b.modalidad);

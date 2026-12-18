@@ -76,3 +76,4 @@
 * **Borrado:** los elementos eliminados no se sacan del array — se marcan como tumba (soft-delete) para que el merge no los resucite desde otro dispositivo desactualizado.
 * **Tamaño de archivo:** límite de 800 líneas por archivo; `horario.js` (2064 líneas) y `horario-modal.js` (1038) ya superan ese límite y son candidatos a dividirse en un próximo prompt.
 * **Índice vivo:** cualquier prompt que cree un archivo o agregue/quite funciones exportadas debe actualizar la entrada correspondiente acá mismo, en `MAPA_FUNCIONES.md`.
+- v3.30.33 · Sprint 2 · Fase 3 · `horario.js` y `horario-amigos-publico.js`: nueva `coloresBloque(color)` (texto blanco u oscuro y, si hace falta, fondo un poco más oscuro) que reemplaza `color:#fff` en los bloques de materia (solo estilo; mismo cálculo en la vista pública de amigos y en la exportación).

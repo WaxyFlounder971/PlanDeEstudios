@@ -6,7 +6,7 @@ Formato: pantalla · qué pasa · cómo reproducirlo · gravedad · propuesta. N
 - **Combinaciones guardadas antiguas** no guardan Ancho ni Enlaces rápidos · baja · decidir si se migran.
 - **Enlaces rápidos «Barra» en columna angosta** · resuelto en CSS en v3.30.27; verificar con datos reales.
 - **Menú · «Asistente0»** · en el demo el nombre sale pegado a un 0 · baja · ¿contador sin estilo?
-- **Horario** · nombres largos de materia se parten a mitad de palabra en los bloques · media · ancho mínimo o corte con guion.
+- **Horario** · nombres largos de materia se parten a mitad de palabra en los bloques («Macroeconomí-a») · media · ancho mínimo o corte con guion (sigue igual tras el rediseño).
 - **Partes con esquina 0** (`horario-barra-expandir`, `te-pestanas-finales-materias`, `nota-card-foot`, `materia-cuerpo`, `horario-col-dia`) · confirmado en Fase 0: van pegadas a su caja; queda como regla explícita.
 - **Demo** siempre arranca en oscuro (`MODO_DEMO` en `main.js`) · baja · que respete la preferencia.
 - **Fuentes de Google** y **datos reales con sesión**: sin verificar en pruebas automáticas.
@@ -34,3 +34,8 @@ Formato: pantalla · qué pasa · cómo reproducirlo · gravedad · propuesta. N
 - **Agenda · colores de etiquetas, chips y pestañas de tipo** van en línea desde JS (`color`, `background`, `border-color`) · baja · pasar a clases CSS con variables para poder temarlos sin `!important`.
 - **Agenda · barra inferior en celular** · es navegación propia de la pantalla (iconos de color fijos): no entra en los diseños; evaluar en el Sprint 3 si debe hacerlo · baja.
 - **Plan de pruebas** · `contacto.py`/`barrido.py` no recorren vistas ocultas por sí solos: usar `--pre`/`--root` (ver LEEME) para calendario, cronograma y ventanas · baja.
+
+## Nuevos (Fase 3)
+- **Horario · colores de los bloques** van en línea desde JS (`background`, `color`, `border`, `box-shadow`); obligan a `!important` para temarlos · baja · pasar a clases CSS con variable `--bloque-color`.
+- **Horario · modo pantalla completa, exportar imagen y vista pública `amigos.html`** no se revisaron visualmente en los 7 diseños · media · probar con sesión y datos reales.
+- **Horario · panel de Amigos** · el estilo base está inyectado desde `horario-amigos.js` (clases `fm2-*`) y también hay reglas `body.horario-angosto` en `design-system.css`; dos lugares para lo mismo · baja.
