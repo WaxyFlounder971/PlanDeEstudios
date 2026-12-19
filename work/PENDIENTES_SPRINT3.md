@@ -12,8 +12,7 @@ Formato: pantalla · qué pasa · cómo reproducirlo · gravedad · propuesta. N
 - **Fuentes de Google** y **datos reales con sesión**: sin verificar en pruebas automáticas.
 
 ## Nuevos (Fase 0)
-- **Notas rápidas** · el texto del cuerpo de la nota y los enlaces quedan casi invisibles (≈1,5–1,6:1, azul claro sobre papel pastel) en modo oscuro · Demo → Notas rápidas · **alta** (ilegible) · el color del texto de la nota debe salir del color del papel, no del tema.
-- **Notas rápidas · etiqueta `badge-info`** 1,9:1 · media.
+- (Resueltos en la Fase 4: texto y vínculos de la nota sobre el papel, etiqueta `badge-info` dentro de la nota.)
 - **Plan · `button.badge`** 3,5:1 · media · subir contraste (colores fijos de `.badge-*`). (Etiqueta de tipo, filtro «Estado» y etiquetas de Agenda ya corregidos en las Fases 1–2.)
 - **Configuración / Asistente** · la cabecera de los desplegables (`.ajuste-seccion-cabecera`) mide 24 px de alto (táctil < 30 px) en Tarjetas · media · Fase 12.
 - **Asistente (demo)** · el botón del menú abre Configuración · media · confirmar si es por diseño del demo.
@@ -39,3 +38,9 @@ Formato: pantalla · qué pasa · cómo reproducirlo · gravedad · propuesta. N
 - **Horario · colores de los bloques** van en línea desde JS (`background`, `color`, `border`, `box-shadow`); obligan a `!important` para temarlos · baja · pasar a clases CSS con variable `--bloque-color`.
 - **Horario · modo pantalla completa, exportar imagen y vista pública `amigos.html`** no se revisaron visualmente en los 7 diseños · media · probar con sesión y datos reales.
 - **Horario · panel de Amigos** · el estilo base está inyectado desde `horario-amigos.js` (clases `fm2-*`) y también hay reglas `body.horario-angosto` en `design-system.css`; dos lugares para lo mismo · baja.
+
+## Nuevos (Fase 4)
+- **Notas · estilos inyectados** (`notas-estilos.js`, ≈ 400 reglas) llegan tras el CSS: cualquier ajuste de tema necesita prefijo `html #seccion-notas` o `!important` · media · pasarlos a un archivo CSS.
+- **Notas · editor** · es una ventana a pantalla completa con su propia barra; solo se vistió el marco, la hoja y las fechas; las barras de herramientas siguen igual en los 7 diseños · baja.
+- **Notas de aprobación** vive dentro de Configuración (no es pantalla): decidir en la Fase 12 si recibe un tratamiento propio.
+- **Notas · «Fecha/Vencimiento»** mide 24–27 px de alto (táctil); se subió a 30/34 con `min-height` · baja.

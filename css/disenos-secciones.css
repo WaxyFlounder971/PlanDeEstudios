@@ -171,8 +171,37 @@ html .fm2-switch::before { content: ""; position: absolute; inset: -6px -4px; }
 /* «Entrar a clase» sigue el color del texto del bloque (blanco u oscuro) */
 html .horario-bloque-tarjeta .horario-btn-entrar-clase { color: inherit; background: color-mix(in srgb, currentColor 22%, transparent); }
 
-/* ===== PANTALLA: Notas rápidas ===== */
+/* ===== PANTALLA: Notas rápidas =====
+   Piezas: encabezado (común) · búsqueda · filtros (colores y «con vencimiento») · orden y vista (segmentados .nt-seg / .nt-vista) ·
+   notas (.nota-card: el relleno es el color de la nota) · editor · papelera · compartir. Los estilos base se inyectan desde js/notas/notas-estilos.js. */
 /* Los selectores segmentados .nt-seg y .nt-vista ya siguen la escala de controles (disenos-base.css, sección 2.1). */
+html #seccion-notas .notas-grid { gap: var(--eg-gap); }
+/* Texto de la nota: hereda el color calculado para el papel (los párrafos tomaban el gris del tema: 1,6:1) */
+html .nota-preview :is(p, li, span, div, h1, h2, h3, blockquote) { color: inherit; }
+html .nota-preview a { color: inherit; text-decoration: underline; }
+/* Botón «+» del encabezado: el icono sigue el color del botón */
+html:not([data-estilo-grafico="tarjetas"]) #seccion-notas .notas-encabezado .btn-primary { color: var(--dp-bp-fg) !important; }
+/* Orden y vista: la opción activa toma el estado activo del segmentado del diseño (Tarjetas conserva el degradado de Notas) */
+html:not([data-estilo-grafico="tarjetas"]) #seccion-notas :is(.nt-seg, .nt-vista) { background: var(--dp-tb-bg); border: var(--dp-tb-bd); }
+html:not([data-estilo-grafico="tarjetas"]) #seccion-notas :is(.nt-seg-op, .nt-vista-op)[aria-checked="true"] { background: var(--dp-tb-on-bg); color: var(--dp-tb-on-fg); box-shadow: none; }
+html:not([data-estilo-grafico="tarjetas"]) #seccion-notas :is(.nt-seg-op, .nt-vista-op):not([aria-checked="true"]):hover { background: var(--dp-f1); }
+/* Editor: la hoja de escritura es una caja interior; los botones de fecha y vencimiento llegan al tamaño táctil */
+html :is(.notas-cuerpo) { border-radius: var(--_rin, var(--eg-rb)) !important; }
+html :is(.nt-fecha-btn, .nt-vencimiento-btn) { min-height: var(--eg-touch); }
+/* Etiquetas dentro de una nota (progreso 1/2, vencimiento…): sobre el papel de color toman el color del texto de la nota */
+html #seccion-notas .nota-card .badge { color: inherit; background: color-mix(in srgb, currentColor 12%, transparent); border: 1px solid color-mix(in srgb, currentColor 40%, transparent); }
+/* Editor: es una ventana; opaca (en modo claro era 75 % transparente sobre el velo y las fechas medían 2,5:1) */
+html[data-mode="light"] .notas-overlay .notas-editor { background: color-mix(in srgb, var(--bg-canvas) 97%, transparent); }
+html:not([data-estilo-grafico="tarjetas"]) .notas-overlay .notas-editor { background: var(--dp-md-bg); border: var(--dp-md-bd); box-shadow: var(--dp-md-sh); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html .notas-editor :is(.nt-tiempos, .nt-vencimiento-area, .nt-fecha-etq) { color: color-mix(in srgb, var(--text-muted) 25%, var(--text-secondary)); }
+html[data-mode="light"] .notas-editor :is(.nt-tiempos, .nt-vencimiento-area, .nt-fecha-etq) { color: color-mix(in srgb, var(--text-muted) 15%, var(--text-secondary)); }
+/* Notas: sombra y borde por diseño sobre el color del papel */
+html:not([data-estilo-grafico="tarjetas"]) #seccion-notas .nota-card { box-shadow: var(--dp-blk-sh) !important; border: var(--dp-blk-bd) !important; }
+/* Filtro «con vencimiento» y separador */
+html:not([data-estilo-grafico="tarjetas"]) #seccion-notas .nt-divisor { border-color: var(--dp-ln); background: var(--dp-ln); }
+/* Órbita: hoja redondeada también en Notas */
+html[data-estilo-grafico="orbita"] #seccion-notas { background: var(--bg-canvas); border-radius: calc(var(--eg-rb) * 1.45); padding: 28px 32px 20px; }
+@media (max-width: 600px) { html[data-estilo-grafico="orbita"] #seccion-notas { padding: 18px 16px 12px; } }
 
 /* ===== PANTALLA: Tiempo de estudio ===== */
 /* Las pestañas de «Finales» son botones con forma de caja */

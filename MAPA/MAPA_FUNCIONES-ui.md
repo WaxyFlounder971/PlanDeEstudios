@@ -88,3 +88,4 @@ Exporta:
 - v3.30.31 · Sprint 2 · Fase 1 · `resumen.js`: la cifra de cada tarjeta de conteo deja su color en `--tipo-color` (solo estilo). `agenda.js`: ver MAPA_FUNCIONES-agenda.md.
 - v3.30.32 · Sprint 2 · Fase 2 · sin cambios de JavaScript (solo CSS).
 - v3.30.33 · Sprint 2 · Fase 3 · sin cambios en `js/ui` (ver MAPA_FUNCIONES-horario.md).
+- v3.30.34 · Sprint 2 · Fase 4 · sin cambios de JavaScript (solo CSS).

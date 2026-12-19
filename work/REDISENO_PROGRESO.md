@@ -1,5 +1,5 @@
 # Progreso del rediseño
-Versión actual: **v3.30.33** (base de partida v3.30.29, rama dev2)
+Versión actual: **v3.30.34** (base de partida v3.30.29, rama dev2)
 
 | Fase | Estado | Versión | Notas |
 |---|---|---|---|
@@ -7,7 +7,7 @@ Versión actual: **v3.30.33** (base de partida v3.30.29, rama dev2)
 | 1 Resumen + encabezados | **hecha** | v3.30.31 | Encabezado común (`.app-encabezado`, todas las pantallas) y Resumen completos en los 7 diseños. Contraste de Resumen: 0 hallazgos en 3 modos × 13 paletas × 7 diseños. |
 | 2 Agenda | **hecha** | v3.30.32 | Lista, Calendario (mensual/semanal), Cronograma, filtros y ventana en los 7 diseños + componentes comunes (segmentado, botones, campo, etiqueta, ventana). |
 | 3 Horario | **hecha** | v3.30.33 | Cuadrícula, bloques de materia, franjas fijas, tarjeta de información, panel de Amigos y ventana de agregar en los 7 diseños. |
-| 4 Notas rápidas | pendiente | | |
+| 4 Notas rápidas | **hecha** | v3.30.34 | Lista, cuadrícula, editor, orden/vista, etiquetas; notas de aprobación (dentro de Configuración) comprobadas. |
 | 5 Tiempo de estudio (A y B) | pendiente | | |
 | 6 Semestres | pendiente | | |
 | 7 Plan de Estudios (A y B) | pendiente | | |
@@ -17,7 +17,7 @@ Versión actual: **v3.30.33** (base de partida v3.30.29, rama dev2)
 | 11 Secundarias y globales | pendiente | | |
 | 12 Resto de Configuración + barrido final | pendiente | | Incluye retirar lo que quede duplicado y la cabecera de desplegables (24 px). |
 
-**Fase en curso:** ninguna — falta empezar la Fase 4 (Notas rápidas).
+**Fase en curso:** ninguna — falta empezar la Fase 5 (Tiempo de estudio, parte A).
 
 ## Qué dejó la Fase 0 (léelo antes de empezar cualquier fase)
 - `css/disenos-base.css` (se carga después de `estilos-graficos.css`):
@@ -99,3 +99,17 @@ Fuentes de Google (Roboto, DM Sans, Marcador, Fancy, Archivo, Space Grotesk): en
 **Cambios visibles en Tarjetas (Fase 3).** Bloques: esquina 8 → 14 px; texto oscuro sobre turquesa, ámbar, celeste y rosa; índigo/violeta un poco más oscuros; panel 16 → 22 px; «Entrar a clase» sigue el color del texto. Medición a 1440 px: cuadrícula ≈ 15.000 px distintos, información ≈ 1.750, Amigos ≈ 900 (de 1,3 millones).
 **Verificado.** Esquinas: 0 desviaciones (7 diseños × 3–4 esquinas) en cuadrícula, panel de Amigos e información; a 390 px también. Táctil 0. Contraste: 0 hallazgos en cuadrícula con 3 modos × 13 paletas × 7 diseños; Amigos/información/agregar en 3 modos (o claro/oscuro) a 390 y 1440 px. Desbordes y cortes: 0 con 8 tipografías + letra «enorme» (390 y 1440), 2 densidades extremas × 3 esquinas × 390/768/1920 px, y con Minecraft/Marcador/Comic + «enorme» en las tres ventanas. `tests/` 23 de 24 (igual).
 **No verificado.** Modo pantalla completa (⛶), exportar/descargar el horario como imagen, la vista pública de amigos (`amigos.html`) con sesión cerrada, el cambio rápido de bloque flotante, las fuentes de Google y datos reales (bloques solapados, muchas materias). El contraste de las ventanas se midió en claro/oscuro, no en las 13 paletas.
+
+---
+## Fase 4 — Notas rápidas (v3.30.34)
+**Qué hay.** Bloque «PANTALLA: Notas rápidas» en `disenos-secciones.css`. Los estilos base de Notas se inyectan desde `js/notas/notas-estilos.js` (llegan después del CSS): por eso se usa el prefijo `html #seccion-notas` o `!important` donde hace falta.
+- **Texto de la nota:** los párrafos y vínculos heredan el color calculado para el papel (los `<p>` tomaban el gris del tema y medían 1,6:1: era el pendiente de gravedad alta).
+- **Orden y vista (`.nt-seg`, `.nt-vista`):** en los diseños que no son Tarjetas la opción activa toma el estado activo del segmentado (`--dp-tb-*`); Tarjetas conserva el degradado morado de Notas.
+- **Notas (papel de color):** sombra y borde por diseño (`--dp-blk-sh`, `--dp-blk-bd`); etiquetas dentro de una nota toman el color del texto del papel.
+- **Editor:** ventana opaca con el estilo del diseño (en modo claro era 75 % transparente y las fechas medían 2,5:1); la hoja de escritura (`.notas-cuerpo`) es caja interior; botones de fecha y vencimiento al tamaño táctil.
+- Hoja de Órbita también en Notas.
+- **Notas de aprobación** no es una pantalla aparte: es una sección dentro de Configuración (`#seccion-notas-aprobacion`); se comprobó (esquinas y contraste, 7 diseños) y su vestido por diseño llega con los componentes comunes; el resto de Configuración es la Fase 12.
+**Decisiones.** El color del papel es dato de la nota y no se toca. Los textos atenuados del editor (`.nt-tiempos`, `.nt-vencimiento-area`, `.nt-fecha-etq`) usan la misma mezcla que `.muted`.
+**Cambios visibles en Tarjetas (Fase 4).** Texto del cuerpo de las notas oscuro y legible; vínculos subrayados con el color del texto; etiqueta «1/2» legible sobre el papel; editor en modo claro opaco; botones de fecha/vencimiento 24–27 → 30 px de alto. Medición a 1440 px: cuadrícula ≈ 7.200 px distintos, editor ≈ 3.400 (de 1,3 millones).
+**Verificado.** Esquinas 0 desviaciones (7 diseños × 3 esquinas) en lista, cuadrícula, editor, vista de lista y notas de aprobación; a 390 px también. Contraste: 0 hallazgos en la lista con 3 modos × 13 paletas × 7 diseños; editor, vista de lista y notas de aprobación en claro/oscuro/true-dark a 390 y 1440 px. Desbordes y cortes: 0 con 8 tipografías + letra «enorme» (390 y 1440), 2 densidades extremas × 3 esquinas × 390/768/1920 px, y editor con Minecraft/Marcador/Comic/Times + «enorme». `tests/` 23 de 24 (igual).
+**No verificado.** Dibujo a mano alzada (tinta), pegar imágenes/stickers, compartir nota, papelera y menú de la nota abiertos, nota flotante (PiP), notas con vencimiento y recordatorios, editor con muchos adjuntos, fuentes de Google, datos reales. El contraste del editor no se midió en las 13 paletas.
